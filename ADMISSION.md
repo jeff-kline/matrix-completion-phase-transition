@@ -1,0 +1,60 @@
+# Release record
+
+Current verdict: NOT YET ADMITTED
+
+23 December 2026. This is a draft of version 1.0.0 of *Matrix completion at the Gaussian threshold*; it is not yet a release candidate. On 23 December 2026 the author approved, at draft level ([approved text](audit/approved-prose-2026-12-23.md)):
+- the title;
+- the abstract, which is also the README introduction;
+- the background paragraphs and the "What is new" passage of the introduction;
+- the open-question paragraph;
+- revisions to the abstract, the background and "What is new" after the claims check ("proceed"); and one later word, "uniform" in two of these sentences ("yes, add uniform").
+
+On 23 December 2026 the author approved the repository name `matrix-completion-phase-transition`, and decided against putting "Hadamard" in it, since the paper concerns matrices with uniformly random singular frames.
+
+| Gate | Result | Evidence |
+| --- | --- | --- |
+| P1 · Prior work and attribution | PARTIAL (searches not performed are listed in the log; the pre-tag rescan is pending) | See below. |
+| A1 · Claims and verification | PENDING (the candidate freeze and its final checks) | See below. |
+| R1 · Reproduction and archive | PENDING (tag, archive, DOI) | `make paper` builds the PDF; `MANIFEST.sha256` lists the tracked files. [Verification](VERIFICATION.md) |
+
+**P1.** A logged scan on 23 December 2026 ([log](audit/P1-SEARCH-LOG.md)) covered:
+- GitHub repositories and code, with passing positive controls;
+- Zenodo;
+- the Hexagon listings for November and December 2026, its RSS feed, and aiXiv;
+- arXiv through its API, and the works citing Amelunxen, Lotz, McCoy and Tropp and Donoho, Gavish and Montanari, screened by title and abstract;
+- the workspace.
+
+It found no earlier statement of Theorems 1–3. A cold claims check on 23 December 2026 found one credit the scan had missed: Blanchi's Corollary 7.3 proves, for random row and column spaces at proportional rank, the local convergence rate of iterative hard thresholding conjectured by Vu, Chunikhina and Raich. It is local, with no uniform basin of attraction, so it does not contain Theorem 1 or 4. The paper and README now credit it. For Theorem 4 the scan found overlap only with programs of the same form (the truncated nuclear norm of Hu, Zhang, Ye, Li and He) and with a weighted nuclear norm without a linear term (Eftekhari, Yang and Wakin), neither with a recovery guarantee at the dimension count. The paper credits:
+- Amelunxen, Lotz, McCoy and Tropp for the Gaussian threshold;
+- Candès and Recht for exact matrix completion, and Hariri (when $\mu r\log n=o(n)$) and Yan, Cao, Tong, Zhang, Lu, Hu and Zhou (for $\mu r\le n$) for the optimal sample order $\mu rn\log n$;
+- Donoho, Gavish and Montanari, and Tanner and Wei, for the Gaussian phase transition and the simulations of entry sampling;
+- Oymak and Tropp for universality with independent entries, and Capponi and Stojnic for the missing-block transition;
+- Hu, Zhang, Ye, Li and He, and Wang and Su, for programs of the form of Theorem 4, and Eftekhari, Yang and Wakin for the weighted nuclear norm with prior subspace information;
+- Kline (doi:10.5281/zenodo.25533985) for the reused-mask comparison and the reserve repair, and Chen, Zhang, Ji, Dong and Liu for the batches behind that repair;
+- Hariri for concurrent one-mask certificate work;
+- Vu, Chunikhina and Raich for the conjectured local rate of iterative hard thresholding, and Blanchi for its proof for random row and column spaces (Corollary 7.3) and for the spectral-edge theorem.
+
+**A1.** The reviews below were all made by process-separated AI agents, and each report is in `audit/`; [audit/README.md](audit/README.md) lists them. Earlier reviews of the working notes, made while the notes were being drafted (ten examination reports and a summary file), are not archived, because they contain private workspace material. Nothing in this record relies on them.
+- An examination of the working notes in `audit/inputs/`: an initial attack (`audit/exams/EXTERNAL_INITIAL.md`) and a proof audit (`audit/exams/EXTERNAL_AUDIT.md`). The initial attack is not a blind probe; its exposure line says its examiner had already read most of the notes, the summary file and the verdict lines of the ten earlier reports. Neither found a defect. The proof audit filled one gap in the counting rules and did not re-derive rules 1–2 of the index rules or the classification of returning paths, and checked the coupling of Lemma 2.9 only in outline; later audits checked these.
+- A re-derivation of rule 1 of Lemma 2.2 and of the return classification of Lemma 2.7 (`audit/reports/rule1-return-audit.md`): both verified, with a brute-force check of rule 1 over all cycle structures with at most six edges; the enumeration script is not archived.
+- A citation check of Bandeira, Boedihardjo and van Handel, Chandrasekaran, Recht, Parrilo and Willsky, and Meckes against the sources (`audit/reports/citation-check.md`). The coordinating agent checked the other bibliographic records against Crossref and arXiv.
+- A proof audit of Sections 2 and 4 (`audit/reports/proof-audit-sections-2-4.md`): verified, with three wording errata, all applied.
+- A proof audit of Section 6, Lemma 3.4 and the constants taken from Meckes (`audit/reports/section-6-audit.md`): verified, with seven errata, all applied. The justification that $D>0$ and $\rho<1$ in Lemma 6.2 was replaced by an exact polynomial identity.
+- A check of the passages edited after those two audits (`audit/reports/post-audit-math-check.md`): no must-fix item. Two of its optional suggestions were applied afterwards.
+- Six claims checks of the README, abstract, introduction and records (`audit/reports/claims-check-1.md` to `claims-check-6.md`), with 13, 4, 4, 2, 1 and 0 must-fix items. Every item was fixed except item M11 of the first check, on the Role of AI paragraph, which is the author's standard text and was kept. The must-fix items of the second, third and fifth checks were all in the records.
+
+No archived audit re-derived Lemma 2.6's full two-edge expansion, Lemmas 3.5, 3.6, 3.8 and 3.9, or Section 5 beyond Lemmas 5.2 and 5.3. The proof audit of the working notes checked `threshold.md`, the note behind Sections 3 and 5, step by step.
+
+**Obstacle and reach.**
+- **Obstacle: CITED.** Donoho, Gavish and Montanari (arXiv:1302.2331v1, p. 12): entrywise measurements "yield a phase transition at a different location", citing Tanner and Wei, whose simulations at $n=80$ show entry sampling recovering lower ranks than the Gaussian threshold predicts.
+- **Reach: MISSING.** No second problem advanced by the mechanism has been checked. On 23 December 2026 the author decided to release on the paper's standalone merits ("yes, release v1.0 now; noisy completion is next"); noisy completion is stated as an open question in the paper.
+
+**Named residual risks.**
+- Tanner and Wei's simulations show a gap at $n=80$ that Theorem 1 says must close as $n$ grows. No numerical check was run (the author's decision of 23 December 2026).
+- The positive statements depend on Blanchi's Theorem 7.1 (hexagon:2612.06537v1), whose author states that no human has reviewed it.
+
+**Scope.** Theorems 1–4 and Corollary 5, with the supporting results of Sections 2–6.
+
+**Repository.** The repository is private to the author. The archive route will be Zenodo's GitHub integration. The author controls visibility, push, tag, release, DOI and the site entry.
+
+Admission is a release decision. It is not peer review and not a certificate of correctness.

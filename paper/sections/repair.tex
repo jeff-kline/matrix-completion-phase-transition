@@ -1,0 +1,144 @@
+% paper/sections/repair.tex -- input inside \section{Exact certificates by thinning}\label{sec:repair}
+\subsection{Setting and claim}\label{sec:repair-claim}
+
+This section follows the reserve repair of~\cite[Section~6]{Kline} in two respects: an interpolation map is defined on a spectral-gap event, and the residual of an approximate solution is corrected using independent randomness drawn after that solution. The differences are these. There the frame is one deterministic orthogonal matrix, the residual is a vector, and it is corrected coordinatewise through geometrically smaller reserve batches. Here there are two independent random frames, the residual is a matrix, and it is corrected in operator norm in a single thinning step, controlled by a Gaussian matrix series. The proof uses independent thinning by a fixed amount and avoids a largest-singular-value universality theorem for nonlinear iterates.
+
+Use the frames $\bar U,\bar V$ of Section~\ref{sec:paths}. Let $O$ be an independent Haar orthogonal matrix of order $k$. Replacing $U$ by $UO$, that is multiplying the first $k$ columns of $\bar U$ by $O$, preserves the joint model, and it leaves the complementary projections $P,Q$ unchanged. Thus we may write
+\[
+ S=UOV^\top,
+\]
+with $O$ inserted in the nonzero block of the polar signal. Let $B$ be the orthogonal projection $H\mapsto PHQ$ on matrix space. The mask erases independent entries with fixed probability $p_0\in(0,(1-a)^2)$, independently of these variables. Write $I$ for the erased set, $M=P_I$ for the coordinate projection onto it, and $R$ for the restriction to $I$, so that $R^\top R=M$. Write $|A|_2=\|A\|_F/\sqrt n$. We call a matrix $Z$ with $BZ=Z$ \emph{normal}.
+
+\sub{Hypotheses} Suppose that for every arbitrarily small fixed $\eta>0$ one can choose a fixed polynomial computation producing a normal matrix $Z$ which, with probability tending to one, satisfies
+\[
+ \|Z\|\le c<\infty,\qquad |r|_2\le\eta,\qquad r=M(S+Z).
+\]
+Here $c$ is fixed independently of $\eta$. The computation uses linear combinations, $S$, $B$, $M$ and odd singular-value polynomials, that is finite sums of $A(A^\top A)^j$, with fixed coefficients. In particular $r$ is an odd polynomial in $O$. The same $M$ may be reused. The index rules of Section~\ref{sec:paths} are equivariant under independent row and column permutations, with $M$ permuted as well. The zero-filled $r$ is supported in $I$. The estimates of this section use only that $r$ is such a polynomial in inputs that are odd linear images of $O$ with bounded norms and this equivariance; they do not use normality of $Z$. Section~\ref{sec:dimension} applies them with $X$ as a further input.
+
+Suppose further that $G=RBR^\top$ has minimum eigenvalue at least $g>0$ with probability tending to one.
+
+\begin{proposition*}[Thinning]\label{prop:repair-thinning}
+Under these hypotheses fix $\theta\in(0,1)$, and retain each erasure independently with probability $\theta$. For every fixed $\eps>0$, with probability tending to one there is a normal $Z'$ with $\|Z'\|<c+\eps$ such that $S+Z'$ vanishes on the retained erasures. The final mask has independent erasure rate $\theta p_0$.
+\end{proposition*}
+
+The proof first fixes $\eta$ and finally takes $\eta$ arbitrarily small. Constants in error terms tending to zero with $n$ may depend on the entire chosen polynomial computation. Constants multiplying the limiting $\eta$ may not.
+
+\subsection{Uniform polynomial bounds}\label{sec:repair-bounds}
+
+Write $\E_O$ for expectation over $O$ conditional on the full frames and the mask. All bounds in this subsection are uniform in those frames and in the particular binary mask. For the outer frames use the Frobenius metric, and for maps between matrix spaces use the Euclidean operator norm unless specified otherwise.
+
+\begin{lemma}[Moments of odd outputs]\label{lem:repair-moments}
+Every fixed intermediate odd matrix of the computation has bounded moments of each fixed order of its operator norm. Its ambient derivative in $O$, as a map between Frobenius spaces, has bounded moments of its operator norm. Each such matrix has operator norm bounded by a fixed constant outside an exponentially unlikely event. In particular
+\begin{equation}\label{eq:repair-entry}
+ \E_O\max_i|r_i|^s=O_s\bigl((\log n/n)^{s/2}\bigr),\qquad \E_Or_i^2\le C/n,
+\end{equation}
+for each fixed $s>0$ in the first bound.
+\end{lemma}
+
+\begin{proof}
+The matrix $S$ has norm one and is a linear isometric function of $O$. All the fixed linear maps $M$ and $B$ have Euclidean norm at most one. Matrix polynomial steps have Frobenius Lipschitz bounds on bounded operator balls, by telescoping. Inductively truncate each preceding output to a sufficiently large fixed operator ball by metric projection, which is $1$-Lipschitz in Frobenius distance. The next matrix computed in this way is uniformly Lipschitz in $O$. For unit vectors $x,y$ apply~\cite[Theorem~5.17]{Meckes} on each component of the orthogonal group to the scalar $x^\top Ay$, where $A$ is that matrix. Its mean on each component is exponentially small. Indeed the original polynomial is odd, so its mean over the full orthogonal group is zero by the symmetry $O\mapsto-O$, and all its monomials have the same expectation on both components, by flipping an unused row of $O$ when the degree is less than $k$. Truncation changes only an exponentially small event, and all untruncated magnitudes are at worst polynomial in $n$ by Frobenius estimates. Two $1/4$-nets of size at most $9^n$ and concentration at a sufficiently large fixed constant give the next exponentially good bound. Differentiating the untruncated operations now gives the derivative claim. All bounds on each component are uniform. The first bound in~\eqref{eq:repair-entry} follows by the same Lipschitz truncation, scalar tails and a union bound over the cells. For the second bound use the single scalar without the union bound.
+\end{proof}
+
+For a fixed unit tangent direction in the two outer frames, the directional derivative of each odd output has the same moment bounds, including the scalar second moment $O(1/n)$. To see this, augment the computation by its differentiated operations. The derivative of $S$ is a bounded linear image of $O$, and that of $B$ is a sum of bounded left and right multipliers. All these bounds are uniform in the direction. Differentiation preserves oddness. The preceding induction applies unchanged to the finite augmented computation, which allows any fixed odd products with transposes of earlier matrices.
+
+\subsection{From average to uniform conditional cell variances}\label{sec:repair-cells}
+
+Put $w_i=n\E_Or_i^2$. These numbers are bounded by~\eqref{eq:repair-entry}. As functions of the two frames with $M$ fixed, they have a bounded Lipschitz constant on each pair of components: differentiate $w_i$ and apply the Cauchy--Schwarz inequality, using~\eqref{eq:repair-entry} and its directional version. A tangent bound suffices for geodesic concentration; alternatively use the fixed metric comparison on each component. The component means coincide, since a sign flip of any complementary column changes the component without changing $S,P,Q$. By Haar concentration and a union bound,
+\[
+ \max_i\bigl|w_i-\E_{\bar U,\bar V}w_i\bigr|\to0\quad\text{in probability}.
+\]
+In this formula the mask is still fixed inside the frame average. A dimension-independent argument controls its randomness.
+
+\begin{lemma}[Symmetric bounded polynomials]\label{lem:repair-polyfact}
+Let $f$ be a real multilinear polynomial of fixed degree $D$ in independent Bernoulli$(p_0)$ bits, bounded in absolute value by $C$ on the entire cube, and invariant under a permutation group in which every orbit of variables has size at least $h$. Then $\operatorname{Var}f=O_{C,D,p_0}(1/h)$.
+\end{lemma}
+
+\begin{proof}
+Expand about $p_0$ in standardized variables. The multilinear extension has the same bound on a fixed symmetric box about zero in those variables. For each homogeneous part, interpolation on a fixed line segment in the box bounds its supremum on the unit cube by a constant depending only on the stated parameters. Polarization gives the same kind of bound for the associated symmetric $j$-linear form on $j$ separate unit cubes. Feed independent signs into its last $j-1$ arguments, then maximize over the first cube. The expected sum of absolute values of the resulting coefficients is bounded. Each such coefficient has $L^1$ norm at least a fixed multiple of its $L^2$ norm, by the fourth-moment inequality for sign polynomials of fixed degree and interpolation. Its $L^2$ norm is the Euclidean norm of the corresponding first-index slice of the coefficient tensor, by orthogonality. Hence the sum of the slice norms is bounded. Slice norms are invariant on each orbit of variables, so each is $O(1/h)$, and the sum of their squares is $O(1/h)$. Multiplication by $j!$ converts the latter to the squared coefficient sum in the ordinary basis of distinct subsets. Summing over $j\ge1$ proves the lemma.
+\end{proof}
+
+The fixed-moment inequality used here and below follows by reduction to multilinear form in two-point variables. For each fixed integer $s\ge2$ and centered standardized two-point variable $\zeta$ there is a constant $C_s$ with
+\[
+ \E(a+b\zeta)^{2s}\le(a^2+C_sb^2)^s\qquad\text{for all real }a,b,
+\]
+by expansion, centering and elementary Young inequalities. Split off one bit and apply Minkowski's inequality in $L^s$ to the two squares. Induction bounds the squared $L^{2s}$ norm by the sum of the squared coefficients weighted by $C_s$ to the power of their degrees. This also upgrades the variance bound of Lemma~\ref{lem:repair-polyfact} to a centered $2s$-th moment $O(h^{-s})$.
+
+\begin{lemma}[Uniform cell variances]\label{lem:repair-cells}
+Over the frames and the mask,
+\begin{equation}\label{eq:repair-cellmax}
+ \max_{i\in I}n\E_Or_i^2\le\eta^2/p_0+o_{\PP}(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Condition on cell $i$ being erased, and apply Lemma~\ref{lem:repair-polyfact} to $f=\E_{\bar U,\bar V}w_i$. It is a bounded polynomial of fixed degree in the remaining mask bits after multilinearization. The group of row and column permutations fixing $i$ has smallest remaining orbit size $n-1$. Taking $s=4$ in the moment upgrade and a union bound over the $n^2$ choices of $i$ gives
+\[
+ \max_{i\in I}\bigl|w_i-n\E(r_i^2\mid i\in I)\bigr|\to0\quad\text{in probability}.
+\]
+The scalar expectation is the same for all $i$. Since $r$ vanishes off $I$,
+\[
+ n\E(r_i^2\mid i\in I)=\E|r|_2^2/p_0\le\eta^2/p_0+o(1),
+\]
+by the assumed good event and uniform integrability from Lemma~\ref{lem:repair-moments}.
+\end{proof}
+
+This is a statement before drawing the relative orientation $O$. The pointwise maximum of the actual errors need not be this small.
+
+\subsection{Conditional variance matrices after drawing the orientation}\label{sec:repair-variance}
+
+Condition on the two frames and the initial mask, on the gap event. Let
+\[
+ L=BR^\top G^{-1},\qquad F_i=\operatorname{reshape}(Le_i),\quad i\in I.
+\]
+Here $L$ maps into normal $n\times n$ matrices, $RL=I$ on the erased coordinates, and $\|L\|^2\le1/g$, since $L^\top L=G^{-1}$. Thus $D_i=F_iF_i^\top$ satisfies $0\le D_i\le g^{-1}I$ and $\sum_iD_i\le(n/g)I$, by the partial trace of $LL^\top$. The same bounds hold for $D_i=F_i^\top F_i$. In either case set $W=\sum_ir_i^2D_i$. By~\eqref{eq:repair-cellmax},
+\[
+ \|\E_OW\|\le\eta^2/(p_0g)+o_{\PP}(1).
+\]
+
+\begin{lemma}[Concentration of the variance matrices]\label{lem:repair-variance}
+In either case $\|W-\E_OW\|\to0$ in probability. In particular both variance matrices $\sum_ir_i^2F_iF_i^\top$ and $\sum_ir_i^2F_i^\top F_i$ have norm at most $\eta^2/(p_0g)+o_{\PP}(1)$.
+\end{lemma}
+
+The following fourth-moment proof retains the operator norm, and it uses no independence of the summands.
+
+\begin{proof}
+Write $N=W-\E_OW$ and $J$ for the ambient derivative of $r$ with respect to $O$. For ambient coordinates $u$ put $H_u=\partial_uW$. As positive operators,
+\[
+ \sum_uH_u^2\le4\|J\|^2\sum_ir_i^2D_i^2\le(4/g)\|J\|^2W.
+\]
+This follows by testing on a vector $x$ and applying $J^\top$ to the list of vectors $r_iD_ix$. Put $K=\|\sum_uH_u^2\|$. By~\eqref{eq:repair-entry}, the deterministic partial trace bound and the derivative moments of Lemma~\ref{lem:repair-moments}, $\E_OK^2=O(\log^2n)$.
+
+On each component of the orthogonal group of order $k$, the logarithmic Sobolev inequality of~\cite[Theorem~5.16]{Meckes}, with constant $4/(k-2)$ in the Hilbert--Schmidt metric, implies by the standard linearization the Poincar\'e inequality $\operatorname{Var}f\le\frac{4}{k-2}\E|\nabla f|^2$; the intrinsic gradient is at most the ambient one. Since $k/n\to a$, the constant is at most $C/n$. Apply this entrywise. It holds also for $W$ and $N^2$ on the full group: by the unused-row observation in the proof of Lemma~\ref{lem:repair-moments} the two components have equal means, so the variance over the full group is the average of the two component variances. For vector tests of $N$ this gives $\E_ON^2\preceq(C/n)\E_O\sum_uH_u^2$, hence $\|\E_ON^2\|=O(\log n/n)$. Next apply the inequality to $N^2$ with Frobenius loss. Using the ordinary unnormalized trace,
+\[
+\begin{aligned}
+ \E_O\Tr N^4&\le\Tr(\E_ON^2)^2+(C/n)\,\E_O\sum_u\|NH_u+H_uN\|_F^2\\
+ &\le O(\log^2n/n)+(C'/n)\,\E_O[K\Tr N^2].
+\end{aligned}
+\]
+Since $(\Tr N^2)^2\le n\Tr N^4$, solving this quadratic inequality gives $\E_O\Tr N^4=O(\log^2n/n)$. As $\|N\|^4\le\Tr N^4$, this proves the first assertion. The second follows from the bound on $\|\E_OW\|$.
+\end{proof}
+
+\subsection{Fresh thinning}\label{sec:repair-thinning}
+
+Let $\tau_i$ be the independent retention indicators, of mean $\theta$, drawn last. Add to $Z$ the normal correction
+\[
+ \Delta=-\sum_{i\in I}\frac{(\tau_i-\theta)\,r_iF_i}{1-\theta}.
+\]
+Since $RL=I$, this cancels $S+Z$ exactly on every retained erasure: at a retained erasure the coefficient is $-(1-\theta)r_i/(1-\theta)=-r_i$. On the other cells there is no constraint. Condition on all previous variables. By symmetrizing with an independent copy of $\tau$, then inserting fair signs in the differences and using the contraction principle,
+\[
+ \E_\tau\|\Delta\|\le\frac{\sqrt{\pi/2}}{1-\theta}\,\E_\gamma\Bigl\|\sum_{i\in I}\gamma_ir_iF_i\Bigr\|,
+\]
+where the $\gamma_i$ are independent standard Gaussians. Indeed contractions of sign coefficients follow by Jensen's inequality using biased sign multipliers, and replacing signs by Gaussians follows by averaging their absolute values conditional on their signs.
+
+The squares of the two variance parameters of this Gaussian matrix series are the norms in Lemma~\ref{lem:repair-variance}. Its vectorized covariance has norm at most $\|L\|^2\max_ir_i^2=O_{\PP}(\log n/n)$, by~\eqref{eq:repair-entry}. Thus~\cite[Corollary~2.2 and Lemma~2.5]{BBvH} give
+\[
+ \E_\tau\|\Delta\|\le\frac{\sqrt{\pi/2}}{1-\theta}\Bigl[\frac{2\eta}{\sqrt{p_0g}}+o_{\PP}(1)\Bigr].
+\]
+The error in the cited expectation estimate is at most a universal constant times $(\sigma v)^{1/2}\log^{3/4}n$, with $\sigma$ the larger standard deviation parameter and $v$ the square root of the norm of the vectorized covariance. This is why a bound losing $\sqrt{\log n}$ on the main term would be insufficient.
+
+\sub{Proof of Proposition~\ref{prop:repair-thinning}}
+For each fixed polynomial computation take the high-probability events above, and apply the conditional Markov inequality at $\eps$ to $\|\Delta\|$; on its complement $Z'=Z+\Delta$ is normal, has $\|Z'\|<c+\eps$, and $S+Z'$ vanishes on the retained erasures. The limit superior of the probability of \emph{nonexistence} of a certificate of norm strictly below $c+\eps$ for the final random mask is at most
+\[
+ \frac{2\sqrt{\pi/2}\,\eta}{(1-\theta)\,\eps\sqrt{p_0g}}.
+\]
+That event depends only on the target and the final mask, so its law is the same for every choice of polynomial computation. Send $\eta$ to zero, keeping $\theta,p_0,g,c,\eps$ fixed. This completes the proof. \qed

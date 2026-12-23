@@ -1,0 +1,173 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=.88in,top=.85in,bottom=.8in,headheight=14pt,headsep=15pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor,array}
+\usepackage{tikz}\usetikzlibrary{arrows.meta}
+\usepackage[expansion=false]{microtype}
+\ifdefined\pdfgentounicode\input{glyphtounicode}\pdfgentounicode=1\fi
+\definecolor{ink}{HTML}{184965}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Matrix completion at the Gaussian threshold},pdfauthor={Jeffery Kline}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Matrix completion at the Gaussian threshold}
+\fancyhead[R]{\small\color{ink}Draft}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\makeatletter\newcommand{\inlinetable}{\def\@captype{table}}\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition*}[lemma]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remarkx}[lemma]{Remark}
+\theoremstyle{plain}
+\newtheorem{theoremx}{Theorem}
+\renewcommand{\thetheoremx}{\Alph{theoremx}}
+\newtheorem{theoremy}[lemma]{Theorem}
+\newtheorem{corollaryy}[lemma]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\sdim}{\operatorname{sdim}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\He}{\mathrm{He}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\nn}{{(n)}}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=9000\widowpenalty=9000\displaywidowpenalty=9000
+
+\newcommand{\cnorm}{\mathrm{C}_n}
+\newcommand{\bc}{b_{c}}
+
+\title{\vspace{-2.15em}\bfseries Matrix completion at the Gaussian threshold}
+\author{Jeffery Kline}
+\date{December 23, 2026\\[3pt]\small Working draft, not for circulation.}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\maketitle
+\begin{abstract}
+Let $X$ be an $n\times n$ real matrix of rank $k$, with $k/n\to a\in(0,1)$, whose column and row spaces are independent and uniformly random and whose nonzero singular values are arbitrary. Observe a uniformly random fraction $b$ of its entries. We prove that nuclear-norm minimization recovers $X$ with probability tending to one when $b$ exceeds the Gaussian phase-transition threshold $b_1(a)$ of Amelunxen, Lotz, McCoy and Tropp, and fails when $b$ is below it. At half rank the threshold is about $90.5\%$ of the entries. We also determine the limit of the smallest operator norm of a dual certificate at every sampling fraction. Below the threshold, if no positive singular value has multiplicity comparable to $n$, then with probability tending to one a single completion is strictly smaller than $X$ in every orthogonally invariant norm at once.
+
+Convex programs can still recover such matrices from fewer entries. For $1/2\le a<1$ and every $b>a(2-a)$, the dimension count, we give a polynomial-time procedure for singular values in a fixed interval around a known common scale. A fixed number of degree-five matrix polynomial steps, computed from part of the sample, supply a linear term, and with probability tending to one nuclear-norm minimization with that term has $X$ as its unique solution.
+
+The proofs compare a fixed number of reuses of one sampling mask with a uniformly random projection, extending Kline's comparison for Hadamard and cosine sampling, and convert approximate dual feasibility into an exact certificate by thinning.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Candès and Recht~\cite{CR} showed that a low-rank matrix whose singular vectors are spread out can be recovered exactly from a random subset of its entries by minimizing the nuclear norm. For $n\times n$ matrices of rank $r$ and coherence $\mu$, the number of entries needed has since been brought down to the optimal order $\mu rn\log n$, by Hariri~\cite{Hariri} when $\mu r\log n=o(n)$ and by Yan, Cao, Tong, Zhang, Lu, Hu and Zhou~\cite{YCT} for all $\mu r\le n$. When the rank is proportional to $n$ these counts exceed $n^2$, and the guarantees say nothing.
+
+For Gaussian measurements the proportional regime is understood exactly. Amelunxen, Lotz, McCoy and Tropp~\cite{ALMT} located the phase transition of nuclear-norm recovery at the statistical dimension of its descent cone, and Donoho, Gavish and Montanari~\cite{DGM} matched it to the minimax risk of matrix denoising. Universality theorems, such as that of Oymak and Tropp~\cite{OT}, carry the Gaussian threshold over to measurement matrices with independent entries; observing entries is not a measurement of that kind. Capponi and Stojnic~\cite{CS} computed exact phase transitions of nuclear-norm minimization when a block of entries is missing, a deterministic pattern rather than a random one. At proportional rank, Blanchi~\cite[Corollary~7.3]{Blanchi} proved a prediction of Vu, Chunikhina and Raich~\cite{VCR}: for random row and column spaces and observed fraction above $a(2-a)$, the local convergence rate of iterative hard thresholding is the one predicted from a MANOVA spectral edge. This is a local statement, with no uniform basin of attraction.
+
+Whether random entries have the Gaussian threshold has been unclear. Donoho, Gavish and Montanari wrote that entrywise measurements ``yield a phase transition at a different location''~\cite[p.~12]{DGMarx}, citing the simulations of Tanner and Wei~\cite{TW}. In those simulations, at $n=80$, nuclear-norm minimization from Gaussian measurements followed the predicted curve, while from random entries it recovered lower ranks. For square matrices with $65.5\%$ of the entries observed, it recovered rank about $0.20n$, where the Gaussian threshold gives $n/4$ (our reading of~\cite[Figures~3.3 and~3.4]{TW}). Their test matrices have uniformly random row and column spaces. Theorem~\ref{thm:threshold} below says that for such matrices the limiting threshold for random entries is the Gaussian one, so the gap they observed must close as $n$ grows. We have not run simulations to check this.
+
+\sub{Model}
+Fix $a\in(0,1)$ and integers $k=k_n$ with $k/n\to a$. Let $U,V\in\R^{n\times k}$ be independent uniformly random (Haar) frames, $U^\top U=V^\top V=I_k$, and let $\Sigma=\diag(\sigma_1,\dots,\sigma_k)$ be a deterministic positive diagonal matrix, which may depend on $n$. Put
+\[
+X=U\Sigma V^\top,\qquad S=UV^\top,\qquad B(H)=(I-UU^\top)H(I-VV^\top).
+\]
+The observed set $\Omega\subset[n]^2$ is independent of $(U,V)$ and is either uniform of size $m_n$ with $m_n/n^2\to b$, or contains each entry independently with probability $b$. Write $P_\Omega$ for the coordinate projection onto $\Omega$. Let $T$ have density $\sqrt{4-x^2}/\pi$ on $[0,2]$ and, for $c>0$,
+\begin{equation}\label{eq:bc}
+\bc(a)=a(2-a)+\min_{t\ge0}\Bigl[\frac{a(1-a)\,t^2}{c^2}+(1-a)^2\,\E(T-t)_+^2\Bigr].
+\end{equation}
+At $c=1$ this is the statistical dimension of the descent cone of the nuclear norm per entry, the Gaussian phase-transition threshold for nuclear-norm recovery \cite[Proposition~4.7]{ALMT}.
+
+\begin{theorem}[Sharp threshold]\label{thm:threshold}
+Fix $a,b\in(0,1)$ with $b\ne b_1(a)$.
+\begin{enumerate}
+\item If $b>b_1(a)$, then with probability tending to one $X$ is the unique minimizer of $\|Y\|_*$ subject to $P_\Omega Y=P_\Omega X$.
+\item If $b<b_1(a)$, then with probability tending to one $X$ is not a minimizer.
+\end{enumerate}
+\end{theorem}
+Numerically $b_1(1/2)=0.9054\ldots$ and $b_1(1/4)=0.6552\ldots$, against the dimension fractions $3/4$ and $7/16$.
+
+\begin{theorem}[Minimum certificate norm]\label{thm:certificate}
+Let $\cnorm=\min\{\|Z\|:\ BZ=Z,\ P_{\Omega^c}(S+Z)=0\}$, with $\cnorm=\infty$ if no such $Z$ exists. The function $c\mapsto\bc(a)$ is continuous and strictly decreasing from $1$ to $a(2-a)$ on $(0,\infty)$. For $a(2-a)<b<1$, $\cnorm$ converges in probability to the unique $c$ with $\bc(a)=b$; for $b\le a(2-a)$ it tends to infinity in probability.
+\end{theorem}
+
+\begin{theorem}[One competitor for every invariant norm]\label{thm:allnorms}
+Suppose $b<b_1(a)$ and the largest multiplicity among $\sigma_1,\dots,\sigma_k$ is $o(n)$. With probability tending to one there is $Y\ne X$ with $P_\Omega Y=P_\Omega X$ and $\|Y\|<\|X\|$ for every orthogonally invariant norm $\|\cdot\|$ on $\R^{n\times n}$.
+\end{theorem}
+
+\begin{theorem}[Recovery at the dimension count]\label{thm:dimension}
+Fix $1/2\le a<1$ and $b>a(2-a)$. There are $d=d(a,b)>0$, $\mu=\mu(a,b)>0$ and a randomized procedure, depending on $a$, $b$ and a known scale $s>0$, with the following property. For every deterministic spectrum with $\sigma_i/s\in[1-d,1+d]$ for all $i$, with probability tending to one the procedure computes from the observed entries a matrix $A$ such that $X$ is the unique minimizer of $\|Y\|_*-\langle A,Y\rangle$ subject to $P_\Omega Y=P_\Omega X$, and the objective exceeds its value at $X$ by at least $\mu\|Y-X\|_F$ on that feasible set.
+Computing $A$ takes a fixed number of degree-five matrix polynomial steps, and the program can be solved to any Frobenius accuracy $\eps\in(0,1)$ with $O(n\log(n/\eps))$ singular value decompositions in real arithmetic.
+Conversely, if $b<a(2-a)$, no measurable procedure recovers $X$ exactly with probability tending to one for every spectrum in a fixed interval of positive width.
+\end{theorem}
+
+\begin{corollary}[Separation]\label{cor:separation}
+Let $1/2\le a<1$ and $a(2-a)<b<b_1(a)$. For simple spectra sufficiently close to a common scale, with probability tending to one the procedure of Theorem~\ref{thm:dimension} recovers $X$, while one completion is strictly smaller than $X$ in every orthogonally invariant norm.
+\end{corollary}
+
+\sub{Scope}
+The row and column spaces are random; we do not treat deterministic incoherent matrices. Theorem~\ref{thm:dimension} requires a known common scale, and its interval width $d(a,b)$ is not uniform as $b$ decreases to $a(2-a)$. The positive statements use Blanchi's spectral-edge theorem for compressions of tensor products of random projections \cite[Theorem~7.1]{Blanchi}; the failure statements do not.
+
+\sub{Open question}
+With noise, does the estimation error of nuclear-norm completion from random entries at proportional rank have the same limit as with Gaussian measurements? The comparison of Section~\ref{sec:paths} should give the optimal value and the fit on the observed entries, as the corresponding comparison does for the LASSO under row sampling~\cite[Section~9]{Kline}. The estimation error needs control in the unobserved directions, like the LASSO coefficient risk left open there~\cite[Section~12]{Kline}.
+
+\sub{What is new}
+Before this work the sharp threshold of nuclear-norm recovery at proportional rank was known for Gaussian measurements~\cite{ALMT}. For random entries, nuclear-norm guarantees held only at rank $o(n)$; at proportional rank, Blanchi's local rate for iterative hard thresholding~\cite[Corollary~7.3]{Blanchi} applies above $a(2-a)$, without a uniform basin of attraction. The new results are these.
+\begin{itemize}
+\item Theorem~\ref{thm:threshold}, the principal result: for random row and column spaces, random entries have the Gaussian threshold $b_1(a)$.
+\item Theorem~\ref{thm:certificate}: the limit of the smallest dual certificate on both sides of the threshold. Its value at $c=1$ is the statistical dimension of~\cite{ALMT}; the family $b_c$ for other $c$ is new here.
+\item Theorem~\ref{thm:allnorms}: below the threshold, if every singular value has multiplicity $o(n)$, then with probability tending to one a single completion beats $X$ in every orthogonally invariant norm at once.
+\item Theorem~\ref{thm:dimension} and Corollary~\ref{cor:separation}: for $1/2\le a<1$, $b>a(2-a)$ and singular values in a fixed interval around a known common scale, a convex program with a linear term computed from the sample recovers $X$ with probability tending to one. For simple spectra and $b<b_1(a)$, every orthogonally invariant norm fails there. Programs of the form $\|Y\|_*-\langle A,Y\rangle$ are known: the truncated nuclear norm of Hu, Zhang, Ye, Li and He~\cite{HZYLH} is minimized by alternating with linear terms $\Tr(LYR^\top)$ built from singular vectors of the current estimate~\cite[eq.~(6)]{WS}. Eftekhari, Yang and Wakin~\cite{EYW} instead weight the nuclear norm with prior information about the row and column spaces. What is new is a linear term computed from the sample with a proved recovery guarantee at the dimension count.
+\end{itemize}
+The method extends Kline's comparison for Hadamard and cosine sampling~\cite[Sections~3--4]{Kline}. There one deterministic orthogonal matrix acts on vectors through a row mask, and the expansion is in symmetric tensors; here two independent random frames act on matrices through an entry mask, and the expansion is in matrix-valued strings, with the index rules of Section~\ref{sec:paths-index} as the new counting step. The thinning of Section~\ref{sec:repair} follows the reserve repair of~\cite[Section~6]{Kline}, which develops the independent row batches of Chen, Zhang, Ji, Dong and Liu~\cite{CZJDL}; here the residual is a matrix, corrected in operator norm in one step. Hariri~\cite{Hariri} also works with one observation mask throughout, bounding trace moments on it to control a finite polynomial certificate, in the incoherent regime. Blanchi's spectral-edge theorem~\cite[Theorem~7.1]{Blanchi} supplies the spectral gap used in every positive statement. We have not found Theorems~\ref{thm:threshold}--\ref{thm:dimension} in the sources we searched, which are listed in the release's prior-art record; this is not a claim of priority beyond them.
+
+\sub{Organization}
+Section~\ref{sec:paths} compares fixed computations with one reused mask against a uniformly random projection. Section~\ref{sec:geometry} computes the Gaussian geometry, transfers it and proves Theorem~\ref{thm:certificate}. Section~\ref{sec:repair} turns approximate feasibility into exact certificates. Section~\ref{sec:threshold} proves Theorems~\ref{thm:threshold} and~\ref{thm:allnorms}, and Section~\ref{sec:dimension} proves Theorem~\ref{thm:dimension} and Corollary~\ref{cor:separation}.
+
+\section{Fixed computations with one reused mask}\label{sec:paths}
+\input{sections/paths}
+
+\section{Gaussian geometry and the certificate norm}\label{sec:geometry}
+\input{sections/geometry}
+
+\section{Exact certificates by thinning}\label{sec:repair}
+\input{sections/repair}
+
+\section{The threshold and the invariant-norm competitor}\label{sec:threshold}
+\input{sections/threshold}
+
+\section{Recovery at the dimension count}\label{sec:dimension}
+\input{sections/dimension}
+
+\section*{Role of AI}
+AI assisted the derivations, the computer verification, the literature search and the exposition under the author's direction. Process-separated AI reviews checked the proofs and certificates; they are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
+
+\setlength{\itemsep}{2pt}\raggedright
+\begin{thebibliography}{99}
+\bibitem{CS} A.~Capponi and M.~Stojnic, Exact error in matrix completion: approximately low-rank structures and missing blocks, \href{https://arxiv.org/abs/2401.00578}{arXiv:2401.00578} (2023).
+\bibitem{CoSn} B.~Collins and P.~\'Sniady, Integration with respect to the Haar measure on unitary, orthogonal and symplectic group, \emph{Comm. Math. Phys.} \textbf{264} (2006), no.~3, 773--795, \href{https://doi.org/10.1007/s00220-006-1554-3}{doi:10.1007/s00220-006-1554-3}; \href{https://arxiv.org/abs/math-ph/0402073v1}{arXiv:math-ph/0402073v1}, whose theorem numbers are cited.
+\bibitem{CR} E.~J. Candès and B.~Recht, Exact matrix completion via convex optimization, \emph{Found. Comput. Math.} \textbf{9} (2009), no.~6, 717--772, \href{https://doi.org/10.1007/s10208-009-9045-5}{doi:10.1007/s10208-009-9045-5}.
+\bibitem{CZJDL} Z.~Chen, Y.~Zhang, Y.~Ji, Z.~Dong and W.~Liu, A linear sparsity guarantee on random supports for subsampled unitary matrices, \href{https://arxiv.org/abs/2612.01557}{arXiv:2612.01557v1} (2026).
+\bibitem{DGM} D.~L. Donoho, M.~Gavish and A.~Montanari, The phase transition of matrix recovery from Gaussian measurements matches the minimax MSE of matrix denoising, \emph{Proc. Natl. Acad. Sci. USA} \textbf{110} (2013), no.~21, 8405--8410, \href{https://doi.org/10.1073/pnas.1306110110}{doi:10.1073/pnas.1306110110}.
+\bibitem{DGMarx} D.~L. Donoho, M.~Gavish and A.~Montanari, the same title, \href{https://arxiv.org/abs/1302.2331v1}{arXiv:1302.2331v1} (2013), whose page number is cited.
+\bibitem{EYW} A.~Eftekhari, D.~Yang and M.~B. Wakin, Weighted matrix completion and recovery with prior subspace information, \href{https://arxiv.org/abs/1612.01720}{arXiv:1612.01720} (2016).
+\bibitem{Hariri} E.~Hariri, Optimal matrix completion, \href{https://arxiv.org/abs/2611.40571v2}{arXiv:2611.40571v2} (2026).
+\bibitem{HZYLH} Y.~Hu, D.~Zhang, J.~Ye, X.~Li and X.~He, Fast and accurate matrix completion via truncated nuclear norm regularization, \emph{IEEE Trans. Pattern Anal. Mach. Intell.} \textbf{35} (2013), no.~9, 2117--2130, \href{https://doi.org/10.1109/TPAMI.2012.271}{doi:10.1109/TPAMI.2012.271}.
+\bibitem{OT} S.~Oymak and J.~A. Tropp, Universality laws for randomized dimension reduction, with applications, \emph{Inf. Inference} \textbf{7} (2018), no.~3, 337--446, \href{https://doi.org/10.1093/imaiai/iax011}{doi:10.1093/imaiai/iax011}.
+\bibitem{TW} J.~Tanner and K.~Wei, Normalized iterative hard thresholding for matrix completion, \emph{SIAM J. Sci. Comput.} \textbf{35} (2013), no.~5, S104--S125, \href{https://doi.org/10.1137/120876459}{doi:10.1137/120876459}; figure numbers as in the authors' preprint, \url{http://people.maths.ox.ac.uk/tanner/papers/TaWei_NIHT.pdf}.
+\bibitem{VCR} T.~Vu, E.~Chunikhina and R.~Raich, On local linear convergence rate of iterative hard thresholding for matrix completion, IEEE Trans. Signal Process. \textbf{70} (2022), 5940--5953, \href{https://doi.org/10.1109/TSP.2022.3229644}{doi:10.1109/TSP.2022.3229644}.
+
+\bibitem{WS} Y.~Wang and X.~Su, Truncated nuclear norm minimization for image restoration based on iterative support detection, \href{https://arxiv.org/abs/1406.2969}{arXiv:1406.2969} (2014).
+\bibitem{YCT} H.~Yan, Y.~Cao, Y.~Tong, Q.~Zhang, C.~Lu, X.~Hu and B.~Zhou, Achieving order-optimal matrix completion via nuclear norm minimization, \href{https://arxiv.org/abs/2612.05894}{arXiv:2612.05894} (2026).
+\bibitem{ALMT} D.~Amelunxen, M.~Lotz, M.~B. McCoy and J.~A. Tropp, Living on the edge: phase transitions in convex programs with random data, \emph{Inf. Inference} \textbf{3} (2014), no.~3, 224--294, \href{https://doi.org/10.1093/imaiai/iau005}{doi:10.1093/imaiai/iau005}; \href{https://arxiv.org/abs/1303.6672}{arXiv:1303.6672}.
+\bibitem{Blanchi} L.~Blanchi, Logarithmic incoherence bounds for MANOVA edges and random paving, \href{https://hexagonmath.org/abs/2612.06537}{hexagon:2612.06537v1} (2026).
+\bibitem{Kline} J.~Kline, A geometric criterion for universality in Hadamard and cosine sampling, version 1.0.0 (2026), \href{https://doi.org/10.5281/zenodo.25533985}{doi:10.5281/zenodo.25533985}.
+\bibitem{BBvH} A.~S. Bandeira, M.~T. Boedihardjo and R.~van Handel, Matrix concentration inequalities and free probability, \emph{Invent. Math.} \textbf{234} (2023), no.~1, 419--487, \href{https://doi.org/10.1007/s00222-023-01204-6}{doi:10.1007/s00222-023-01204-6}; \href{https://arxiv.org/abs/2108.06312}{arXiv:2108.06312v2}, whose theorem numbers are cited.
+\bibitem{CRPW} V.~Chandrasekaran, B.~Recht, P.~A. Parrilo and A.~S. Willsky, The convex geometry of linear inverse problems, \emph{Found. Comput. Math.} \textbf{12} (2012), no.~6, 805--849, \href{https://doi.org/10.1007/s10208-012-9135-7}{doi:10.1007/s10208-012-9135-7}; \href{https://arxiv.org/abs/1012.0621}{arXiv:1012.0621v3}, whose theorem numbers are cited.
+\bibitem{Meckes} E.~S. Meckes, \emph{The Random Matrix Theory of the Classical Compact Groups}, Cambridge Tracts in Mathematics 218, Cambridge University Press, 2019, \href{https://doi.org/10.1017/9781108303453}{doi:10.1017/9781108303453}; theorem numbers as in the \href{https://case.edu/artsci/math/mwmeckes/elizabeth/Haar_book.pdf}{author's copy}.
+\end{thebibliography}
+\end{document}

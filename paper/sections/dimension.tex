@@ -1,0 +1,296 @@
+% Section: Recovery at the dimension count (input inside \section{...}\label{sec:dimension})
+% Labels: lem:dim-*
+
+This section proves Theorem~\ref{thm:dimension} and Corollary~\ref{cor:separation}. The procedure uses only fixed polynomials, an independent reserve of observations and one convex optimization. It uses the limiting string calculation of Section~\ref{sec:paths} and the variance estimates of Section~\ref{sec:repair}. No coupling with a uniformly random projection is needed here.
+
+Fix $1/2\le a<1$ with $k/n\to a$, and $b>a(2-a)$. A known overall scale can be divided out, so we take $s=1$. In this section we write
+\[
+c=1-a,
+\]
+so that $a(2-a)=1-c^2$; the cap $c$ of Section~\ref{sec:geometry} does not appear. All coefficients below are design constants for fixed $a$ and $b$, and all spectra are preselected: the event is asserted separately for each deterministic spectrum sequence. The frames are independent and uniformly random, and all Haar concentration estimates use $k$ proportional to $n$. We write $\|\cdot\|$ for the operator norm and $|H|_2=\|H\|_F/\sqrt n$, and use normalized trace inner products $\Tr(A^\top H)/n$ in the limiting calculations. For an odd integer $j$ and a matrix $Z$ put $[Z]^j=Z(Z^\top Z)^{(j-1)/2}$, the odd singular power.
+
+\subsection{The pilot iteration}\label{lem:dim-sec-pilot}
+
+Choose a fixed pilot observation rate $\beta$ strictly between $a(2-a)$ and $b$. Let $\Omega_0$ be an independent Bernoulli$(\beta)$ pilot set, $M_0=I-P_{\Omega_0}$ the projection onto pilot erasures, $p_0=1-\beta$, and
+\[
+\omega^2=\frac{1-\beta}{\beta}.
+\]
+(Section~\ref{lem:dim-sec-cert} explains how the pilot is drawn from the actual observations.) For a positive scalar $v$ put $m=a+v$ and define the scalar coefficients $l$, $D$ as in Lemma~\ref{lem:dim-filter} below, and
+\[
+C=\frac{a\bigl(c^2+4(2a-1)v\bigr)}{m},\qquad\rho=\frac vm+\frac{vC^2}{D}.
+\]
+For a matrix $Z$ define
+\[
+J=[Z]^5-2[Z]^3+Z,\qquad R=J-\frac lm\,Z,\qquad L=\frac vm\,Z+\frac{vC}{D}\,R,\qquad V_v(Z)=Z-\frac{L}{\rho}.
+\]
+Starting with $Z_0=P_{\Omega_0}X/\beta$ and $v_0=\omega^2a$, iterate
+\[
+A_i=V_{v_i}(Z_i),\qquad Z_{i+1}=A_i+P_{\Omega_0}(X-A_i)/\beta,\qquad v_{i+1}=\omega^2v_i\Bigl(\frac1{\rho_i}-1\Bigr),
+\]
+where $\rho_i$ is $\rho$ evaluated at $v_i$. The output $A$ is one of the $A_i$, taken before observation replacement, at a fixed index chosen in Section~\ref{lem:dim-sec-design}. All data operations use just the pilot entries and their locations. Each step is a fixed degree-five matrix polynomial with coefficients depending only on $a$, $b$ and $i$. Both the algorithm and the guarantee use the same pilot entries in every iteration.
+
+\subsection{The limiting calculation}\label{lem:dim-sec-limit}
+
+For the analysis consider first the exactly flat pilot target $S=UV^\top$ in place of $X$, in the limiting string algebra of Section~\ref{sec:paths}. Let $\xi=(M_0-p_0I)/\sqrt{p_0(1-p_0)}$ be the standardized erasure projection, so that
+\[
+P_{\Omega_0}/\beta=I-\omega\xi .
+\]
+Section~\ref{sec:paths} shows that $\xi$ maps a cross-type string that is not a single bare letter to a bare letter of the same norm, in the limiting orthonormal basis. Hence the initial $Z_0=S-\omega\xi S$ equals $S$ plus a combination $N$ of bare letters, of squared normalized norm $\omega^2|S|_2^2\to\omega^2a=v_0$.
+
+Suppose at some fixed step $Z=S+N$, where $N$ is a linear combination of bare letters of squared normalized norm $v$. For calculating trace moments the combination has the law of a square real matrix with independent Gaussian entries of variance $v/n$, independent of the deterministic algebra. This follows either by the creation rule or by the Gaussian realization in Section~\ref{sec:paths}. In this calculation the deterministic partial isometry in Gaussian coordinates is fixed independently of every Gaussian generator; adaptively choosing it in singular bases of the noise can invalidate the moment formulas. Its fixed canonical basis is available because the physical Haar bases have been removed in the path calculation. Coefficients and normalized traces here are limiting ones.
+
+\begin{lemma}\label{lem:dim-moments}
+Let $Z=S+N$ as above, with rank fraction $a$ and normalized noise variance $v$. The limiting normalized moments $M_j=\lim\Tr\bigl((ZZ^\top)^j\bigr)/n$ satisfy $M_0=1$, $M_j(0)=a$ for $j>0$, and
+\[
+\frac{dM_j}{dv}=j\sum_{i=0}^{j-1}M_iM_{j-1-i}.
+\]
+Consequently
+\begin{align*}
+M_1&=a+v,\\
+M_2&=a+4av+2v^2,\\
+M_3&=a+(6a+3a^2)v+15av^2+5v^3,\\
+M_4&=a+(8a+8a^2)v+(28a+28a^2)v^2+56av^3+14v^4,\\
+M_5&=a+(10a+15a^2)v+(45a+90a^2+15a^3)v^2+(120a+180a^2)v^3+210av^4+42v^5.
+\end{align*}
+Moreover the normalized pairing of $N$ with $[Z]^{2j-1}$ equals $(v/j)\,dM_j/dv$.
+\end{lemma}
+
+\begin{proof}
+Differentiate with $N=\sqrt v$ times a standard Gaussian combination. The derivative of $M_j$ is $j/v$ times the normalized pairing of $N$ with $[Z]^{2j-1}$, and cutting the distinguished Gaussian at each opposite position gives the formula. This is a fixed polynomial identity, so taking coefficients or differentiating the limiting polynomial is legitimate. Direct integration gives the displayed moments.
+\end{proof}
+
+In particular the normalized pairings of $N$ with $Z$, $[Z]^3$ and $[Z]^5$ are $v$, $2vM_1$ and $v(2M_2+M_1^2)$.
+
+\begin{lemma}\label{lem:dim-filter}
+Put
+\[
+l=M_3-2M_2+M_1,\qquad D=M_5-4M_4+6M_3-4M_2+M_1-\frac{l^2}{m}.
+\]
+In the limiting algebra, $R$ is orthogonal to $Z$, has squared norm $D$, and pairs with $N$ to give $vC$, since
+\[
+C=2M_2+M_1^2-4M_1+1-\frac lm .
+\]
+For $1/2\le a<1$ and $0<v\le c^2/(2-a)$ we have $D>0$. Then $L$ is the orthogonal projection of $N$ onto the span of $Z$ and $R$, $\rho$ is its squared norm divided by $v$, $0<\rho<1$, and $V_v(Z)-S$ is orthogonal to $N$ and has squared norm $v(1/\rho-1)$.
+\end{lemma}
+
+\begin{proof}
+The squared norm of $Z$ is $M_1=m$, and its pairing with $J$ is $l$, so $R$ is orthogonal to $Z$ and has squared norm $\|J\|^2-l^2/m=D$. By Lemma~\ref{lem:dim-moments} the pairing of $N$ with $J$ is $v(2M_2+M_1^2-4M_1+1)$, and the pairing with $Z$ is $v$, which gives $\langle N,R\rangle=vC$ with $C$ as displayed; this agrees with the closed form of $C$ above. Hence $L=(\langle N,Z\rangle/m)Z+(\langle N,R\rangle/D)R$ is the orthogonal projection of $N$, with squared norm $v^2/m+v^2C^2/D=v\rho$, provided $D>0$. Since $m-v=a$, we have $1-\rho=(aD-mvC^2)/(mD)$. Substituting the moments of Lemma~\ref{lem:dim-moments} gives the polynomial identity
+\[
+ aD-mvC^2=a\,v\,Q,\qquad Q=a(2-a)c^2-a(9a^2-26a+13)v+(50a^2-4a+4)v^2+(85a-16)v^3+17v^4 .
+\]
+For $1/2\le a<1$ the part of $Q$ linear in $v$ is at least the smaller of its values $a(2-a)c^2>0$ at $v=0$ and $ac^2(2a-1)(9-4a)/(2-a)\ge0$ at $v=c^2/(2-a)$, and the remaining terms are positive for $v>0$. Hence $Q>0$ on $0<v\le c^2/(2-a)$, so $aD>mvC^2\ge0$. This gives $D>0$ and $\rho<1$; also $\rho\ge v/m>0$. Finally $V_v(Z)-S=N-L/\rho$. Since $\langle N,L\rangle=|L|^2=v\rho$, this is orthogonal to $N$, and its squared norm is $v-2v+v/\rho=v(1/\rho-1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:dim-bare}
+In the setting of Lemma~\ref{lem:dim-filter}, the error $V_v(Z)-S$ has zero projection on every bare letter. Consequently, if $Z_i=S+N_i$ with $N_i$ a bare-letter combination of squared norm $v_i$, then $Z_{i+1}=S+N_{i+1}$ with $N_{i+1}$ a bare-letter combination of squared norm $v_{i+1}=\omega^2v_i(1/\rho_i-1)$.
+\end{lemma}
+
+\begin{proof}
+In products of $S$, $N$ and their transposes, the only possible one-letter term with no deterministic neighbors is in direction $N$, for the $L$-to-$R$ output. This follows by expanding the multiplication rules of Section~\ref{sec:paths}, since the unpaired bare factor is a copy of $N$ and contractions are scalar. Naming a letter by an earlier inside string never identifies it with a product in the orthonormal basis. Since $V_v(Z)-S$ is orthogonal to $N$ by Lemma~\ref{lem:dim-filter}, its bare-letter component vanishes. Hence $\xi$ applied to this error gives only bare letters and preserves its norm. Since
+\[
+Z_{i+1}-S=(I-P_{\Omega_0}/\beta)(A_i-S)=\omega\xi(A_i-S),
+\]
+the stated recursion follows. The argument takes place in the limiting algebra, so vanishing normalized errors at finite $n$ are harmless by the fixed-product moment bounds of Section~\ref{sec:paths}.
+\end{proof}
+
+The zero bare-letter component of the error is what lets the reused pilot act as fresh noise at every step.
+
+\subsection{The scalar inequality}\label{lem:dim-sec-scalar}
+
+\begin{lemma}\label{lem:dim-scalar}
+For $1/2\le a<1$ and $0<v\le c^2/(2-a)$ we have $\rho>c^2$.
+\end{lemma}
+
+\begin{proof}
+In this proof only, $A,B,G,H,I,K$ denote scalars. Let $D_j$ be the coefficients of $mD/v$ in ascending powers of $v$ through degree five. The expansions of Lemma~\ref{lem:dim-moments} give
+\begin{align*}
+D_0&=ac^2, & D_1&=a(6a^3-10a^2+14a-6), & D_2&=7a(15a^2-6a+1),\\
+D_3&=135a^2-20a+4, & D_4&=102a-16, & D_5&=17.
+\end{align*}
+Multiplying $\rho-c^2$ by $m^2D/(va)$ gives
+\[
+a\bigl[c^2+4(2a-1)v\bigr]^2-\bigl[c^2-(2-a)v\bigr]\frac{mD}{v}=v\bigl[A+Bv+Gv^2+Hv^3+Iv^4+Kv^5\bigr],
+\]
+where
+\begin{align*}
+A&=a^2c^2(1+10a-6a^2), & B&=16a(2a-1)^2+(2-a)D_1-c^2D_2,\\
+G&=(2-a)D_2-c^2D_3, & H&=(2-a)D_3-c^2D_4,\\
+I&=(2-a)D_4-17c^2, & K&=17(2-a).
+\end{align*}
+Since $m$, $D$, $v$ and $a$ are positive, it suffices to show that the bracket is positive. The checks below use only $1/2\le a\le1$.
+\begin{itemize}
+\item $0\le A\le31/96$, since $ac\le1/4$ and $1+10a-6a^2\le31/6$. With $z=2a-1$,
+\[
+16(B+8A)/a=5+40z+186z^2+168z^3-55z^4-24z^5\ge0 .
+\]
+\item $G\ge2$. Indeed $(2-a)D_2$ has derivative at least $7\cdot(3/4)\cdot9$, whereas the derivative of $c^2D_3$ is $c(-540a^2+330a-28)\le1$. At $a=1/2$, $G=9/4$.
+\item $H\ge32$, since $(2-a)D_3$ is increasing (its derivative $-405a^2+580a-44$ is positive) and $c^2D_4$ is decreasing. At $a=1/2$, $H=263/8$. Also $I,K>0$.
+\end{itemize}
+Since $v\le c^2/(2-a)\le1/6$, the bracket is at least $A(1-8v)+2v^2+32v^3$. This is positive through $v=1/8$. Above $1/8$ the last two terms are at least $6v^2$, and $6v^2/(8v-1)\ge1/2>A$ on $(1/8,1/6]$. This proves the strict inequality.
+\end{proof}
+
+\begin{lemma}\label{lem:dim-pilot}
+In the limiting algebra for the flat target, $0<v_i\le v_0<c^2/(2-a)$ for all $i$, and $v_{i+1}\le\omega^2(c^{-2}-1)\,v_i$ with $\omega^2(c^{-2}-1)<1$. The squared normalized norm of $A_i-S$ equals $v_i(1/\rho_i-1)<v_i(c^{-2}-1)$. Consequently, for any fixed accuracy there is a finite pilot length, independent of $n$, for which $|A_i-S|_2$ is below that accuracy with probability tending to one.
+\end{lemma}
+
+\begin{proof}
+Initially $v_0=a(1-\beta)/\beta<c^2/(2-a)$, which is equivalent to $\beta>a(2-a)$. By Lemma~\ref{lem:dim-scalar}, as long as $v_i$ is in this interval each step has multiplier $\omega^2(1/\rho_i-1)<\omega^2(c^{-2}-1)$, and $\omega^2(c^{-2}-1)<1$ is again equivalent to $\beta>a(2-a)$. So we stay in the interval, and $v_i$ decreases geometrically. Lemma~\ref{lem:dim-filter} gives the squared norm of $A_i-S$. The finite-$n$ statement follows from the limiting one by Lemma~\ref{lem:dim-bare}.
+\end{proof}
+
+At $a=1/2$ this filter and the half-rank filter of Remark~\ref{lem:dim-half} need not have the same span for positive $v$. Either filter works.
+
+\begin{remarkx}[A half-rank filter]\label{lem:dim-half}
+At $a=1/2$ the following filter may be used instead; in this remark only, the letters $m,x,t,D,\rho,R,L$ refer to it. Take $\beta$ strictly between $3/4$ and $b$, and $v_0=\omega^2/2$. For a positive scalar $v$ put
+\[
+m=\tfrac12+v,\qquad x=\frac1{2m},\qquad t=1-x=\frac vm,\qquad D=1-3x^3+4x^4-x^5-x^6,\qquad\rho=t\Bigl(1+\frac{x^6}{D}\Bigr).
+\]
+For an argument $Z$ write $Y=Z/\sqrt m$, and set
+\[
+R=[Y]^5-4[Y]^3+(3+x^3)Y,\qquad L=\frac v{\sqrt m}\Bigl[Y+\frac{x^3}{D}R\Bigr],\qquad V_v(Z)=Z-L/\rho,
+\]
+with the same updates as in Section~\ref{lem:dim-sec-pilot}. Write $m_j$ for the normalized $j$-th moment of the singular values of $Y$. The even moments are
+\[
+m_2=1,\quad m_4=2,\quad m_6=5-x^3,\quad m_8=14-8x^3+2x^4,\quad m_{10}=42-45x^3+20x^4-x^5 .
+\]
+For verification form the symmetric dilation of $Y$. The deterministic part has even moments $(2x)^j/2$ at order $2j$ for $j\ge1$, with odd moments zero. The Gaussian off-diagonal part has variance parameter $t$. In a moment expansion, paired Gaussian occurrences must be noncrossing at leading order, and each innermost closure takes the scalar trace on the opposite block. Both diagonal block traces for a contiguous even power coincide by the two singular spectra, and an odd power is off diagonal. Thus if $F(z)=1+\sum_jm_{2j}z^{2j}$, the interval after a Gaussian opening contributes $tz^2F(z)$ on closure. Reading a word from the outside, every deterministic factor left outside the Gaussian pairs has a sequence of such closed intervals in each gap, including both ends. Equivalently
+\[
+F(z)=\sum_{j\ge0}d_{2j}z^{2j}\bigl(1-tz^2F(z)\bigr)^{-2j-1},\qquad d_0=1,\quad d_{2j}=(2x)^j/2\ (j\ge1).
+\]
+This formal recursion produces the displayed coefficients by successive substitution. It follows directly from the Gaussian integration-by-parts recursion of Section~\ref{sec:paths}. In the same way the normalized inner products of $N$ with $Y$, $[Y]^3$, $[Y]^5$ are $v/\sqrt m$ times $1$, $2m_2$, $2m_4+m_2^2$, by pairing the distinguished $N$ against each opposite Gaussian position. It follows that $Y$ and $R$ are orthogonal, their squared norms are $1$ and $D$, and the normalized $\langle N,R\rangle$ equals $(v/\sqrt m)x^3$. Hence $L$ is the orthogonal projection of $N$ onto their span, with squared norm $v\rho$. For $0<t\le1/4$ the denominators are positive; for example
+\[
+D=t(4-10t+17t^2-16t^3+7t^4-t^5).
+\]
+More precisely $\rho>1/4$, since
+\[
+4tx^6-(1-4t)D=t^2(2+3t+4t^2-11t^3+5t^4)>0 .
+\]
+Also $\rho<1$, since $1-\rho=x(3-5t+7t^2-6t^3+2t^4)/(4-10t+17t^2-16t^3+7t^4-t^5)$, whose numerator quartic has no real root. Therefore $V_v(Z)-S=N-L/\rho$ is orthogonal to $N$ and has squared norm $v(1/\rho-1)\le3v$. The zero bare-letter argument of Lemma~\ref{lem:dim-bare} applies unchanged. Initially $t=1-\beta<1/4$, and $v$ decreases by at least the geometric factor $3\omega^2<1$.
+\end{remarkx}
+
+\subsection{A fixed interval of spectra}\label{lem:dim-sec-spectra}
+
+Write $A(X)$ for the output of a fixed number of pilot steps applied to the data of $X$, and $A(S)$ for the same computation applied to the flat target on the same pilot locations.
+
+\begin{lemma}\label{lem:dim-interval}
+Fix $\eta>0$ and choose the pilot length so that the flat limiting normalized error of Lemma~\ref{lem:dim-pilot} is below $\eta/4$. There is $d\in(0,1/2]$, depending on $a$, $b$ and $\eta$, such that for every deterministic spectrum with $\sigma_i\in[1-d,1+d]$ for all $i$, with probability tending to one $|S-A(X)|_2\le\eta$.
+\end{lemma}
+
+\begin{proof}
+The operator norms of all matrices in this fixed pilot are bounded by fixed constants with high probability, uniformly for $\Sigma$ with entries in $[1/2,3/2]$. To see this, generate the frames as in Section~\ref{sec:repair}: take independent full Haar frames and insert an independent $k\times k$ Haar matrix $O$ in the nonzero block, so that $X=UO\Sigma V^\top$ and $S=UOV^\top$. Both initial maps in $O$ have bounded Euclidean norm and are odd. All the induction and directional bounds of Section~\ref{sec:repair} for fixed odd polynomial computations apply, including jointly for the flat and nonflat runs on the same data locations. On these bounded balls the fixed singular polynomials are Lipschitz in Frobenius norm with fixed constants, by telescoping. The pilot masks are Euclidean contractions. Therefore
+\[
+|A(X)-A(S)|_2\le C_{\beta,\eta}\,|X-S|_2\le C_{\beta,\eta}\max_j|\Sigma_{jj}-1|
+\]
+on an event of probability tending to one, using $|X-S|_2\le\sqrt{k/n}\,\max_j|\Sigma_{jj}-1|$. The constant does not depend on the spectrum in this interval. By Lemma~\ref{lem:dim-pilot}, $|A(S)-S|_2<\eta/4$ with probability tending to one. Choosing $d$ sufficiently small after choosing $\eta$ gives $|S-A(X)|_2\le\eta$ with high probability. This step needs only continuity at one flat spectrum, with a fixed iteration count.
+\end{proof}
+
+\subsection{Exact tilted certificate}\label{lem:dim-sec-cert}
+
+Let $R_0$ restrict to the pilot erasures, so $R_0^\top R_0=M_0$, let $B$ be the true normal projection, and put $r=M_0(S-A)$ with $A=A(X)$.
+
+\begin{lemma}\label{lem:dim-gap}
+There is a fixed $g>0$ such that $G=R_0BR_0^\top$ has smallest eigenvalue at least $g$ with probability tending to one. One may take $g$ smaller than the limiting lower edge at any fixed erasure density between $p_0$ and $c^2$.
+\end{lemma}
+
+\begin{proof}
+The pilot erasure density is $p_0=1-\beta<1-a(2-a)=c^2=(1-a)^2$. The operator $B$ is the tensor product of the two complement projections, both of rank $n-k$, so the relevant density in Blanchi's theorem~\cite[Theorem~7.1]{Blanchi} is $q=(1-a)^2$. Apply Lemma~\ref{lem:geom-gap} at $p=p_0$, which uses the same interlacing argument.
+\end{proof}
+
+We use the thinning of Section~\ref{sec:repair}, restated for this $r$. Conditional on the frames and the pilot mask on the gap event, let $F_i$, $i$ in the pilot erased set $I$, be the normal matrices obtained by applying $BR_0^\top G^{-1}$ to the coordinate vectors of $I$; they satisfy $(F_i)_l=\delta_{il}$ for $l\in I$. Retain each pilot erasure independently with probability $\theta$, with indicators $T_i$ drawn last, and put
+\[
+\Delta=-\sum_{i\in I}\frac{(T_i-\theta)\,r_iF_i}{1-\theta}.
+\]
+Then $B\Delta=\Delta$, and $S-A+\Delta$ vanishes on the retained set. Section~\ref{sec:repair} shows, for an $r$ of this kind with $|r|_2\le\eta$, that $\max_i|r_i|=o_P(1)$, that $\max_{i\in I}n\,\E_Or_i^2\le\eta^2/p_0+o_P(1)$, and that the expected norm of $\Delta$ is controlled by symmetrization, contraction and a Gaussian comparison.
+
+The hypotheses of Section~\ref{sec:repair} apply to $r$. The two starting matrices $S$ and $X$ are jointly odd linear images of the common orientation $O$, with bounded norms, bounded frame derivatives, and row-column permutation equivariance after averaging over the frames. The computation may use $P_{\Omega_0}=I-M_0$. Neither normality of $S-A$ nor availability of $S$ to the decoder is needed in those estimates.
+
+\begin{lemma}\label{lem:dim-delta}
+Fix $\theta\in(0,1)$ with $1-b<\theta p_0<p_0$, and suppose $|S-A|_2\le\eta$ with probability tending to one, where
+\[
+\frac{2\sqrt{\pi/2}\,\eta}{(1-\theta)\sqrt{p_0g}}<\frac14 .
+\]
+Then $\|\Delta\|\le1/2$ with probability tending to one.
+\end{lemma}
+
+\begin{proof}
+For this application a fixed $\eta$ must work, so we strengthen the last estimate of Section~\ref{sec:repair}. For any fixed $h>0$ the same symmetrization, sign contraction and Gaussian comparison hold with the convex nondecreasing function $(\|\cdot\|-h)_+$ in place of the norm, giving
+\[
+\E_T\bigl(\|\Delta\|-h\bigr)_+\le\E_g\Bigl(\sqrt{\pi/2}\,\Bigl\|\sum_{i\in I}g_ir_iF_i\Bigr\|/(1-\theta)-h\Bigr)_+,
+\]
+where the $g_i$ are independent standard Gaussians. By Bandeira, Boedihardjo and van Handel~\cite[Corollary~2.2 and Lemma~2.5]{BBvH}, as used in Section~\ref{sec:repair}, the scaled Gaussian norm on the right has conditional mean at most $2\sqrt{\pi/2}\,\eta/[(1-\theta)\sqrt{p_0g}]+o_P(1)$. Its Lipschitz constant in the Gaussian variables is at most $\sqrt{\pi/2}\max_i|r_i|/[(1-\theta)\sqrt g]=o_P(1)$. Gaussian Poincar\'e therefore makes its conditional standard deviation $o_P(1)$. The leading mean bound is below $1/4$; take $h=1/3$. Conditional Markov on the positive part, capped at probability one before averaging, gives $\|\Delta\|\le1/2$ with probability tending to one. This choice precedes the pilot length and the spectrum width, and the coefficient of $\eta$ is independent of both.
+\end{proof}
+
+\sub{Drawing the nested samples from the data}
+The decoder simulates the nested samples from the available observations as follows. Draw counts of the pilot set, the non-retained pilot erasures and the retained pilot erasures from the multinomial law with $N=n^2$ trials and category probabilities $\beta$, $(1-\theta)p_0$, $\theta p_0$. The enlarged observation set is the pilot set together with the non-retained pilot erasures. If the enlarged observation count exceeds the available count $|\Omega|$, declare failure; this event has vanishing probability by strict slack, since $\beta+(1-\theta)p_0=1-\theta p_0<b$. Otherwise take a uniform ordered sample of that many available positions, and use its first pilot-count positions for $\Omega_0$. By symmetry of the available set, this couples to the two independent-stage masks before the overflow check. Extra observations can only shrink the feasible space with $A$ held fixed. The proof variables $G$, $S$, $B$ and $\Delta$ are never computed by the algorithm.
+
+\begin{lemma}\label{lem:dim-growth}
+On the events of Lemmas~\ref{lem:dim-gap} and~\ref{lem:dim-delta}, for every $H$ vanishing on all observations,
+\[
+\|X+H\|_*-\langle A,X+H\rangle-\bigl(\|X\|_*-\langle A,X\rangle\bigr)\ge\frac{\sqrt g}2\,\|H\|_F .
+\]
+In particular $X$ is the unique minimizer of $\|Y\|_*-\langle A,Y\rangle$ subject to $P_\Omega Y=P_\Omega X$.
+\end{lemma}
+
+\begin{proof}
+By convexity and Lemma~\ref{lem:thr-subgrad}, the objective increase is at least the directional derivative $\langle S-A,H\rangle+\|BH\|_*$. The matrix $H$ is supported on the actual erasures, which lie in the retained set under the coupling of the nested samples described above. There $S-A+\Delta$ vanishes, so $\langle S-A,H\rangle=-\langle\Delta,H\rangle=-\langle\Delta,BH\rangle\ge-\|\Delta\|\,\|BH\|_*$. Hence the increase is at least
+\[
+(1-\|\Delta\|)\,\|BH\|_*\ge\frac12\|BH\|_F\ge\frac{\sqrt g}2\|H\|_F .
+\]
+The last inequality uses the pilot gap, since $H$ is supported on a subset of the pilot erasures: $\|BH\|_F^2=\langle H,BH\rangle\ge g\|H\|_F^2$. This proves sharp growth and uniqueness for the computed tilt.
+\end{proof}
+
+\subsection{Design constants and the order of choices}\label{lem:dim-sec-design}
+
+The following explicit choices suffice; they exclude any lower bound on the admissible spectral width. Recall $q=(1-a)^2=c^2$ in the notation of Section~\ref{sec:geometry}, and $1-q=a(2-a)$. Put
+\[
+\beta=\frac{b+a(2-a)}2,\qquad p_0=1-\beta,\qquad\theta=\frac12\Bigl[1+\frac{1-b}{p_0}\Bigr],\qquad p'=\frac{p_0+q}2,
+\]
+and
+\[
+g=\frac12\Bigl(\sqrt{q(1-p')}-\sqrt{p'(1-q)}\Bigr)^2,\qquad\eta=\frac{(1-\theta)\sqrt{p_0g}}{32}.
+\]
+Then $1-b<\theta p_0<p_0<p'<q$. The lower edge $b_-(p',q)$ at density $p'$ (Lemma~\ref{lem:geom-gap}) is twice $g$, and by interlacing the pilot gap exceeds $g$ with probability tending to one.
+The leading conditional mean bound of Lemma~\ref{lem:dim-delta} is $2\sqrt{\pi/2}/32<1/4$. Use the filter of Section~\ref{lem:dim-sec-pilot} with its stated coefficients, and take as output $A=A_i$ for the first $i$ with
+\[
+v_i\bigl[(1-a)^{-2}-1\bigr]<\eta^2/16 .
+\]
+This suffices because $\rho_i>(1-a)^2$ by Lemma~\ref{lem:dim-scalar}, so the flat limiting squared error $v_i(1/\rho_i-1)$ is below $\eta^2/16$. The geometric multiplier bound of Lemma~\ref{lem:dim-pilot} proves finite termination. Perturbation continuity, Lemma~\ref{lem:dim-interval}, gives a positive width $d$ without the algorithm ever needing to know it. These constants can make the algorithm impractical.
+
+The order of choices is: first the thinning $\theta$ and the gap $g$, then $\eta$, then the finite depth, and last the spectrum width $d$. The unknown frames and polar factor enter only the proof.
+
+\subsection{Algorithmic interpretation}\label{lem:dim-sec-alg}
+
+\begin{lemma}\label{lem:dim-alg}
+On the events of Lemmas~\ref{lem:dim-gap}--\ref{lem:dim-growth}, the convex program of Lemma~\ref{lem:dim-growth} can be solved to Frobenius accuracy $0<\eps<1$ with $O_{a,b}(n\log(2\sqrt n/\eps))$ singular value decompositions in real arithmetic.
+\end{lemma}
+
+\begin{proof}
+Given $A$, start with the zero-filled observations. The initial Frobenius error is at most $2\sqrt n$. On the high-probability operator bound for $A$, every feasible-space subgradient has Frobenius norm at most $L_0=C\sqrt n$, for a fixed known upper bound $C$; alternatively use $L_0=\sqrt n+\|A\|_F$. A subgradient is obtained by subtracting $A$ from a polar subgradient and zeroing the observed positions. With known radius $\tau$ and growth lower bound $\mu=\sqrt g/2$, run projected subgradient descent for $T_0=\lceil(4L_0/\mu)^2\rceil$ steps of size $\tau/(L_0\sqrt{T_0})$, keeping the point with smallest objective among the $T_0$ input iterates. Squared-distance telescoping bounds its objective gap by $\tau L_0/\sqrt{T_0}\le\mu\tau/4$, hence its distance to $X$ by $\tau/4$. Halve $\tau$ and repeat until the desired tolerance. The algorithm uses $O_{a,b}(n\log(2\sqrt n/\eps))$ singular value decompositions for $0<\eps<1$ on this event. One can cap $T_0$ at $n^2$ for a polynomial worst-case budget, since the high-probability bound is eventually smaller. All constants are fixed for each $a$ and $b$. The gap lower bound is available from the spectral edge formula.
+\end{proof}
+
+This is a real-arithmetic statement with fixed design parameters, not a finite-precision bit guarantee. The exact target is the unique minimizer, while finite iteration supplies the requested accuracy. No assertion of exact finite-bit output for a continuous target is intended. Since $2\sqrt n\le n$ for $n\ge4$, the bound is $O(n\log(n/\eps))$ as stated in Theorem~\ref{thm:dimension}.
+
+\subsection{Optimality of the dimension count}\label{lem:dim-sec-lower}
+
+\begin{lemma}\label{lem:dim-lower}
+Suppose the limiting $b<a(2-a)$. Fix an interval $[s_-,s_+]$ of positive width in $(0,\infty)$. No measurable decoder, possibly using an auxiliary random seed, recovers $X$ exactly with probability tending to one for every preselected spectrum with entries in $[s_-,s_+]$.
+\end{lemma}
+
+\begin{proof}
+Put $\delta_n=k(2n-k)$, the dimension of the smooth manifold of $n\times n$ matrices of rank $k$. The observed count is below $\delta_n$ with probability tending to one. Put any smooth probability density on a smaller open set of strictly ordered, distinct positive singular values in the allowed interval, independently of the frames. This gives an absolutely continuous law on an open subset of the $\delta_n$-dimensional smooth rank-$k$ manifold. In local SVD coordinates the only residual ambiguity for distinct ordered singular values is finite simultaneous signing. The full rank of the differential follows by solving the two-by-two skew equations for each pair of unequal singular values, and using the nonzero singular values on the complementary blocks.
+
+For any fixed mask with fewer than $\delta_n$ entries, the analytic coordinate restriction has locally constant rank almost everywhere. In each connected analytic chart a maximal nonzero minor vanishes only on a null set, and the zero-rank case is immediate. In constant-rank coordinates the data are independent of at least one local coordinate. Fubini's theorem implies that every measurable decoder recovers the truth exactly only on a set of measure zero there, also after conditioning on any auxiliary random seed. This proves impossibility under the smooth prior: the success probability averaged over the prior is at most $\PP(|\Omega|\ge\delta_n)\to0$. Hence for each $n$ some spectrum in the interval has success probability at most $\PP(|\Omega|\ge\delta_n)$, and along the sequence of these spectra the decoder fails with probability tending to one.
+\end{proof}
+
+This argument has no such implication for a single known repeated spectrum, and it gives no minimax lower bound on approximate error.
+
+\subsection{Proofs of Theorem~\ref{thm:dimension} and Corollary~\ref{cor:separation}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dimension}]
+Divide the data by the known scale $s$. Fix the constants of Section~\ref{lem:dim-sec-design} in the stated order. By Lemma~\ref{lem:dim-gap} the pilot gap $g$ holds with probability tending to one, since $p_0<(1-a)^2$. With the stated $\eta$, Lemma~\ref{lem:dim-pilot} gives a finite pilot length at which the flat limiting error is below $\eta/4$, and Lemma~\ref{lem:dim-interval} gives $d=d(a,b)>0$ such that $|S-A|_2\le\eta$ with probability tending to one for every spectrum with $\sigma_i/s\in[1-d,1+d]$. Lemma~\ref{lem:dim-delta} then gives $\|\Delta\|\le1/2$, after the nested samples are drawn from the data as described in Section~\ref{lem:dim-sec-cert}, whose overflow event has vanishing probability. Lemma~\ref{lem:dim-growth} gives uniqueness and growth with $\mu=\sqrt g/2$; the growth inequality is unchanged by the scaling, since both of its sides are homogeneous of degree one in $(X,H)$. The matrix $A$ is computed by a fixed number of degree-five matrix polynomial steps, and Lemma~\ref{lem:dim-alg} gives the algorithmic bound. The converse is Lemma~\ref{lem:dim-lower}. No uniformity as $b$ approaches $a(2-a)$ is claimed.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:separation}]
+Let $a(2-a)<b<b_1(a)$, and take a simple spectrum with $\sigma_i/s\in[1-d,1+d]$, with $d=d(a,b)$ from Theorem~\ref{thm:dimension}. By Theorem~\ref{thm:dimension}, with probability tending to one the procedure recovers $X$. A simple spectrum has largest multiplicity one, which is $o(n)$, so Theorem~\ref{thm:allnorms} gives, with probability tending to one, a completion strictly smaller than $X$ in every orthogonally invariant norm. Both events hold together with probability tending to one.
+\end{proof}
+
+Three bounds should be kept separate. Exact uniqueness is an optimizer statement. The subgradient method has polynomial iteration complexity to a specified accuracy in real arithmetic with singular value decompositions. Dimension below the threshold rules out universal exact recovery over a positive-width interval via a smooth prior. No finite-precision implementation, positive minimax lower bound for relative error or useful finite sample size is proved. The objective $\|Y\|_*-\langle A,Y\rangle$ is convex but depends on the observations, which distinguishes it from an orthogonally invariant norm. The admissible spectra include arbitrarily split, simple spectra in the interval, and the width $d(a,b)$ is not uniform as $b$ decreases to $a(2-a)$.

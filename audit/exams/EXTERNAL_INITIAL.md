@@ -1,0 +1,18 @@
+STAGE: INITIAL
+VERDICT: NOT-BROKEN (within the probes below; exposure was not clean, see EXPOSURE)
+CLAIM: HANDOFF.md TASK (i) and (ii) as stated there, 23 December 2026. (iii) not probed.
+
+EVIDENCE
+P1 Endpoints. b_c → 1 as c → 0 (the t²/c² term forces t → 0 and E T² = 1, giving a(2−a)+(1−a)² = 1) and b_c → a(2−a) as c → ∞ (take t = 2). b_c is nonincreasing in c. At b = 1 there are no erasures and C = 0. Consistent.
+P2 Gaussian benchmark. At c = 1 the formula is algebraically the ALMT Proposition 4.7 statistical dimension for square matrices: with ρ = a and y = 1 the Marchenko–Pastur factor is the quarter circle, and ALMT's expression ρ + (1−ρ)[ρ(1+τ²) + (1−ρ)∫(u−τ)₊² φ] equals a(2−a) + a(1−a)τ² + (1−a)² E(T−τ)₊². Quadrature (midpoint rule, 2·10⁴ nodes; E T² checks to 1.000000005) gives b_1 = 0.35114, 0.65525, 0.90542, 0.98861 at a = 0.1, 0.25, 0.5, 0.75. The stated 0.9054 at a = 1/2 is confirmed.
+P3 Dimension count. Feasibility of M(S+Z) = 0 with Z in the (n−k)²-dimensional normal space imposes (1−b)n² equations, so generic feasibility needs 1−b ≤ (1−a)², i.e. b ≥ a(2−a). This matches divergence of C below a(2−a).
+P4 Row and column counts for (ii). Exact recovery of rank k needs at least k observations in each row and column. Rows carry about bn > a(2−a)n ≥ an = k. Not violated.
+P5 Lower bound in (ii). Below a(2−a)n² observations, a smooth prior on an open set of the rank-k manifold has positive-dimensional fibres, so any measurable decoder is exact only on a null set. Consistent with the claim and correctly limited to an interval of spectra: an exactly flat spectrum lies on a smaller manifold (dimension fraction 2a − 3a²/2 = 5/8 at a = 1/2), which the claim does not address.
+P6 Multiplicity hypothesis in (i). With Σ = I_k, a simultaneous decrease of the operator norm needs a k-by-k symmetric block to be positive definite, which a trace lower bound does not give. So the o(n) hypothesis is used and the stated scope is not obviously too broad. Simple spectra satisfy it, so the hypothesis is not vacuous.
+P7 Universality sanity. The coordinate mask has third moment κ = (1−2p)/√(p(1−p)) ≠ 0 for p ≠ 1/2, which a Gaussian or Haar projection lacks. The claimed threshold does not depend on p beyond the count. This is the expected universality pattern (only second-order structure at leading order), consistent with the empirical matrix-completion curve of Donoho, Gavish and Montanari (2013). No contradiction, but every moment calculation must show that third and higher cell moments are subleading.
+P8 Quantifiers. (ii) is per preselected spectrum sequence. A spectrum chosen after the mask is outside the claim. No refutation attempted there.
+
+COVERAGE: Endpoints, benchmark identity, dimension and row counts, lower-bound logic, multiplicity scope, moment pattern, quantifiers. Not probed: the operator-norm side of (i) away from c = 1, the uniform-subset vs Bernoulli coupling, (iii).
+DEPENDENCIES: ALMT Proposition 4.7 (formula only). No theorem of Blanchi used here.
+EXPOSURE: NOT CLEAN. Before writing this file the examiner (Claude Opus 5.5, same model family as the authors and the earlier examiners) had read REVIEW.md, DESIGN.md, scope.md, threshold.md, ranks.md and paths.md in full, the verdict lines of all ten reports in exam/, and Blanchi's Theorem 7.1 and Corollary 7.3. In the same session it had checked the algebra of ranks.md §§1–2 exactly in rational arithmetic (all coefficients match). repair.md and tilt.md not yet opened. This initial is therefore not a sealed statement-only probe; treat it as INTERNAL-NONINDEPENDENT.
+RESOURCES: One core, text tools and one numerical quadrature script (scratchpad check_c.py, under 10 CPU seconds). No simulation of the recovery problem.

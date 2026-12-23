@@ -1,0 +1,32 @@
+# Cold claims-consistency audit 4: matrix-completion-phase-transition (draft 1.0.0), 23 Dec 2026
+
+Paths relative to the release folder.
+
+| ID | surface:location | claim (short) | outcome | evidence | must-fix? |
+|---|---|---|---|---|---|
+| F1 | README.md "What is new", last bullet of "not new"; same omission in the section's first paragraph | "Blanchi also proved Vu, Chunikhina and Raich's prediction of the local rate ... from random entries, for observed fractions above a(2-a)" | WRONG (hypothesis dropped) | Blanchi Cor. 7.3 (hexagon:2612.06537v1) proves it for independent Haar spaces, and in the same corollary shows "Conjecture 1 of [18] fails" for deterministic rank-(m-k) targets. The bullet states neither restriction. Paper background, README "Earlier work" and ADMISSION all say "for random row and column spaces". Fix: add "for random row and column spaces" to the bullet and to "Blanchi's local rate ... applies ..." in the first paragraph. | YES |
+| F2 | audit/reports/rule1-return-audit.md:91; audit/README.md last-but-two paragraph | "Local file paths and private folder names have been removed from the reports" | WRONG; local path in a release file | Line 91: "RESOURCES: one Python script run on a virtual environment, single core". Fix: replace the path (e.g. "in a virtual environment"), regenerate MANIFEST.sha256. | YES |
+| C1 | paper "What is new", para 1 | "Blanchi's local rate ... applies above a(2-a)" | IMPRECISE | Omits "for random row and column spaces"; the background (p. 1) has it. Approved prose, so a change needs the author. | cosmetic |
+| C2 | ADMISSION.md approvals; audit/approved-prose end | approvals list includes "revisions ... after the claims check" | IMPRECISE | The later insertion of "uniform" is recorded as pending in audit/approved-prose but not mentioned in ADMISSION. | cosmetic (get the approval before the tag) |
+| C3 | ADMISSION A1 | 13/4/4 must-fix items; "Every item was addressed" | IMPRECISE | claims-check-1 M11 (the "Role of AI" wording) was left unchanged; no disposition is recorded. Suggest "addressed or kept as the author's fixed text (M11)". Counts 13, 4, 4 are right. | cosmetic |
+| C4 | ADMISSION A1, first bullet | the proof audit "did not re-derive rules 1-2 ... or the classification of returning paths" | IMPRECISE | EXTERNAL_AUDIT also lists the section-6 coupling as not re-derived (the Weingarten bound is part of rule 1). The coupling was later checked (proof-audit, Lemma 2.9). | cosmetic |
+| C5 | paper background para 2 (and README "Earlier work") | "Donoho, Gavish and Montanari matched it to the minimax risk" | IMPRECISE | arXiv:1302.2331v1 abstract: "We report extensive experiments showing that the phase transition ... coincides with the minimax risk curve". The match there is experimental. Suggest "observed numerically that ...". | cosmetic |
+| C6 | abstract / README intro / "What is new" | "a polynomial-time procedure" | IMPRECISE | Theorem 4: "randomized procedure", real arithmetic, accuracy eps. | cosmetic |
+| C7 | paper "What is new" | "the new counting step"; README "The new steps are ..." | note | The closing search caveat in the paper names Theorems 1-4 only (README's caveat covers all). | cosmetic |
+| N1 | ADMISSION A1 / audit/README | list of reviews | note | Archiving this report (or a fifth one) requires updating both, and MANIFEST. | before push |
+
+## Checked and consistent
+1. README introduction vs abstract (script): the only difference is TeX `$90.5\%$` vs `90.5%`.
+2. Theorems 1-4, Cor. 5 against abstract, paper "What is new", README "What is new", "Earlier work", Paper list and table, ADMISSION scope: ranges of a and b, o(n) multiplicity, known scale, spectral interval, w.h.p., converse hypotheses, b<=a(2-a). Table's conditional/unconditional entries agree with the proofs as cited and the earlier audits. No other must-fix.
+3. Credits: Blanchi Thm 7.1, Cor. 7.3, "No human has reviewed the mathematics" (PDF fetched); VCR against Crossref (title, journal, 70, 5940-5953, 2022); EYW Program (4); Wang-Su eq. (6); DGM quote on p. 12 and its ref. [9] = Tanner-Wei; Tanner-Wei test-matrix models, n=80, Figs. 3.3/3.4 captions; Hariri and Yan et al. abstracts and rank conditions; Chen et al. abstract; Kline v1.0.0 Sections 3, 4, 6, 9, 12 (coefficient risk open). No cross-surface contradiction of credit apart from F1.
+4. Printed numbers cited by README, ADMISSION, audit/README, introduction: Sections 1-6, Theorems 1-4, Cor. 5, Lemmas 2.2, 2.6, 2.7, 3.4-3.9, 5.2, 5.3, 6.2, Remark 6.6, equation (1). No "??" in the PDF.
+5. b_1(1/2)=0.905417, b_1(1/4)=0.655245; rank fraction at 65.5% = 0.2498; 3/4, 7/16. PDF SHA-256 f319557e...ded91 = VERIFICATION; `make paper` on a scratch copy gave the same hash, no undefined references. MANIFEST all OK and its file list equals the non-ignored files. audit/inputs SHA256SUMS all OK. EXTERNAL_INITIAL digest quoted in EXTERNAL_AUDIT matches. 32 pages (cited nowhere). Both check scripts run and support audit/README's description. Error counts (three wording errata, seven errata, 13/4/4) match; the Sections 2/4 and 6 errata are present in the TeX.
+6. Novelty: no unqualified "first"; bounded by the searched corpus.
+7. No process-history phrasing in README or paper.
+8. Privacy: grep of all release text files and PDF strings: no /Users paths, emails, other user names or private project names, no grade/rating/stance; only F2. Repo git identity is Jeff Kline with a noreply address; no commits yet.
+9. ADMISSION gate table agrees with its text; VERIFICATION agrees with Makefile and preamble; CITATION.cff agrees with README and LICENSE (repository URL will exist only after push); README status agrees with its closing sections; approved-prose revisions A-F are in main.tex.
+
+## Not reached
+Proof correctness (out of scope). Searches in the P1 log not rerun. ALMT Prop. 4.7, CoSn, CRPW, BBvH, Meckes numbering and the DOIs of the non-arXiv references other than VCR (rely on archived audits). OT, CR, Capponi-Stojnic full texts. Tanner-Wei figures not re-read by eye (captions and text only; 0.20n rests on earlier readings). Tanner-Wei's interval "rank about 0.20n" therefore not independently confirmed. audit/inputs read in part (DESIGN, scope; grep and hashes for the rest). "Role of AI" excluded. private/ and other scratch folders not read.
+
+VERDICT: NOT CLEAN — 2 must-fix items (F1, F2), both one-line fixes; no theorem statement is paraphrased wrongly.

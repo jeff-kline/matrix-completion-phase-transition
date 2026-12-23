@@ -1,0 +1,106 @@
+% Section: The threshold and the invariant-norm competitor (input inside \section{...}\label{sec:threshold})
+% Labels: lem:thr-*
+
+This section proves Theorems~\ref{thm:threshold} and~\ref{thm:allnorms}. It uses the notation of Section~\ref{sec:geometry}: $M=P_{\Omega^c}$ retains the erasures, $D_c=\{Z:\ BZ=Z,\ \|Z\|\le c\}$, and $|H|_2=\|H\|_F/\sqrt n$. Pairings are the ordinary trace pairing $\langle A,H\rangle=\Tr(A^\top H)$ unless stated otherwise. Only the recovery statement uses the exact certificates of Section~\ref{sec:repair} and Blanchi's theorem, through Lemmas~\ref{lem:geom-gap} and~\ref{lem:geom-exact}; the failure statements do not.
+
+\subsection{Recovery and strict failure}
+
+\begin{lemma}\label{lem:thr-subgrad}
+The subdifferential of the nuclear norm at $X$ is $S+D_1$. For every $H$ the one-sided directional derivative of $\|\cdot\|_*$ at $X$ in direction $H$ is
+\[
+\langle S,H\rangle+\|BH\|_* .
+\]
+\end{lemma}
+
+\begin{proof}
+Use the operator ball support representation $\|Y\|_*=\max_{\|W\|\le1}\langle W,Y\rangle$. Equality at $X$ forces a maximizing contraction $W$ to match every positive singular direction, $U^\top WV=I_k$, and then to have zero cross blocks, $(I-UU^\top)WV=0$ and $U^\top W(I-VV^\top)=0$, by norm saturation. Thus $W=S+Z$ with $Z=BW\in D_1$, and every such matrix attains the maximum. The subdifferential is this maximizing set. The directional derivative is the support function of the subdifferential, $\langle S,H\rangle+\max_{Z\in D_1}\langle Z,H\rangle=\langle S,H\rangle+\|BH\|_*$. This also follows by differentiating a support function through its compact maximizing set.
+\end{proof}
+
+A perturbation $H$ keeps the observed entries exactly when $MH=H$; we call such $H$ erased.
+
+\begin{lemma}\label{lem:thr-fail}
+If $0\notin M(S+D_1)$, equivalently $\cnorm>1$, then there is an erased $H$ along which the directional derivative of $\|\cdot\|_*$ at $X$ is strictly negative. In particular $X$ is not a minimizer of $\|Y\|_*$ subject to $P_\Omega Y=P_\Omega X$.
+\end{lemma}
+
+\begin{proof}
+Let $w\ne0$ be the nearest point to zero of the compact convex set $M(S+D_1)$, and put $H=-w$. Then $MH=H$. By the projection inequality $\langle M(S+Z),w\rangle\ge\|w\|_F^2$ for every $Z\in D_1$. Since $MH=H$, Lemma~\ref{lem:thr-subgrad} gives the derivative
+\[
+\max_{Z\in D_1}\langle S+Z,H\rangle=-\min_{Z\in D_1}\langle M(S+Z),w\rangle\le-\|w\|_F^2<0 .
+\]
+Hence $\|X+tH\|_*<\|X\|_*$ for small $t>0$, and $X+tH$ agrees with $X$ on $\Omega$.
+\end{proof}
+
+\begin{lemma}\label{lem:thr-unique}
+Suppose $\cnorm<1$, and let $R$ restrict to the erased set. If $RBR^\top$ has smallest eigenvalue $g>0$, then $X$ is the unique minimizer of $\|Y\|_*$ subject to $P_\Omega Y=P_\Omega X$.
+\end{lemma}
+
+\begin{proof}
+Let $Z_0$ attain $\cnorm$, so $BZ_0=Z_0$, $\|Z_0\|=\cnorm$ and $M(S+Z_0)=0$. For a nonzero erased $H$ we have $\langle S+Z_0,H\rangle=0$, so $\langle S,H\rangle=-\langle Z_0,BH\rangle\ge-\cnorm\|BH\|_*$. Also $\|BH\|_F^2=\langle H,BH\rangle\ge g\|H\|_F^2$ by the gap, so $BH\ne0$. By Lemma~\ref{lem:thr-subgrad} the directional derivative is at least $(1-\cnorm)\|BH\|_*>0$. Convexity yields $\|X+H\|_*>\|X\|_*$ for every nonzero erased $H$, which is uniqueness.
+\end{proof}
+
+These are global statements about every positive diagonal $\Sigma$. They do not presume uniqueness of low-rank completion outside the convex program. The criterion follows the finite-dimensional geometry in~\cite{Kline}, Section ``Basis pursuit: the criterion and its converse'', with the nuclear norm in place of the $\ell_1$ norm.
+
+\begin{proof}[Proof of Theorem~\ref{thm:threshold}]
+If $b<b_1$, then $\cnorm>1$ with probability tending to one by Theorem~\ref{thm:certificate} (Lemma~\ref{lem:geom-transfer} at $c=1$), and Lemma~\ref{lem:thr-fail} shows that $X$ is not a minimizer. Below the threshold the truth thus fails even to minimize.
+
+If $b>b_1$, then $\cnorm<1$ with probability tending to one by Lemma~\ref{lem:geom-exact} at $c=1$. The erasure fraction tends to $1-b<1-b_1<1-a(2-a)=q$, by Lemma~\ref{lem:geom-bc}. Hence the gap of $RBR^\top$ holds with probability tending to one by the same initial-mask argument, Lemma~\ref{lem:geom-gap}. Lemma~\ref{lem:thr-unique} shows that $X$ is the unique minimizer.
+\end{proof}
+
+\begin{remarkx}\label{lem:thr-almt}
+At $c=1$ the function $\bc$ is the Gaussian threshold for nuclear-norm recovery of Amelunxen, Lotz, McCoy and Tropp~\cite[Proposition~4.7, equation~(4.8)]{ALMT}; Section~\ref{sec:geometry} identifies it as the limit of $\sdim(K_1^\circ)/N$. The coordinate conclusion of Theorem~\ref{thm:threshold} is the extension to sampled entries. At $a=1/2$ the threshold is approximately $0.9054$ observed. No statement at $b=b_1$ about the probability of exact recovery is made.
+\end{remarkx}
+
+\subsection{Simultaneous failure of all orthogonally invariant norms}
+
+Assume $b<b_1$. We show that one missing-entry direction strictly decreases all Ky Fan sums when the largest multiplicity among the positive singular values is $o(n)$. It suffices to handle a fixed slightly higher $b$ still below $b_1$, to avoid endpoint cases: under the inclusion coupling of Section~\ref{sec:geometry}, a competitor that agrees with $X$ on a larger observed set agrees with it on a smaller one. We give a quantitative construction.
+
+Let $f$, $Z_j$ and the rate of Lemma~\ref{lem:geom-rate} be those of Section~\ref{sec:geometry} at $c=1$, with $M=P_{\Omega^c}$.
+
+\begin{lemma}\label{lem:thr-witness}
+There are a constant $\gamma>0$ and, for every sufficiently large fixed $j$, an erased matrix $r$ depending only on $S$, $B$ and the mask, such that with probability tending to one
+\begin{equation}\label{lem:thr-eq1}
+\langle S,r\rangle-\|Br\|_*\ge\gamma^2n/2
+\end{equation}
+and $\|r\|\le C_j$ for a constant $C_j$.
+\end{lemma}
+
+\begin{proof}
+Let $r^*=M(S+Z^*)$ for a minimizer $Z^*$ of $f$ on $D_1$. By Lemma~\ref{lem:geom-transfer}, with probability tending to one $|r^*|_2\ge\gamma$ for some fixed $\gamma>0$. The point $r^*$ is the projection of zero onto the convex image $M(S+D_1)$, so $\langle M(S+Z),r^*\rangle\ge\|r^*\|_F^2$ for every $Z\in D_1$. Since $Mr^*=r^*$, minimizing over $Z\in D_1$ gives, with unnormalized trace pairing,
+\[
+\langle S,r^*\rangle-\|Br^*\|_*\ge\|r^*\|_F^2 .
+\]
+Replace $r^*$ by $r=M(S+Z_j)$ at a sufficiently large fixed $j$. The projection inequality gives $|r-r^*|_2^2\le2(f(Z_j)-\min f)\le1/j$, by Lemma~\ref{lem:geom-rate} with $c=1$. Each term on the left divided by $n$ is $1$-Lipschitz in $|\cdot|_2$, by Cauchy--Schwarz: $|\langle S,h\rangle|/n\le\sqrt{k/n}\,|h|_2$ and $\|Bh\|_*/n\le|Bh|_2\le|h|_2$. Hence with high probability the left side is at least $n(\gamma^2-2/\sqrt j)$, which gives~\eqref{lem:thr-eq1} for large $j$.
+
+Moreover $\|r\|\le C_j$ with probability tending to one. For example, take the polynomial replacement of clips in the proof of Lemma~\ref{lem:geom-poly}, which does not use the hypothesis $b_0>b_{c_0}$, to a sufficiently small fixed normalized error, and use that polynomial residual itself as $r$ throughout~\eqref{lem:thr-eq1}, taking $j$ larger to allow slack; its operator norm is bounded by the uniform polynomial bounds of Section~\ref{sec:repair}.
+In either case the witness depends only on $S$, $B$ and the mask.
+\end{proof}
+
+\begin{lemma}\label{lem:thr-pd}
+Suppose the largest multiplicity among $\sigma_1,\dots,\sigma_k$ is $o(n)$, and let $r$ be as in Lemma~\ref{lem:thr-witness}. With probability tending to one, on every block of indices with equal positive singular values the compression of the symmetric part of $U^\top rV$ is positive definite, simultaneously for all blocks.
+\end{lemma}
+
+\begin{proof}
+Conditional on $S$, $B$ and the mask, the simultaneous rotation of both positive singular frames is independent and uniform on $O(k)$: fix bases $U_0,V_0$ with $U_0V_0^\top=S$; then $U=U_0H$ and $V=V_0H$ with $H$ uniform on $O(k)$ and independent of $r$. In these fixed bases for the polar isometry, form the symmetric part $D$ of the positive $k\times k$ block $U_0^\top rV_0$. Its trace is $\langle S,r\rangle\ge\gamma^2n/2$, and $\|D\|\le C_j$. The actual block $U^\top rV$ has symmetric part $H^\top DH$.
+
+For a unit test vector $x$, the vector $Hx$ is uniform on the sphere, and $x^\top H^\top DHx$ concentrates around $\Tr D/k\ge\gamma^2n/(2k)$ by sphere concentration. On a block of size $o(n)$ take a $1/4$-net for the deviation from this scalar. The net costs $\exp(o(n))$, and there are at most $n$ blocks. Hence the compression of $H^\top DH$ to every equal-positive-singular-value block is positive definite with probability tending to one, simultaneously. This does not require a lower bound on a singular-value spacing.
+\end{proof}
+
+\begin{lemma}\label{lem:thr-kyfan}
+On the event of Lemmas~\ref{lem:thr-witness} and~\ref{lem:thr-pd}, write $s_i(Y)$ for the sum of the $i$ largest singular values of $Y$. For some $t>0$ the matrix $Y=X-tr$ satisfies $P_\Omega Y=P_\Omega X$ and $s_i(Y)<s_i(X)$ for every $i=1,\dots,n$.
+\end{lemma}
+
+\begin{proof}
+Along $X-tr$, at $t=0+$ all $k$ positive singular values have strictly negative first derivatives. Indeed apply the symmetric dilation to $X$ and to the perturbation. Restricted to an eigenspace at a positive, possibly repeated, singular value, the perturbation is exactly the negative of the compressed symmetric block of Lemma~\ref{lem:thr-pd}. The first derivatives are its eigenvalues, as follows by orthogonal block decomposition and the Schur complement against the separated eigenvalues at fixed $n$. Thus every partial sum through $k$ decreases for all sufficiently small positive $t$.
+
+The full sum $s_n=\|\cdot\|_*$ decreases, since by Lemma~\ref{lem:thr-subgrad} and~\eqref{lem:thr-eq1} its derivative in direction $-r$ is $-\langle S,r\rangle+\|Br\|_*\le-\gamma^2n/2<0$. The intervening sums $s_i$, $k<i<n$, are bounded by the full sum, and at $X$ they had the same value as that full sum. Hence for some $t>0$ all $n$ partial sums are strictly smaller than at $X$. The entries on the observations are unchanged because $r$ is erased.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:allnorms}]
+Take $Y=X-tr$ from Lemma~\ref{lem:thr-kyfan}; $Y\ne X$ since $\langle S,r\rangle>0$. Every orthogonally invariant norm is a support function against its invariant dual ball. By the singular-value trace inequality, a maximizing dual matrix for $Y$ can be aligned with $Y$, so that $\|Y\|=\sum_iw_i\sigma_i(Y)$ with nonnegative nonincreasing weights $w_1\ge\dots\ge w_n\ge0$, not all zero. The same weights aligned with $X$ give a matrix of the dual ball, so $\|X\|\ge\sum_iw_i\sigma_i(X)$. Summation by parts with $w_{n+1}=0$ gives
+\[
+\|X\|-\|Y\|\ge\sum_{i=1}^n(w_i-w_{i+1})\bigl(s_i(X)-s_i(Y)\bigr)>0,
+\]
+since every weight difference is nonnegative and at least one, including the last against zero, is positive.
+\end{proof}
+
+This is one competitor for all norms, even if the norm is chosen after seeing the data. No comparable simultaneous assertion is made here for macroscopic equal positive singular blocks, or for nonconvex rank objectives.

@@ -1,0 +1,14 @@
+# Data-only construction and dependency checks
+
+These are binding clarifications for the phase-two draft. The archived proof reviews use the original file digests.
+
+1. In the path comparison E is an orthogonal coordinate projection, the auxiliary full-space projection is independent of the Haar bases, and coefficients of the limiting comparisons are fixed (convergent coefficients work by continuity). In the filter calculation the deterministic partial isometry in Gaussian coordinates is fixed independently of every Gaussian generator. Adaptively choosing it in singular bases of the noise can invalidate the moment formulas. Its fixed canonical basis is available because the Haar physical bases have been removed in the path calculation.
+2. The pilot extension to 1/2≤a<1 uses **both** complement ranks n−k, so the density in [Blanchi's Theorem 7.1](https://hexagonmath.org/pdf/2612.06537v1) is q=(1−a)². Use the limiting parameter a, with k/n approaching it, and preselected positive spectra. All Haar concentration estimates use k proportional to n. The complementary-column component flip remains available because n−k tends to infinity. The fixed design is independent of the unknown positive singular values. The event is asserted separately for each preselected spectrum sequence.
+3. Here are explicit choices for the decoder, excluding any lower bound on the admissible spectral width. Put b_dim=1−q, β=(b+b_dim)/2, p₀=1−β, θ=[1+(1−b)/p₀]/2. Set p'=(p₀+q)/2 and
+       
+       g = (√[q(1−p')]−√[p'(1−q)])²/2,
+       η = (1−θ)√(p₀g)/32.
+
+   The lower edge is twice g. By interlacing the pilot gap exceeds g with probability tending to one. The leading conditional mean bound in tilt.md §4 is 2√(π/2)/32<1/4. In ranks.md use the filter with its stated coefficients. Choose the first i with v_i(q⁻¹−1)<η²/16, where in this line q=(1−a)². This q differs from the pilot noise ratio notation in tilt.md. Equivalently the stopping test is v_i[(1−a)^(−2)−1]<η²/16. It suffices because ρ_i>(1−a)². The geometric multiplier bound proves finite termination. Perturbation continuity gives positive width without the algorithm ever needing to know it. These constants can make the algorithm impractical.
+4. For the theorem on the minimum certificate norm take the target cap c and pilot cap c'<c. Use the slack ε=c−c' in the current repair.md. The original cap-one text and its revised form are the same argument with a different final Markov threshold.
+5. Three bounds should be kept separate. Exact uniqueness is an optimizer statement. The subgradient method has polynomial iteration complexity to specified accuracy in real arithmetic with SVD. Dimension below threshold rules out universal exact recovery over a positive-width interval via a smooth prior. No finite-precision implementation, positive minimax lower bound for relative error or useful finite sample size is proved.

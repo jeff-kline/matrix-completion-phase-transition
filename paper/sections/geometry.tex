@@ -1,0 +1,178 @@
+% Section: Gaussian geometry and the certificate norm (input inside \section{...}\label{sec:geometry})
+% Labels: lem:geom-*
+
+Throughout this section $N=n^2$, $q=(1-a)^2$, and $T$ has the quarter-circle density $\sqrt{4-x^2}/\pi$ on $[0,2]$. We write $M$ for an orthogonal projection on $\R^{n\times n}$ that retains the erasures. In the coordinate model $M=P_{\Omega^c}$. In the comparison model $M$ is a uniformly random orthogonal projection of the same rank fraction, independent of $(U,V)$. Write $\|\cdot\|$ for the operator norm, $\|\cdot\|_F$ for the Frobenius norm, $\|\cdot\|_*$ for the nuclear norm, and
+\[
+|H|_2=\|H\|_F/\sqrt n .
+\]
+For $c>0$ let
+\[
+D_c=\{Z:\ BZ=Z,\ \|Z\|\le c\},\qquad K_c=\operatorname{cone}(S+D_c).
+\]
+Thus $\cnorm\le c$ exactly when $0\in M(S+D_c)$ with $M=P_{\Omega^c}$, and $\cnorm>c$ exactly when $M(S+Z)\ne0$ for every $Z\in D_c$.
+
+\subsection{The function \texorpdfstring{$b_c$}{b\_c}}\label{lem:geom-sec-bc}
+
+Put
+\[
+\phi_c(t)=\frac{a(1-a)\,t^2}{c^2}+q\,\E(T-t)_+^2,\qquad t\ge0,
+\]
+so that $\bc=a(2-a)+\min_{t\ge0}\phi_c(t)$ by~\eqref{eq:bc}.
+
+\begin{lemma}\label{lem:geom-bc}
+For each $c>0$ the function $\phi_c$ has a unique minimizer $t_c$, and $0<t_c\le2$. The map $c\mapsto\bc$ is continuous and strictly decreasing on $(0,\infty)$. It tends to $1$ as $c\downarrow0$ and to $a(2-a)$ as $c\to\infty$.
+\end{lemma}
+
+\begin{proof}
+The right derivative of $\phi_c$ at zero is $-2q\,\E T<0$, so every minimizer is positive. The first term of $\phi_c$ is strictly convex and the second is convex, so the minimizer is unique. For $t\ge2$ the second term vanishes and the first increases, so $t_c\le2$. Thus the minimizer is bounded locally uniformly in $c$, and $\bc-a(2-a)$ is the minimum over the compact interval $[0,2]$ of a function jointly continuous in $(c,t)$. Hence $c\mapsto\bc$ is continuous. If $c<c'$, then, since $t_c>0$,
+\[
+\bc-a(2-a)=\phi_c(t_c)>\phi_{c'}(t_c)\ge\phi_{c'}(t_{c'})=b_{c'}-a(2-a),
+\]
+so the map is strictly decreasing. As $c\to\infty$, $\phi_c(2)=4a(1-a)/c^2\to0$, so $\bc\to a(2-a)$. As $c\downarrow0$, fix $\delta>0$. For $t\ge\delta$ the first term is at least $a(1-a)\delta^2/c^2$, and for $t<\delta$ the second is at least $q\,\E(T-\delta)_+^2$. Since also $\phi_c(0)=q\,\E T^2=q$, the minimum tends to $q$ as $c\downarrow0$ and then $\delta\downarrow0$. Hence $\bc\to a(2-a)+(1-a)^2=1$.
+\end{proof}
+
+\subsection{Geometry in the Gaussian model}\label{lem:geom-sec-gauss}
+
+The cone $K_c$ is closed, by compactness of $S+D_c$ and its separation from zero; indeed $\langle S,S+Z\rangle=\|S\|_F^2=k$ for every $Z\in D_c$. We use polar cones with nonpositive pairing, $K^\circ=\{W:\langle W,x\rangle\le0\text{ for all }x\in K\}$, and the ordinary trace pairing $\langle A,H\rangle=\Tr(A^\top H)$. Distances in this subsection are in the unnormalized Frobenius metric. The statistical dimension of a closed convex cone $K$ is $\sdim(K)=\E\|\Pi_K(Y)\|_F^2=\E\operatorname{dist}^2(Y,K^\circ)$ for a standard Gaussian matrix $Y$~\cite{ALMT}. By orthogonal cone decomposition $\sdim(K)+\sdim(K^\circ)=N$.
+
+\begin{lemma}\label{lem:geom-dist}
+For every $n\times n$ matrix $Y$,
+\[
+\operatorname{dist}^2(Y,K_c)=\min_{s\ge0}\Bigl[\|(I-B)Y-sS\|_F^2+\sum_i\bigl(\sigma_i(BY)-cs\bigr)_+^2\Bigr].
+\]
+\end{lemma}
+
+\begin{proof}
+A point of $K_c$ is $sS+W$ with $s\ge0$, $BW=W$ and $\|W\|\le cs$. Since $BS=0$, the matrix $S$ lies in the range of $I-B$, so the squared distance from $Y$ splits as $\|(I-B)Y-sS\|_F^2+\|BY-W\|_F^2$. Minimizing the second term over the operator ball of radius $cs$ in the range of $B$ clips the singular values of $BY$ at $cs$, and leaves $\sum_i(\sigma_i(BY)-cs)_+^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:geom-sdim}
+As $n\to\infty$, $\sdim(K_c)/N\to1-\bc$ and $\sdim(K_c^\circ)/N\to\bc$.
+\end{lemma}
+
+\begin{proof}
+Let $Y$ be an $n\times n$ standard Gaussian matrix, independent of $(U,V)$. Divide the expression of Lemma~\ref{lem:geom-dist} by $N$ and put $t=cs/\sqrt{n-k}$. The first term is
+\[
+\frac{\|(I-B)Y\|_F^2}{N}-\frac{2s\langle(I-B)Y,S\rangle}{N}+\frac{s^2k}{N}.
+\]
+The range of $I-B$ has dimension $N-(n-k)^2$, so the first part tends to $a(2-a)$. The last part is $t^2k(n-k)/(c^2N)\to a(1-a)t^2/c^2$. The linear cross term vanishes, since $\langle Y,S\rangle$ is Gaussian of variance $k$ and $s=O(\sqrt n)$ for bounded $t$. The nonzero block of $BY$ is a square Gaussian matrix of order $n-k$. By the usual Gaussian singular value law, the empirical law of $\sigma_i(BY)/\sqrt{n-k}$ tends to the law of $T$; the same limit follows from the Wick recursion of Section~\ref{sec:paths}. Hence the second term tends to $q\,\E(T-t)_+^2$. These limits hold uniformly on compact $t$ intervals in probability, by equicontinuity and bounded empirical second moments in probability. Minimizers are tight by the first term, comparing with $t=0$. Hence $\operatorname{dist}^2(Y,K_c)/N\to\bc$ in probability. Since $0\in K_c$, the ratio is bounded by $\|Y\|_F^2/N$, which gives uniform integrability. Thus $\sdim(K_c^\circ)/N=\E\operatorname{dist}^2(Y,K_c)/N\to\bc$, and $\sdim(K_c)/N\to1-\bc$ by orthogonal cone decomposition.
+\end{proof}
+
+This computes the deformed threshold without an interchange of minimum and expectation. At $c=1$ the cone $K_1$ is the normal cone of the nuclear norm at $X$, its polar $K_1^\circ$ is the closure of the descent cone, and the limit is the formula of Amelunxen, Lotz, McCoy and Tropp~\cite[Proposition~4.7, equation~(4.8)]{ALMT}.
+
+\begin{lemma}\label{lem:geom-haar}
+Let $M$ be a uniformly random orthogonal projection of rank $m$ on $\R^{n\times n}$, independent of $(U,V)$, with $m/N\to1-b$.
+\begin{enumerate}
+\item If $b<\bc$, then there is a constant $\gamma>0$ such that, with probability tending to one,
+\[
+\inf_{Z\in D_c}|M(S+Z)|_2\ge\gamma.
+\]
+\item If $b>\bc$, then with probability tending to one $0\in M(S+D_c)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The orientation of $S$ and $B$ can be fixed for this argument, because the random projection is uniform in the full matrix space and independent of $(U,V)$.
+
+(1) The unit section of $K_c$ has Gaussian width at most the square root of $\sdim(K_c)$, by projection and Jensen's inequality. Represent $M$ as the projection onto the row space of a standard Gaussian $m\times N$ map $A$. Gordon's inequality~\cite[Theorem~3.2]{CRPW} and Gaussian Lipschitz concentration imply that, with high probability, the least value of $\|Ax\|_F$ on this unit section is at least a positive constant times $\sqrt N$. Here we use that $m/N$ exceeds $1-\bc=\lim\sdim(K_c)/N$ strictly, by Lemma~\ref{lem:geom-sdim}. The full operator norm of $A$ is $O(\sqrt N)$ by nets. Projecting onto its row space therefore gives a fixed positive gain on $K_c$: $\|Mx\|_F\ge\gamma'\|x\|_F$ for $x\in K_c$, with a fixed $\gamma'>0$. Finally $\|S+Z\|_F\ge\|S\|_F=\sqrt k$ for $Z\in D_c$, since $S$ is orthogonal to $Z$, and $k/n\to a>0$.
+
+(2) Apply the same argument to $K_c^\circ$ and the projection $I-M$, whose rank fraction tends to $b>\bc=\lim\sdim(K_c^\circ)/N$. It shows that $I-M$ has no kernel on $K_c^\circ\setminus\{0\}$, so the range of $M$ meets $K_c^\circ$ only at zero. This implies $0\in M(S+D_c)$. Otherwise strict separation of zero from this compact convex image gives $w$ with $\langle w,M(S+Z)\rangle<0$ for every $Z\in D_c$. Then $Mw$ lies in the range of $M$, it is nonzero, and $\langle Mw,S+Z\rangle<0$ for every $Z\in D_c$, so $Mw\in K_c^\circ$, a contradiction.
+\end{proof}
+
+\subsection{A finite iteration transfers the distance}\label{lem:geom-sec-iter}
+
+In this subsection we use the normalized trace inner product $\Tr(A^\top H)/n$, whose norm is $|\cdot|_2$. Consider the minimization of
+\[
+f(Z)=\tfrac12|M(S+Z)|_2^2,\qquad Z\in D_c .
+\]
+Starting from $Z_0=0$, iterate
+\begin{equation}\label{lem:geom-eq-iter}
+Z_{j+1}=\clip_c\bigl[B\bigl(Z_j-M(S+Z_j)\bigr)\bigr],
+\end{equation}
+where $\clip_c$ replaces every singular value $x$ by $\min(x,c)$. Projection onto $D_c$ in $|\cdot|_2$ is exactly this composition of $B$ and clipping, so~\eqref{lem:geom-eq-iter} is projected gradient descent with unit step.
+
+\begin{lemma}\label{lem:geom-rate}
+For every orthogonal projection $M$ and every $j\ge1$,
+\[
+f(Z_j)-\min_{D_c}f\le\frac{c^2}{2j}.
+\]
+\end{lemma}
+
+\begin{proof}
+The gradient of $f$ is $M(S+Z)$, which is $1$-Lipschitz in $|\cdot|_2$. Let $Z^*$ be a minimizer. The projection inequality and smoothness give
+\[
+f(Z_{i+1})-f(Z^*)\le\tfrac12\bigl(|Z_i-Z^*|_2^2-|Z_{i+1}-Z^*|_2^2\bigr),
+\]
+and $f(Z_i)$ is nonincreasing in $i$. Summing over $i<j$ gives $j\,(f(Z_j)-f(Z^*))\le|Z^*|_2^2/2\le c^2/2$, since $|Z^*|_2^2\le\|Z^*\|^2$.
+\end{proof}
+
+The bound is uniform over dimensions and masks.
+
+\begin{lemma}\label{lem:geom-transfer}
+Fix $c>0$ and $b\in(0,1)$. For the coordinate projection $M=P_{\Omega^c}$, in either of the two sampling models of Section~\ref{sec:intro}, and for the uniformly random projection of Lemma~\ref{lem:geom-haar}, the minimum $\min_{D_c}f$ converges in probability to the same deterministic constant $f_\infty(c,b)$. If $b<\bc$, then $f_\infty(c,b)>0$, and $\cnorm>c$ with probability tending to one. If $b>\bc$, then $f_\infty(c,b)=0$.
+\end{lemma}
+
+\begin{proof}
+Section~\ref{sec:paths} shows the following. For a fixed iteration built from linear combinations with fixed scalar coefficients, the fixed multipliers $S$, $I-UU^\top$, $I-VV^\top$, the mask, transposes and singular-value clipping at a fixed level, every normalized Frobenius norm has the same deterministic limit in probability for the coordinate projection, uniform or Bernoulli, and for a uniformly random projection of the same limiting rank fraction, independent of the frames. The iterate $Z_j$ is such an iteration, so for each fixed $j$ the value $f(Z_j)$ has the same deterministic limit $\varphi_j$ in the two models. Since $f(Z_j)$ is nonincreasing in $j$, so is $\varphi_j$; let $f_\infty$ be its limit. By Lemma~\ref{lem:geom-rate}, in either model
+\[
+f(Z_j)-\frac{c^2}{2j}\le\min_{D_c}f\le f(Z_j).
+\]
+Sending $j$ to infinity after the dimension limit shows that $\min_{D_c}f\to f_\infty$ in probability in both models. In the random-projection model, Lemma~\ref{lem:geom-haar} gives $f_\infty\ge\gamma^2/2>0$ if $b<\bc$, and $f_\infty=0$ if $b>\bc$. In particular, for $b<\bc$ the coordinate minimum stays separated from zero, so no $Z\in D_c$ satisfies $P_{\Omega^c}(S+Z)=0$, and $\cnorm>c$ with probability tending to one.
+\end{proof}
+
+For $b>\bc$ the coordinate minimum tends to zero. That fact alone does not establish feasibility, which is the subject of the next subsection.
+
+\subsection{Exact feasibility with strict slack}\label{lem:geom-sec-exact}
+
+We use the repair of Section~\ref{sec:repair}, which we restate in words. Let $M_0$ erase entries independently with a fixed probability $p_0\in(0,q)$, independently of $(U,V)$, and let $R$ restrict to the erased set, so $R^\top R=M_0$. Suppose that for every arbitrarily small fixed $\eta>0$ a fixed polynomial computation produces a normal matrix $Z=BZ$ with, with probability tending to one,
+\[
+\|Z\|\le c',\qquad|M_0(S+Z)|_2\le\eta,
+\]
+where $c'$ is fixed independently of $\eta$. Here a polynomial computation uses linear combinations, $S$, $B$, $M_0$ (possibly reused) and odd singular-value polynomials, that is, finite sums of $W(W^\top W)^j$, with fixed coefficients. Suppose also that $RBR^\top$ has smallest eigenvalue at least a fixed $g>0$ with probability tending to one. Then for every fixed $\theta\in(0,1)$ and $\eps>0$, after each erasure is retained independently with probability $\theta$, with probability tending to one there is a normal $Z'$ with $\|Z'\|<c'+\eps$ such that $S+Z'$ vanishes on the retained erasures. The final erasure set is Bernoulli of rate $\theta p_0$.
+
+\begin{lemma}\label{lem:geom-gap}
+Fix $p\in(0,q)$. Let the erased set be either Bernoulli of rate $p$, or uniform of a size $m'$ with $m'/N\to p$, independent of $(U,V)$, and let $R$ restrict to it. Then there is a fixed $g>0$ such that $RBR^\top$ has smallest eigenvalue at least $g$ with probability tending to one.
+\end{lemma}
+
+\begin{proof}
+On $\R^{n\times n}=\R^n\otimes\R^n$ the operator $B$ is $(I-UU^\top)\otimes(I-VV^\top)$, the tensor product of two independent uniformly random projections of rank $n-k$ in dimension $n$, and $RBR^\top$ is its principal submatrix on the erased cells. Blanchi~\cite[Theorem~7.1]{Blanchi} treats $B=P_d\otimes\cdots\otimes P_1$ for a fixed $d\ge2$ and independent real Haar projections $P_j$ of ranks $k_j$ in dimensions $m_j$, with $N=\prod_j m_j\to\infty$, $\min_j m_j\ge N^{\gamma}$ for some $\gamma>0$ and $k_j/m_j\to\alpha_j\in(0,1)$. Put $q=\prod_j\alpha_j$ and let $S$ be a uniformly random set of $\lfloor p'N\rfloor$ coordinates, $0<p'<1$. Almost surely the least and greatest nontrivial eigenvalues of the compression $B_S$ converge to $b_\mp(p',q)$, where $b_\pm(p',q)=\bigl(\sqrt{q(1-p')}\pm\sqrt{p'(1-q)}\bigr)^2$, and for $p'\ne q$ the multiplicity of the eigenvalue zero is eventually $(|S|-\prod_j k_j)_+$. Here $d=2$, $m_1=m_2=n$ and $k_1=k_2=n-k$, so $q=(1-a)^2$; for $p'<q$ the compression has no zero eigenvalue and its smallest eigenvalue tends to $b_-(p',q)>0$.
+Apply the result at a fixed density $p'$ strictly between $p$ and $q$. By binomial concentration the erased set is contained, with probability tending to one, in a uniform set of density $p'$ under a common uniform order, and Cauchy interlacing shows that the smallest eigenvalue of a principal submatrix is at least that of any principal submatrix containing it.
+\end{proof}
+
+Blanchi's theorem is an external dependency of the upper bounds in this paper. No growing-order comparison or hard-edge limit at $p=q$ is required.
+
+\begin{lemma}\label{lem:geom-poly}
+Fix $0<c_0<c'$ and $b_0$ with $b_0>b_{c_0}$, and let $M_0$ erase entries independently at rate $p_0=1-b_0$. For every fixed $\eta>0$ there is a fixed polynomial computation, in the sense of the restatement above, producing a normal matrix $\tilde Z=B\tilde Z$ with $\|\tilde Z\|\le c'$ and $|M_0(S+\tilde Z)|_2\le\eta$ with probability tending to one.
+\end{lemma}
+
+\begin{proof}
+Since $b_0>b_{c_0}$, Lemmas~\ref{lem:geom-transfer} and~\ref{lem:geom-rate} give a fixed $j$ for which the $c_0$-clipped iterates~\eqref{lem:geom-eq-iter} with mask $M_0$ satisfy $|M_0(S+Z_j)|_2\le\eta/2$ with probability tending to one.
+
+Replace each clip by an odd polynomial, in chronological order. Given all earlier fixed polynomials, the next pre-clip matrix has operator norm bounded by some fixed constant with probability tending to one, uniformly in frames and mask, by the uniform polynomial bounds of Section~\ref{sec:repair}. Approximate the clipping function, extended oddly, uniformly on that interval to accuracy $\eps$ by a fixed odd polynomial. On the good event the resulting error at this step is at most $\eps$ in operator norm, hence also in $|\cdot|_2$. The exact step, as a function of its input, is nonexpansive in $|\cdot|_2$, because its linear part before clipping is $B(I-M_0)$ and clipping is a metric projection. Hence the accumulated normalized error is at most $j\eps$. The last polynomial output has operator norm at most $c_0+\eps$, because it approximates a clip at its own actual input. Every polynomial preserves the normal space, since it has no constant term and acts on singular values. Take $j\eps<\eta/2$ and $\eps<c'-c_0$. Then $\tilde Z$, the last polynomial output, has $\|\tilde Z\|\le c'$ and $|M_0(S+\tilde Z)|_2\le\eta/2+j\eps\le\eta$. The cap $c'$ is fixed independently of $\eta$.
+\end{proof}
+
+\begin{lemma}\label{lem:geom-exact}
+Fix $c>0$ and suppose $b>\bc$. Then $\cnorm<c$ with probability tending to one, in either sampling model, and also for any sequence of sampling fractions converging to $b$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:geom-bc}, select $c_0<c$ close enough to $c$ and $b_0<b$ close enough to $b$ that $b_0>b_{c_0}$. Use an initial Bernoulli erasure mask $M_0$ of rate $p_0=1-b_0$. Since $b_0>b_{c_0}>a(2-a)=1-q$, we have $0<p_0<q$. Take a fixed cap $c'$ strictly between $c_0$ and $c$. Lemma~\ref{lem:geom-poly} supplies, for each fixed $\eta>0$, the polynomial computation required by the repair of Section~\ref{sec:repair}, with $c'$ fixed independently of $\eta$. Lemma~\ref{lem:geom-gap} at $p=p_0$ supplies the gap $g$; for the initial mask only this fixed positive gap of $RBR^\top$ is used.
+
+Choose $\theta$ so that the retained erasure density $\theta p_0$ lies strictly between $1-b$ and $p_0$. Apply the repair with $\eps=c-c'$. It gives, with probability tending to one, a normal $Z'$ with $\|Z'\|<c$ such that $S+Z'$ vanishes on the retained erasures, a Bernoulli set of rate $\theta p_0$. (With target cap one, as in Section~\ref{sec:repair}, the final Markov step is taken at $1-c'$; here it is taken at $c-c'$, and only $c'<c$ is needed, with all operator ball radii fixed and finite.)
+
+The actual erasures, uniform or Bernoulli, can be coupled by inclusion into the retained set with probability tending to one. Use a common uniform order of the cells and compare counts: the actual erasure fraction tends to $1-b<\theta p_0$. A certificate still vanishes on every smaller set of erasures, so $P_{\Omega^c}(S+Z')=0$ and $\cnorm\le\|Z'\|<c$. The same comparison applies to any sequence of sampling fractions converging to $b$.
+\end{proof}
+
+The coupling of counts by a common uniform order follows the transfer between uniform and Bernoulli counts in~\cite{Kline}, Section ``Basis pursuit: the criterion and its converse''.
+
+\subsection{Proof of Theorem~\ref{thm:certificate}}\label{lem:geom-sec-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:certificate}]
+The properties of $c\mapsto\bc$ are Lemma~\ref{lem:geom-bc}. Fix $c>0$. If $b<\bc$, then $\cnorm>c$ with probability tending to one by Lemma~\ref{lem:geom-transfer}. The lower claim also transfers by inclusion, with strict slack if needed, to any sequence of sampling fractions converging to $b$. If $b>\bc$, then $\cnorm<c$ with probability tending to one by Lemma~\ref{lem:geom-exact}.
+
+Let $a(2-a)<b<1$. By Lemma~\ref{lem:geom-bc} there is a unique $c_*>0$ with $b_{c_*}=b$. For $c>c_*$ we have $\bc<b$, so $\cnorm<c$ with probability tending to one. For $0<c<c_*$ we have $\bc>b$, so $\cnorm>c$ with probability tending to one. Hence $\cnorm\to c_*$ in probability.
+
+Let $b\le a(2-a)$. For every $c>0$, Lemma~\ref{lem:geom-bc} gives $\bc>a(2-a)\ge b$, so $\cnorm>c$ with probability tending to one. Hence $\cnorm\to\infty$ in probability. This covers the case $b<a(2-a)$ of the theorem, and also $b=a(2-a)$.
+\end{proof}
+
+Both conclusions hold within the two sampling models of Section~\ref{sec:intro}, for uniformly random singular frames and every positive diagonal $\Sigma$; the certificate norm does not depend on $\Sigma$.
