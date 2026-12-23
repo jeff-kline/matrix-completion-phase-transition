@@ -8,4 +8,4 @@ The release manifest [`MANIFEST.sha256`](MANIFEST.sha256) gives SHA-256 digests 
 
 ## Draft record
 
-This is a draft, not a frozen candidate. The reading copy `paper/main.pdf` has SHA-256 `f319557ee5f27383dcd8a1a6c051b78ffd67657eeb363bfee67060abff4ded91`. The working notes given to the reviewers are in `audit/inputs/` with their digests in `audit/inputs/SHA256SUMS`.
+This is a draft, not a frozen candidate. The reading copy `paper/main.pdf` has SHA-256 `b0770285093d196b01cc7f1bbf3c488388d521a23d2f0b22e30b4f2c29103265`. The working notes given to the reviewers are in `audit/inputs/` with their digests in `audit/inputs/SHA256SUMS`.

@@ -53,7 +53,7 @@ Candès and Recht introduced exact matrix completion by nuclear-norm minimizatio
 | Theorem 3 | proved on paper |
 | Theorem 4 and Corollary 5 | proved on paper, conditional on Blanchi's Theorem 7.1; the converse below $a(2-a)$ is unconditional |
 
-No result depends on a numerical computation. The threshold values quoted in the paper, such as $b_1(1/2)\approx 0.9054$, are evaluations of the formula (1) for $b_c$ by numerical quadrature. Blanchi's theorem (hexagon:2612.06537v1) is a recent preprint whose author states that no human has reviewed it.
+No result depends on a numerical computation. The threshold values quoted in the paper, such as $b_1(1/2)\approx 0.9054$, are evaluations of the formula (1) for $b_c$ by numerical quadrature. Blanchi's theorem (hexagon:2612.06537v1) is a recent preprint whose author states that no human has reviewed it. A process-separated AI audit of the part used here, two factors with erased fraction below $(1-a)^2$, checked its proof through Blanchi's Theorem 1.1 and Propositions 2.1 and 3.1 and found no error ([report](audit/reports/blanchi-theorem-7-1-audit.md)). Three sub-steps were checked only in outline, and no independent human expert has examined it.
 
 Process-separated AI reviews have checked the proofs; no independent human expert has examined them. See [Verification](VERIFICATION.md) and the [release record](ADMISSION.md).
 

@@ -1,0 +1,32 @@
+# Claims check 7: edits reporting the audit of Blanchi's Theorem 7.1
+
+"Report" below means audit/reports/blanchi-theorem-7-1-audit.md.
+
+| ID (file:line) | claim | outcome | evidence | must-fix? |
+|---|---|---|---|---|
+| C1 audit/reports/blanchi-theorem-7-1-audit.md:197 | New archived report is free of private folder names | WRONG | "Nothing from the workspace, the private folder or other scratchpads was read." `the workspace` is the local workspace folder. audit/README.md:10 says "Local file paths and private folder names have been removed from the reports". Fix: e.g. "Nothing from the workspace outside the listed sources was read", then redo MANIFEST. | YES |
+| C2 audit/README.md:12 | "the README and the release record treat Blanchi's preprint as unreviewed" | WRONG (stale after this edit) | README.md:56 and ADMISSION.md:44, :55 now report a process-separated AI audit that "found no error". Fix: e.g. "...treat it as having no human review; the release's own AI audit of the part used is `reports/blanchi-theorem-7-1-audit.md`." | YES |
+| C3 ADMISSION.md:10 | Author approved "a sentence in the paper's Scope paragraph and one in the README" | WRONG (count) | Two sentences were added to each (git diff of main.tex and README.md; approved-prose:81-82 quotes two per file). approved-prose:79 "two added sentences" has the same ambiguity (there are four sentences, two per file). Fix: "two sentences in ... and two in ..." in both places. | YES |
+| C4 paper/main.tex:113; README.md:56 | "the part of that theorem used here, two factors with erased fraction below (1−a)^2" | IMPRECISE | The use is d=2, q=(1−a)^2, p'<q (geometry.tex:138-139, dimension.tex:195, :251; threshold.tex:4, :46), lower edge and absence of zero eigenvalues only. The report's title is "d=2, lower edge, zero multiplicity"; upper edge, multiplicity at one and (13) were not reached. The sentence does not say "lower edge", while geometry.tex:138 quotes both edges. "used here" limits it correctly; ADMISSION.md:44 is exact. Optional: "two factors, the lower edge, erased fraction below (1−a)^2". | no |
+| C5 main.tex:113; README.md:56; ADMISSION.md:44 | Proof checked "through Theorem 1.1 and Propositions 2.1 and 3.1" (and Section 4) | CONFIRMED | Report §2: "Thm 7.1 proof → Thm 1.1 → §4 → Prop 3.1 → Prop 2.1". All three labels exist in Blanchi (Theorem 1.1 p.2, Proposition 2.1 in §2, Proposition 3.1 in §3; Theorem 1.1's proof is §4). | no |
+| C6 same | "found no error" / "verified, with no correctness defect" | CONFIRMED | "VERDICT: VERIFIED"; "ERRATA: correctness defects: none found." The one unverifiable input, [13, Thm 5.17], was bypassed by a Beta/χ² argument. | no |
+| C7 main.tex:113; README.md:56; ADMISSION.md:44 | "Three sub-steps were checked only in outline" | CONFIRMED | Coverage, "Accepted in outline": (1) §3 large-label exclusion; (2) numerical values of radii c', c'' in (11); (3) uniform weak convergence of diagonal spectral measures. "end-of-§2 weak convergence (outline)" is item (3). | no |
+| C8 ADMISSION.md:44 | "three presentation notes" | CONFIRMED | ERRATA: (8) unstated Q'_i ≤ W; (10) typesetting; uncited "Haar concentration" in Thm 7.1. | no |
+| C9 ADMISSION.md:44 | "not blind" | CONFIRMED | "single auditor, not blind to the use." | no |
+| C10 ADMISSION.md:44 | Scope "(two factors, the lower edge and the zero multiplicity, erased fraction below (1−a)^2)"; scripts in checks/blanchi/ | CONFIRMED | Matches report title and target use; two scripts present and listed in MANIFEST. Scripts not rerun by this check. | no |
+| C11 README.md:56 | "no independent human expert has examined it" | IMPRECISE | "it" has no clear antecedent. Read as the theorem, it is a world claim the report cannot support; read as the audit, it differs from main.tex ("the audit is not an expert review"). Matches ADMISSION.md:55 better if reworded to the paper's form. Approved prose, so a change needs the author. | no |
+| C12 README.md:56 (context) | Blanchi's author states no human has reviewed it | CONFIRMED | "No human has reviewed the mathematics." | no |
+| C13 ADMISSION.md:55 | "A process-separated AI audit of the part used here found no error (see A1); it is not an expert review." | CONFIRMED | As C6; A1 bullet exists. | no |
+| C14 audit/README.md:7 | New report "audits the part of Blanchi's Theorem 7.1 that the paper uses, with its symbolic checks in checks/blanchi/" | CONFIRMED | Files exist. | no |
+| C15 audit/README.md:8 | "checks/blanchi/ holds those of the Blanchi audit, and the two described here are for the paper" | IMPRECISE | checks/blanchi/ also has two scripts, so "the two described here" is ambiguous. Suggest "rho2.py and half2.py, described here, are for the paper". The report calls its scripts "scratch/check_*.py"; they are archived under checks/blanchi/. | no |
+| C16 README.md:56 link | Relative link resolves | CONFIRMED | audit/reports/blanchi-theorem-7-1-audit.md exists. It is untracked, so it and checks/blanchi/ must be committed. | no |
+| C17 audit/approved-prose-2026-12-23.md:79-82 | Quotes are verbatim | CONFIRMED | Read against main.tex:113 and README.md:56: identical apart from \cite written as [Blanchi, ...] and the link folder (reports/..., which resolves from audit/). | no |
+| C18 ADMISSION.md:10; approved-prose:79 | Approval quoted "approved" | UNVERIFIABLE in full | The launching session's user messages include "approved"; the text shown to the author is not visible to this check. | no |
+| C19 report, privacy | No absolute path, user name, grade or rating | CONFIRMED (folder name: see C1) | grep for /Users, user name: no hit in the report or scripts. No grade or rating. Relative "scratch/" names at :50, :76, :198 (cosmetic). | no |
+
+## Coverage
+Read: git diff of ADMISSION.md, README.md, audit/README.md, approved-prose, VERIFICATION.md, MANIFEST, main.tex (via the edited paragraph and pdftotext of main.pdf, which contains the new sentences); the full report; both scripts (not executed); every Blanchi mention in paper/; Blanchi abstract, §1, Prop 3.1, §4, Theorem 7.1 and Corollary 7.3 passages. `shasum -c MANIFEST.sha256` reported no mismatch. private/ not read. No web access.
+Not checked: the mathematics of the audit itself.
+Follow-up if this report is archived: ADMISSION.md "Six claims checks" and audit/README.md "claims-check-1.md to claims-check-6.md" will need updating.
+
+MUST-FIX: 3; COSMETIC: 4; VERDICT: NOT CLEAN

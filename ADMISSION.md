@@ -7,7 +7,7 @@ Current verdict: NOT YET ADMITTED
 - the abstract, which is also the README introduction;
 - the background paragraphs and the "What is new" passage of the introduction;
 - the open-question paragraph;
-- revisions to the abstract, the background and "What is new" after the claims check ("proceed"); and one later word, "uniform" in two of these sentences ("yes, add uniform").
+- revisions to the abstract, the background and "What is new" after the claims check ("proceed"); and one later word, "uniform" in two of these sentences ("yes, add uniform"); and two sentences in the paper's Scope paragraph and two in the README reporting the audit of Blanchi's Theorem 7.1 ("approved").
 
 On 23 December 2026 the author approved the repository name `matrix-completion-phase-transition`, and decided against putting "Hadamard" in it, since the paper concerns matrices with uniformly random singular frames.
 
@@ -41,7 +41,8 @@ It found no earlier statement of Theorems 1–3. A cold claims check on 23 Decem
 - A proof audit of Sections 2 and 4 (`audit/reports/proof-audit-sections-2-4.md`): verified, with three wording errata, all applied.
 - A proof audit of Section 6, Lemma 3.4 and the constants taken from Meckes (`audit/reports/section-6-audit.md`): verified, with seven errata, all applied. The justification that $D>0$ and $\rho<1$ in Lemma 6.2 was replaced by an exact polynomial identity.
 - A check of the passages edited after those two audits (`audit/reports/post-audit-math-check.md`): no must-fix item. Two of its optional suggestions were applied afterwards.
-- Six claims checks of the README, abstract, introduction and records (`audit/reports/claims-check-1.md` to `claims-check-6.md`), with 13, 4, 4, 2, 1 and 0 must-fix items. Every item was fixed except item M11 of the first check, on the Role of AI paragraph, which is the author's standard text and was kept. The must-fix items of the second, third and fifth checks were all in the records.
+- An audit of the part of Blanchi's Theorem 7.1 used here (two factors, the lower edge and the zero multiplicity, erased fraction below $(1-a)^2$), through Blanchi's Theorem 1.1, Propositions 2.1 and 3.1 and Section 4 (`audit/reports/blanchi-theorem-7-1-audit.md`, with its symbolic checks in `audit/reports/checks/blanchi/`): verified, with no correctness defect and three presentation notes. Three sub-steps were accepted in outline. The auditor knew how the result is used here, so the audit was not blind.
+- Eight claims checks of the README, abstract, introduction and records (`audit/reports/claims-check-1.md` to `claims-check-8.md`), with 13, 4, 4, 2, 1, 0, 3 and 0 must-fix items; the seventh and eighth checked the sentences reporting the Blanchi audit and the records around them. Every item was fixed except item M11 of the first check, on the Role of AI paragraph, which is the author's standard text and was kept. The must-fix items of the second, third, fifth and seventh checks were all in the records.
 
 No archived audit re-derived Lemma 2.6's full two-edge expansion, Lemmas 3.5, 3.6, 3.8 and 3.9, or Section 5 beyond Lemmas 5.2 and 5.3. The proof audit of the working notes checked `threshold.md`, the note behind Sections 3 and 5, step by step.
 
@@ -51,7 +52,7 @@ No archived audit re-derived Lemma 2.6's full two-edge expansion, Lemmas 3.5, 3.
 
 **Named residual risks.**
 - Tanner and Wei's simulations show a gap at $n=80$ that Theorem 1 says must close as $n$ grows. No numerical check was run (the author's decision of 23 December 2026).
-- The positive statements depend on Blanchi's Theorem 7.1 (hexagon:2612.06537v1), whose author states that no human has reviewed it.
+- The positive statements depend on Blanchi's Theorem 7.1 (hexagon:2612.06537v1), whose author states that no human has reviewed it. A process-separated AI audit of the part used here found no error (see A1); it is not an expert review.
 
 **Scope.** Theorems 1–4 and Corollary 5, with the supporting results of Sections 2–6.
 
