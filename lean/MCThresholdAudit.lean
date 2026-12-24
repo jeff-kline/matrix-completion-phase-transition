@@ -1,6 +1,6 @@
 import MCThreshold
 
--- One #print axioms line per public theorem. CI fails on any axiom beyond
+-- One #print axioms line per main theorem (helpers are covered through them). CI fails on any axiom beyond
 -- propext, Classical.choice and Quot.sound.
 #print axioms MCThreshold.setup_check
 #print axioms MCThreshold.mom_zero
