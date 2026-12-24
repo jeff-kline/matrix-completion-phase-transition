@@ -69,11 +69,11 @@ theorem tilted_recovery_nonvacuous :
     have hUH : Uᵀ * H = 0 := by
       ext k j
       rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply, Matrix.transpose_apply,
-        hU0, hU1]
+        hU0 k, hU1 k]
       fin_cases j <;> simp [h00, h01]
     have hHU : H * U = 0 := by
       ext i k
-      rw [Matrix.mul_apply, Fin.sum_univ_two, hU0, hU1]
+      rw [Matrix.mul_apply, Fin.sum_univ_two, hU0 k, hU1 k]
       fin_cases i <;> simp [h00, h10]
     unfold normalProj
     rw [Matrix.sub_mul, Matrix.one_mul, Matrix.mul_assoc U, hUH, Matrix.mul_zero, sub_zero,
@@ -83,8 +83,8 @@ theorem tilted_recovery_nonvacuous :
     fin_cases i
     fin_cases j
     change (Uᵀ * U) 0 0 = (1 : Matrix (Fin 1) (Fin 1) ℝ) 0 0
-    rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply, Matrix.transpose_apply, hU0,
-      hU1, Matrix.one_apply_eq, mul_one, mul_zero, add_zero]
+    rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply, Matrix.transpose_apply, hU0 0,
+      hU1 0, Matrix.one_apply_eq, mul_one, mul_zero, add_zero]
   · intro q _
     simp
   · intro H hH
