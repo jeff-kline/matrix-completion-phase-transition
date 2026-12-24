@@ -8,7 +8,7 @@ We prove that nuclear-norm minimization from uniformly sampled entries has the s
 
 At half rank the threshold is about 90.5% of the entries, but for positive singular values sufficiently close to a known common scale, convex programs can recover $X$ from any fixed fraction above the dimension count, 75%. More generally, for $1/2\le a<1$ and every $b>a(2-a)$, we give a recovery procedure for positive singular values in an interval around a known common scale, of positive width depending on $a$ and $b$. A fixed number of degree-five matrix polynomial steps compute a linear term from the sample, and with probability tending to one nuclear-norm minimization with that term has $X$ as its unique solution. The procedure runs in polynomial time to any prescribed accuracy in real arithmetic.
 
-The proofs compare a fixed number of reuses of one sampling mask with a uniformly random projection, extending Kline's comparison for Hadamard and cosine sampling, and convert approximate dual feasibility into an exact certificate by thinning. The positive results depend on Blanchi's spectral-edge theorem. Parts of the proof of Theorem 4 and the uniqueness step of Theorem 1 are formalized in Lean 4.
+The proofs compare a fixed number of reuses of one sampling mask with a uniformly random projection, extending Kline's comparison for Hadamard and cosine sampling, and convert approximate dual feasibility into an exact certificate by thinning. The positive results depend on Blanchi's spectral-edge theorem. Lean 4 checks the deterministic steps of the recovery procedure and of uniqueness above the threshold.
 
 ## What is new
 
