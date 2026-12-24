@@ -1,8 +1,8 @@
 # Release record
 
-Current verdict: NOT YET ADMITTED
+**Current verdict: ADMITTED.** Version 1.0.0, 23 December 2026 (Chicago). Jeffery Kline. Admission is a release decision, not peer review or a certificate of correctness. Independent human expert review remains outstanding.
 
-23 December 2026. This is the release candidate for version 1.0.0 of *Matrix completion at the Gaussian threshold*. On 23 December 2026 the author approved, at draft level ([approved text](audit/approved-prose-2026-12-23.md)):
+23 December 2026. This is the record for version 1.0.0 of *Matrix completion at the Gaussian threshold*. On 23 December 2026 the author approved, at draft level ([approved text](audit/approved-prose-2026-12-23.md)):
 - the title;
 - the abstract, which is also the README introduction;
 - the background paragraphs and the "What is new" passage of the introduction;
@@ -14,8 +14,8 @@ On 23 December 2026 the author approved the repository name `matrix-completion-p
 | Gate | Result | Evidence |
 | --- | --- | --- |
 | P1 · Prior work and attribution | PARTIAL (searches not performed are listed in the log; the pre-tag rescan of 23 December 2026 found nothing new) | See below. |
-| A1 · Claims and verification | PASS for the candidate (the sixteenth claims check, 23 December 2026, was clean) | See below. |
-| R1 · Reproduction and archive | PENDING (tag, archive, DOI) | `make paper` builds the PDF; `MANIFEST.sha256` lists the tracked files. [Verification](VERIFICATION.md) |
+| A1 · Claims and verification | PASS (the sixteenth claims check, 23 December 2026, was clean) | See below. |
+| R1 · Reproduction and archive | PASS | `make paper` builds byte-identical PDFs twice, also from a clean `git archive` extraction and from the Zenodo archive; `MANIFEST.sha256` lists the tracked files. Tag, archive and DOI: see Publication below. [Verification](VERIFICATION.md) |
 
 **P1.** A logged scan on 23 December 2026 ([log](audit/P1-SEARCH-LOG.md)) covered:
 - GitHub repositories and code, with passing positive controls;
@@ -59,6 +59,13 @@ An examination re-derived Lemmas 3.1 to 3.9, Lemmas 5.1, 5.3 and 5.5 to 5.7 and 
 
 **Scope.** Theorems 1–4 and Corollary 5, with the supporting results of Sections 2–6.
 
-**Repository.** The repository is jeff-kline/matrix-completion-phase-transition on GitHub, private from 23 December 2026 and public since 23 December 2026. The archive route will be Zenodo's GitHub integration. The author controls visibility, push, tag, release, DOI and the site entry.
+**Repository.** The repository is jeff-kline/matrix-completion-phase-transition on GitHub, private from 23 December 2026 and public since 23 December 2026. The archive route is Zenodo's GitHub integration. The author controls visibility, push, tag, release, DOI and the site entry.
+
+**Publication.**
+- GitHub published v1.0.0 on 23 December 2026. The annotated tag `v1.0.0` (tag object defd906, tagger the author's GitHub noreply identity) points to commit 175e6b893cbf52e2e453503b41265ca61ea68cec. [Release](https://github.com/jeff-kline/matrix-completion-phase-transition/releases/tag/v1.0.0)
+- Zenodo record 25585290: version DOI [10.5281/zenodo.25585290](https://doi.org/10.5281/zenodo.25585290), all versions [10.5281/zenodo.25585289](https://doi.org/10.5281/zenodo.25585289). Title, creator, version v1.0.0, license GPL-3.0 and resource type match; the DOI resolves. Zenodo dates the record 24 December 2026, in UTC.
+- The Zenodo file `jeff-kline/matrix-completion-phase-transition-v1.0.0.zip` (684239 bytes, MD5 daa32fedf9db845baf05e0988005165e, SHA-256 a21c5c8b67979a3f3a974c100b26d55c424050fe710db7c8c63deb961bda3428) is byte-identical to the GitHub `zipball/v1.0.0` downloaded twice and pinned before the release. As a secondary check, `git archive v1.0.0` (zip, 676045 bytes) gave identical bytes twice; it is not expected to equal the provider zipball.
+- `make paper` on the extracted Zenodo archive reproduces the tagged PDF (SHA-256 df56837c625a68e9ef1e56d31b37bccbff28ab16e0036aa51b12ac50345b92e3), and every hash in its `MANIFEST.sha256` verifies.
+- Site entry: [jeff-kline.github.io](https://jeff-kline.github.io/#project-matrix-completion-phase-transition), commit 727cd76, deployed and read back on 23 December 2026, with the repository link and the version DOI.
 
 Admission is a release decision. It is not peer review and not a certificate of correctness.

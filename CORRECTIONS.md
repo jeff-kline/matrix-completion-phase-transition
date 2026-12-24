@@ -6,4 +6,4 @@ After publication, report a correction through the repository issue tracker and 
 
 ## Versions
 
-- 1.0.0: release candidate, not yet tagged.
+- 1.0.0: admitted 23 December 2026; tag `v1.0.0` (commit 175e6b8), version DOI [10.5281/zenodo.25585290](https://doi.org/10.5281/zenodo.25585290). The tagged copy calls itself a release candidate: its README status says it has no tag, archive or DOI, and its reading copy reads "Draft" on its title page and in its running head. The living copy shows the version and the DOI.

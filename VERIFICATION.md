@@ -8,6 +8,6 @@ The release manifest [`MANIFEST.sha256`](MANIFEST.sha256) gives SHA-256 digests 
 
 ## Candidate record
 
-The reading copy `paper/main.pdf` has SHA-256 `df56837c625a68e9ef1e56d31b37bccbff28ab16e0036aa51b12ac50345b92e3`. The working notes given to the reviewers are in `audit/inputs/` with their digests in `audit/inputs/SHA256SUMS`.
+The reading copy `paper/main.pdf` has SHA-256 `c98623caae8fff043fdcff9bd07fec5cb4a4be43f7d873cf0d01a3a15da4b8b4`. Its title page carries the version DOI; the PDF tagged as v1.0.0, without it, has SHA-256 `df56837c625a68e9ef1e56d31b37bccbff28ab16e0036aa51b12ac50345b92e3`, and `make paper` on the Zenodo archive reproduces it. The working notes given to the reviewers are in `audit/inputs/` with their digests in `audit/inputs/SHA256SUMS`.
 
 The release audit script reports four bibliography entries as unused because it reads only `paper/main.tex`; the compiled `build/main.aux` cites all 20 entries, from the section files.
