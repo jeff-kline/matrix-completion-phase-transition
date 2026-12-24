@@ -1,0 +1,56 @@
+module
+
+public import MCThreshold.Growth
+public import MCThreshold.Certificate
+
+/-!
+# Section 6.4 assembled: the tilted certificate gives sharp growth and exact recovery
+
+Deterministic form of Lemma 6.10 with the certificate of Section 6.4. The probabilistic inputs are
+hypotheses: the gap event of Lemma 6.8 (`hgap`), the bound `‖Δ‖ ≤ 1/2` of Lemma 6.9 (`hΔ`), and the coupling
+that puts the actual erasures `E` inside the retained pilot erasures (`hE`).
+-/
+
+@[expose] public section
+
+namespace MCThreshold
+
+open Matrix
+
+variable {N K : Type*} [Fintype N] [DecidableEq N] [Fintype K] [DecidableEq K]
+
+/-- Lemma 6.10 with the tilted certificate: growth `(√g/2)‖H‖_F` for every `H` vanishing on the
+observations, and `X` the unique minimizer of the tilted objective under the observation constraints. -/
+theorem tilted_recovery (U V : Matrix N K ℝ) (σ : K → ℝ) (hU : Uᵀ * U = 1) (hV : Vᵀ * V = 1)
+    (hσ : ∀ k, 0 ≤ σ k) (A : Matrix N N ℝ) (I : Finset (N × N)) (t : N × N → ℝ) (θ : ℝ)
+    (hθ : θ < 1) (r : Matrix N N ℝ) (hr : ∀ q ∈ I, r q.1 q.2 = (polarFactor U V - A) q.1 q.2)
+    (g : ℝ) (hg : 0 < g)
+    (hgap : ∀ H, SupportedOn (↑I) H → g * frobNorm H ^ 2 ≤ frobInner H (normalProj U V H))
+    (F : N × N → Matrix N N ℝ) (hFB : ∀ p ∈ I, normalProj U V (F p) = F p)
+    (hF : ∀ p ∈ I, ∀ q ∈ I, F p q.1 q.2 = if p = q then 1 else 0)
+    (hΔ : opNorm (tiltRepair I t θ r F) ≤ 1 / 2)
+    (E : Set (N × N)) (hE : ∀ q ∈ E, q ∈ I ∧ t q = 1) :
+    (∀ H, SupportedOn E H →
+      Real.sqrt g / 2 * frobNorm H ≤ tiltObj A (lowRank U V σ + H) - tiltObj A (lowRank U V σ)) ∧
+    (∀ Y, SupportedOn E (Y - lowRank U V σ) → tiltObj A Y ≤ tiltObj A (lowRank U V σ) →
+      Y = lowRank U V σ) := by
+  sorry
+
+/-- Non-vacuity: an instance (`N = Fin 2`, `K = Fin 1`, `U = V = e₀`, `σ = 1`, `A = S`, `I = E = {(1,1)}`,
+`t = 1`, `θ = 0`, `r = 0`, `g = 1`, `F = e₁e₁ᵀ`) satisfying every hypothesis of `tilted_recovery`. -/
+theorem tilted_recovery_nonvacuous :
+    let U : Matrix (Fin 2) (Fin 1) ℝ := fun i _ => if i = 0 then 1 else 0
+    let I : Finset (Fin 2 × Fin 2) := {(1, 1)}
+    let F : Fin 2 × Fin 2 → Matrix (Fin 2) (Fin 2) ℝ := fun _ i j => if i = 1 ∧ j = 1 then 1 else 0
+    Uᵀ * U = 1 ∧
+      (∀ q ∈ I, (0 : Matrix (Fin 2) (Fin 2) ℝ) q.1 q.2 = (polarFactor U U - polarFactor U U) q.1 q.2) ∧
+      (∀ H, SupportedOn (↑I) H → 1 * frobNorm H ^ 2 ≤ frobInner H (normalProj U U H)) ∧
+      (∀ p ∈ I, normalProj U U (F p) = F p) ∧
+      (∀ p ∈ I, ∀ q ∈ I, F p q.1 q.2 = if p = q then 1 else 0) ∧
+      opNorm (tiltRepair I (fun _ => 1) 0 0 F) ≤ 1 / 2 ∧
+      (∀ q ∈ (↑I : Set (Fin 2 × Fin 2)), q ∈ I ∧ (fun _ => (1 : ℝ)) q = 1) := by
+  sorry
+
+end MCThreshold
+
+end
