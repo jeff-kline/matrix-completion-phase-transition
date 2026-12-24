@@ -1,6 +1,19 @@
 # Release record
 
-**Current verdict: ADMITTED.** Version 1.0.0, 23 December 2026 (Chicago). Jeffery Kline. Admission is a release decision, not peer review or a certificate of correctness. Independent human expert review remains outstanding.
+**Current verdict: ADMITTED for version 1.0.0.** Version 1.1.0 is a release candidate and is not yet admitted. Version 1.0.0 was admitted 23 December 2026 (Chicago). Jeffery Kline. Admission is a release decision, not peer review or a certificate of correctness. Independent human expert review remains outstanding.
+
+## Version 1.1.0 (release candidate)
+
+23 December 2026. Version 1.1.0 adds a Lean 4 formalization with Mathlib in `lean/`. No theorem, proof or other mathematical statement of the paper changed. On 23 December 2026 the author approved the README table of formalized results and its bullets, the "Formal verification" bullet of *What is new*, and the paper's *Formal verification* section, as drafted ("approved"), and asked that the abstract say that Lean work supports the paper; the abstract's new last sentence is the one drafted for that purpose. The author also approved merging the formalization into the default branch ("merge it in, start v1.1.0").
+
+| Gate | Result | Evidence |
+| --- | --- | --- |
+| P1 · Prior work and attribution | pending: rescan for version 1.1.0 | |
+| A1 · Claims and verification | pending: cold check of every sentence that mentions Lean (`audit/lean-prose-check.md`) | Statement-fidelity audits of the Lean statements passed with no must-fix item: [scalar statements](audit/lean-fidelity-A.md), [matrix and certificate statements](audit/lean-fidelity-B.md). |
+| R1 · Reproduction and archive | pending: candidate commit and its CI run | `make lean` and the pinned axiom report `evidence/lean-axioms.txt`; see [Verification](VERIFICATION.md). |
+
+## Version 1.0.0
+
 
 23 December 2026. This is the record for version 1.0.0 of *Matrix completion at the Gaussian threshold*. On 23 December 2026 the author approved, at draft level ([approved text](audit/approved-prose-2026-12-23.md)):
 - the title;

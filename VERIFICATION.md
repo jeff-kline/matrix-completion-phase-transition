@@ -6,6 +6,10 @@ Run `make paper` to rebuild [the PDF](paper/main.pdf) with pdfLaTeX (packages ge
 
 The release manifest [`MANIFEST.sha256`](MANIFEST.sha256) gives SHA-256 digests of the tracked files; run `shasum -a 256 -c MANIFEST.sha256` in an extracted copy to verify them.
 
+## Lean formalization
+
+Run `make lean` to build the formalization in `lean/` (Lean v4.36.0, Mathlib pinned in `lean/lake-manifest.json`) through the same script as CI, `lean/scripts/build.sh`, which fails on any warning; it then prints the axioms of every audited declaration (`lean/MCThresholdAudit.lean`) and compares the report with [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt), printing a MATCH line. The pinned report lists 37 declarations, each depending only on `propext`, `Classical.choice` and `Quot.sound`. It was taken from GitHub Actions run 51498125121 (commit 9449eaf, branch `lean`), whose build reported 0 `sorry`, 0 other warnings and 0 module advisories.
+
 ## Candidate record
 
 The reading copy `paper/main.pdf` has SHA-256 `c98623caae8fff043fdcff9bd07fec5cb4a4be43f7d873cf0d01a3a15da4b8b4`. Its title page carries the version DOI; the PDF tagged as v1.0.0, without it, has SHA-256 `df56837c625a68e9ef1e56d31b37bccbff28ab16e0036aa51b12ac50345b92e3`, and `make paper` on the Zenodo archive reproduces it. The working notes given to the reviewers are in `audit/inputs/` with their digests in `audit/inputs/SHA256SUMS`.

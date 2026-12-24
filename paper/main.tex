@@ -9,7 +9,7 @@
 \hypersetup{pdftitle={Matrix completion at the Gaussian threshold},pdfauthor={Jeffery Kline}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Matrix completion at the Gaussian threshold}
-\fancyhead[R]{\small\color{ink}Version 1.0.0}
+\fancyhead[R]{\small\color{ink}Version 1.1.0}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{.3pt}
 \makeatletter\newcommand{\inlinetable}{\def\@captype{table}}\makeatother
@@ -50,7 +50,7 @@
 
 \title{\vspace{-2.15em}\bfseries Matrix completion at the Gaussian threshold}
 \author{Jeffery Kline}
-\date{December 23, 2026\\[3pt]\small Version 1.0.0\quad\href{https://doi.org/10.5281/zenodo.25585290}{doi:10.5281/zenodo.25585290}}
+\date{December 23, 2026\\[3pt]\small Version 1.1.0}
 \begin{document}
 \setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
 \setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
@@ -60,7 +60,7 @@ We prove that nuclear-norm minimization from uniformly sampled entries has the s
 
 At half rank the threshold is about $90.5\%$ of the entries, but for positive singular values sufficiently close to a known common scale, convex programs can recover $X$ from any fixed fraction above the dimension count, $75\%$. More generally, for $1/2\le a<1$ and every $b>a(2-a)$, we give a recovery procedure for positive singular values in an interval around a known common scale, of positive width depending on $a$ and $b$. A fixed number of degree-five matrix polynomial steps compute a linear term from the sample, and with probability tending to one nuclear-norm minimization with that term has $X$ as its unique solution. The procedure runs in polynomial time to any prescribed accuracy in real arithmetic.
 
-The proofs compare a fixed number of reuses of one sampling mask with a uniformly random projection, extending Kline's comparison for Hadamard and cosine sampling, and convert approximate dual feasibility into an exact certificate by thinning. The positive results depend on Blanchi's spectral-edge theorem.
+The proofs compare a fixed number of reuses of one sampling mask with a uniformly random projection, extending Kline's comparison for Hadamard and cosine sampling, and convert approximate dual feasibility into an exact certificate by thinning. The positive results depend on Blanchi's spectral-edge theorem. Parts of the proof of Theorem 4 and the uniqueness step of Theorem 1 are formalized in Lean~4.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -142,6 +142,34 @@ Section~\ref{sec:paths} compares fixed computations with one reused mask against
 
 \section{Recovery at the dimension count}\label{sec:dimension}
 \input{sections/dimension}
+
+\section*{Formal verification}
+The release repository contains a Lean~4 formalization with Mathlib (directory \texttt{lean/}). Its build compiles every Lean file in it, contains no unproved statement, and every formal proof uses only Lean's standard axioms. Table~\ref{tab:lean} lists its coverage; the repository's README names the formal declarations.
+
+\begin{center}\small\inlinetable
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{>{\raggedright}p{.3\textwidth}>{\raggedright}p{.27\textwidth}>{\raggedright\arraybackslash}p{.33\textwidth}}
+\hline
+Result & Proof in the paper & Formalized in Lean~4\\
+\hline
+Theorem~\ref{thm:threshold} & yes; success above the threshold is conditional on Blanchi's Theorem~7.1 & partial: Lemma~\ref{lem:thr-unique}, the deterministic step of success above the threshold\\
+Theorem~\ref{thm:certificate} & yes; the upper bound on the certificate norm is conditional on Blanchi's Theorem~7.1, and the lower bound and the divergence for $b\le a(2-a)$ are not & no\\
+Theorem~\ref{thm:allnorms} & yes & no\\
+Theorem~\ref{thm:dimension} and Corollary~\ref{cor:separation} & yes, conditional on Blanchi's Theorem~7.1; the converse below $a(2-a)$ is unconditional & partial: Lemmas~\ref{lem:dim-scalar} and~\ref{lem:dim-growth}, the scalar steps of Lemmas~\ref{lem:dim-moments}, \ref{lem:dim-filter} and~\ref{lem:dim-pilot}, and finite termination of the pilot iteration\\
+Lemma~\ref{lem:thr-subgrad} & yes & partial: the lower bound $\|X+H\|_*\ge\|X\|_*+\langle S,H\rangle+\|BH\|_*$ for every $H$\\
+Lemma~\ref{lem:thr-unique} & yes & yes\\
+Lemmas~\ref{lem:dim-moments} and~\ref{lem:dim-filter} & yes & partial: their scalar identities and inequalities\\
+Lemma~\ref{lem:dim-scalar} & yes & yes\\
+Lemma~\ref{lem:dim-pilot} & yes & partial: its bounds on the variance recursion\\
+Lemma~\ref{lem:dim-growth} & yes & yes, assuming the erased cells lie among the retained pilot erasures, as the coupling of Section~\ref{lem:dim-sec-cert} arranges\\
+Lemmas~\ref{lem:geom-gap} and~\ref{lem:dim-gap} & yes, conditional on Blanchi's Theorem~7.1 & no\\
+Propositions~\ref{prop:paths-comparison} and~\ref{prop:repair-thinning}; Lemmas~\ref{lem:paths-index}, \ref{lem:paths-triple}, \ref{lem:paths-orthonormal}--\ref{lem:paths-coupling}, \ref{lem:geom-bc}--\ref{lem:geom-transfer}, \ref{lem:geom-poly}, \ref{lem:geom-exact}, \ref{lem:repair-moments}--\ref{lem:repair-variance}, \ref{lem:thr-fail}, \ref{lem:thr-witness}--\ref{lem:thr-kyfan}, \ref{lem:dim-bare}, \ref{lem:dim-interval}, \ref{lem:dim-delta}, \ref{lem:dim-alg} and~\ref{lem:dim-lower} & yes & no\\
+\hline
+\end{tabular}
+\caption{Coverage of the Lean formalization.}\label{tab:lean}
+\end{center}
+
+The formal proofs check Lemmas~\ref{lem:thr-unique} and~\ref{lem:dim-scalar}, Lemma~\ref{lem:dim-growth} for every matrix, erased set and tilt, assuming the events of Lemmas~\ref{lem:dim-gap} and~\ref{lem:dim-delta} and that the erased cells lie among the retained pilot erasures, the lower bound of Lemma~\ref{lem:thr-subgrad}, the scalar identities and inequalities of Lemmas~\ref{lem:dim-moments}, \ref{lem:dim-filter} and~\ref{lem:dim-pilot}, and the finite termination of the pilot iteration. The gap hypothesis is stated as the quadratic-form bound $\langle H,BH\rangle\ge g\|H\|_F^2$ on the erased cells, which is equivalent to the eigenvalue bound, and $\cnorm<1$ as the existence of a normal $Z$ with $\|Z\|<1$ such that $S+Z$ vanishes on the erased cells. The interpolating matrices of Section~\ref{lem:dim-sec-cert} are shown to exist on the gap event, but their formula and bounds are not formalized. The rest is mostly probability and asymptotic analysis; formalizing it was outside the budget for this release.
 
 \section*{Role of AI}
 AI assisted the derivations, the computer verification, the literature search and the exposition under the author's direction. Process-separated AI reviews checked the proofs and certificates; they are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
