@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status: version 1.0.0 admitted 2026-12-23. Version 1.1.0, which adds a Lean formalization, is a release candidate and is not yet admitted.** Tag [`v1.0.0`](https://github.com/jeff-kline/matrix-completion-phase-transition/releases/tag/v1.0.0), version DOI [10.5281/zenodo.25585290](https://doi.org/10.5281/zenodo.25585290), all versions [10.5281/zenodo.25585289](https://doi.org/10.5281/zenodo.25585289). The archive has been verified. The proofs passed process-separated AI reviews; admission is a release decision, not peer review, and independent expert review is pending. [Read the paper (PDF)](paper/main.pdf) · [Release record](ADMISSION.md)
+**Status: version 1.1.0 admitted 2026-12-23.** Tag [`v1.1.0`](https://github.com/jeff-kline/matrix-completion-phase-transition/releases/tag/v1.1.0), version DOI [10.5281/zenodo.25587756](https://doi.org/10.5281/zenodo.25587756), all versions [10.5281/zenodo.25585289](https://doi.org/10.5281/zenodo.25585289). The archive has been verified. Version 1.1.0 adds a Lean formalization; version 1.0.0 is tag [`v1.0.0`](https://github.com/jeff-kline/matrix-completion-phase-transition/releases/tag/v1.0.0), DOI [10.5281/zenodo.25585290](https://doi.org/10.5281/zenodo.25585290). The proofs passed process-separated AI reviews; admission is a release decision, not peer review, and independent expert review is pending. [Read the paper (PDF)](paper/main.pdf) · [Release record](ADMISSION.md)
 
 We prove that nuclear-norm minimization from uniformly sampled entries has the same limiting recovery threshold as from Gaussian measurements. Let $X=U\Sigma V^\top$ be an $n\times n$ real matrix of rank $k$, with $k/n\to a\in(0,1)$, independent uniformly random left and right singular frames $U,V$, and arbitrary positive singular values fixed in advance. Observe a uniformly random fraction $b$ of its entries, independently of $X$. If $b$ exceeds the Gaussian threshold $b_1(a)$ of Amelunxen, Lotz, McCoy and Tropp, then with probability tending to one $X$ is the unique minimizer. If $b$ is below it, then with probability tending to one $X$ is not a minimizer. We also determine the limit of the smallest operator norm of the normal part in the dual certificate equations for every $b\in(0,1)$. Below the threshold, if every positive singular value has multiplicity $o(n)$, then with probability tending to one a single completion is strictly smaller than $X$ in every orthogonally invariant norm at once.
 
@@ -80,7 +80,7 @@ Jeffery Kline directed the work and used AI in deriving, checking and writing it
 
 ## Citation
 
-Jeffery Kline, *Matrix completion at the Gaussian threshold*, version 1.0.0, [doi:10.5281/zenodo.25585290](https://doi.org/10.5281/zenodo.25585290). All versions: [doi:10.5281/zenodo.25585289](https://doi.org/10.5281/zenodo.25585289). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
+Jeffery Kline, *Matrix completion at the Gaussian threshold*, version 1.1.0, [doi:10.5281/zenodo.25587756](https://doi.org/10.5281/zenodo.25587756). All versions: [doi:10.5281/zenodo.25585289](https://doi.org/10.5281/zenodo.25585289). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
 ## License
 

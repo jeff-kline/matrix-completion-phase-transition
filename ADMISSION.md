@@ -1,8 +1,8 @@
 # Release record
 
-**Current verdict: ADMITTED for version 1.0.0.** Version 1.1.0 is a release candidate and is not yet admitted. Version 1.0.0 was admitted 23 December 2026 (Chicago). Jeffery Kline. Admission is a release decision, not peer review or a certificate of correctness. Independent human expert review remains outstanding.
+**Current verdict: ADMITTED for version 1.1.0.** Version 1.1.0 was admitted 23 December 2026 (Chicago). Version 1.0.0 was admitted 23 December 2026 (Chicago). Jeffery Kline. Admission is a release decision, not peer review or a certificate of correctness. Independent human expert review remains outstanding.
 
-## Version 1.1.0 (release candidate)
+## Version 1.1.0
 
 23 December 2026. Version 1.1.0 adds a Lean 4 formalization with Mathlib in `lean/`. No theorem, proof or other mathematical statement of the paper changed. On 23 December 2026 the author approved the README table of formalized results and its bullets, the "Formal verification" bullet of *What is new*, and the paper's *Formal verification* section, as drafted ("approved"), and asked that the abstract say that Lean work supports the paper. After a cold check of every sentence that mentions Lean, the author approved its corrections ("approved"), among them the abstract's final last sentence and a credit to an earlier Lean formalization in Google DeepMind's `formal-papers` repository. The author also approved merging the formalization into the default branch ("merge it in, start v1.1.0").
 
@@ -10,7 +10,14 @@
 | --- | --- | --- |
 | P1 · Prior work and attribution | PARTIAL, as for version 1.0.0 (searches not performed are listed in the log). The rescan of 23 December 2026 found nothing bearing on the theorems, and an earlier Lean formalization of the nuclear-norm subdifferential and of Lemma 5.3, now credited | [Rescan report](audit/reports/p1-rescan-v1.1.0-2026-12-23.md) |
 | A1 · Claims and verification | PASS: the cold check of every sentence that mentions Lean was clean in its second and third rounds ([report](audit/lean-prose-check.md)) | Statement-fidelity audits of the Lean statements passed with no must-fix item: [scalar statements](audit/lean-fidelity-A.md), [matrix and certificate statements](audit/lean-fidelity-B.md). |
-| R1 · Reproduction and archive | pending: candidate commit and its CI run | `make lean` and the pinned axiom report `evidence/lean-axioms.txt`; see [Verification](VERIFICATION.md). |
+| R1 · Reproduction and archive | PASS | `make lean` and the pinned axiom report `evidence/lean-axioms.txt`; GitHub Actions run 51501908166 on the tagged commit built the formalization with no `sorry` and no warning and printed the same 37 axiom lines. `make paper` builds byte-identical PDFs twice, also from a clean `git archive` extraction and from the Zenodo archive. Tag, archive and DOI: see Publication below. [Verification](VERIFICATION.md) |
+
+**Publication of version 1.1.0.**
+- GitHub published v1.1.0 on 23 December 2026. The annotated tag `v1.1.0` (tag object 5271023, tagger the author's GitHub noreply identity) points to commit 13974cd053872c971ce525d3d8ced93e6a6d2276. [Release](https://github.com/jeff-kline/matrix-completion-phase-transition/releases/tag/v1.1.0)
+- Zenodo record 25587756: version DOI [10.5281/zenodo.25587756](https://doi.org/10.5281/zenodo.25587756), all versions [10.5281/zenodo.25585289](https://doi.org/10.5281/zenodo.25585289). Title, creator, version v1.1.0, license GPL-3.0 and resource type match; the DOI resolves. Zenodo dates the record 24 December 2026, in UTC.
+- The Zenodo file `jeff-kline/matrix-completion-phase-transition-v1.1.0.zip` (763384 bytes, MD5 20dbf51ba251c8cbd0b95952608d8168, SHA-256 e0edb5e0a869cf3c2009aabcdcdac7319ac26b7ccf6d62bd0025c65de2a1c423) is byte-identical to the GitHub `zipball/v1.1.0` downloaded twice and pinned before the release. As a secondary check, `git archive v1.1.0` (zip, 760672 bytes) gave identical bytes twice; it is not expected to equal the provider zipball.
+- `make paper` on the extracted Zenodo archive reproduces the tagged PDF (SHA-256 9d089eae24fe75bf9e2c460193e142c7058a4715e9f3cf88c2a3e3eb86869df0), and every hash in its `MANIFEST.sha256` verifies.
+- Site entry: [jeff-kline.github.io](https://jeff-kline.github.io/#project-matrix-completion-phase-transition), commit 19aac83, deployed and read back on 23 December 2026, with the repository link and the version 1.1.0 DOI.
 
 ## Version 1.0.0
 

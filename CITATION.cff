@@ -3,7 +3,12 @@ message: "Please cite the version DOI of the release you use."
 title: "Matrix completion at the Gaussian threshold"
 type: software
 version: "1.1.0"
+date-released: 2026-12-23
+doi: "10.5281/zenodo.25587756"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25587756"
+    description: "Version 1.1.0"
   - type: doi
     value: "10.5281/zenodo.25585289"
     description: "All versions"
