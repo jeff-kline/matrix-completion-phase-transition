@@ -38,3 +38,4 @@ import MCThreshold
 #print axioms MCThreshold.nucNorm_unique
 #print axioms MCThreshold.tilted_recovery
 #print axioms MCThreshold.tilted_recovery_nonvacuous
+#print axioms MCThreshold.tilted_recovery_instance

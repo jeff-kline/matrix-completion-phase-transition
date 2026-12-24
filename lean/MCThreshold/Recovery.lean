@@ -104,6 +104,24 @@ theorem tilted_recovery_nonvacuous :
     norm_num
   · exact fun q hq => ⟨hq, rfl⟩
 
+/-- Non-vacuity, applied: `tilted_recovery` holds on the instance of `tilted_recovery_nonvacuous` with
+`σ = 1`, `θ = 0`, `g = 1`, so all of its hypotheses are met together. -/
+theorem tilted_recovery_instance :
+    let U : Matrix (Fin 2) (Fin 1) ℝ := fun i _ => if i = 0 then 1 else 0
+    let I : Finset (Fin 2 × Fin 2) := {(1, 1)}
+    (∀ H, SupportedOn (↑I) H →
+      Real.sqrt 1 / 2 * frobNorm H ≤ tiltObj (polarFactor U U) (lowRank U U (fun _ => 1) + H) -
+        tiltObj (polarFactor U U) (lowRank U U (fun _ => 1))) ∧
+    (∀ Y, SupportedOn (↑I) (Y - lowRank U U (fun _ => 1)) →
+      tiltObj (polarFactor U U) Y ≤ tiltObj (polarFactor U U) (lowRank U U (fun _ => 1)) →
+        Y = lowRank U U (fun _ => 1)) := by
+  intro U I
+  have h := tilted_recovery_nonvacuous
+  dsimp only at h
+  obtain ⟨hU, hr, hgap, hFB, hF, hΔ, hE⟩ := h
+  exact tilted_recovery U U (fun _ => 1) hU hU (fun _ => zero_le_one) (polarFactor U U) I (fun _ => 1) 0
+    zero_lt_one 0 hr 1 zero_lt_one hgap _ hFB hF hΔ (↑I) hE
+
 end MCThreshold
 
 end
