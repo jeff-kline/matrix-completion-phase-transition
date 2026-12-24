@@ -35,5 +35,6 @@ import MCThreshold
 #print axioms MCThreshold.tiltObj_growth
 #print axioms MCThreshold.tiltObj_growth_half
 #print axioms MCThreshold.tiltObj_unique
+#print axioms MCThreshold.nucNorm_unique
 #print axioms MCThreshold.tilted_recovery
 #print axioms MCThreshold.tilted_recovery_nonvacuous

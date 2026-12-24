@@ -46,6 +46,18 @@ theorem tiltObj_unique (U V : Matrix N K ℝ) (σ : K → ℝ) (hU : Uᵀ * U = 
     (hmin : tiltObj A Y ≤ tiltObj A (lowRank U V σ)) : Y = lowRank U V σ := by
   sorry
 
+/-- Lemma 5.3 (deterministic part): if a normal matrix `Z` with `‖Z‖ < 1` makes `S + Z` vanish on the
+erased cells `E`, and the gap `⟨H, B H⟩ ≥ g ‖H‖_F²` holds with `g > 0` for `H` supported on `E`, then `X` is the
+unique minimizer of `‖Y‖_*` among `Y` that agree with `X` outside `E`. -/
+theorem nucNorm_unique (U V : Matrix N K ℝ) (σ : K → ℝ) (hU : Uᵀ * U = 1) (hV : Vᵀ * V = 1)
+    (hσ : ∀ k, 0 ≤ σ k) (Z : Matrix N N ℝ) (E : Set (N × N)) (g : ℝ)
+    (hZB : normalProj U V Z = Z) (hZ : opNorm Z < 1)
+    (hcert : ∀ q ∈ E, (polarFactor U V + Z) q.1 q.2 = 0) (hg : 0 < g)
+    (hgap : ∀ H, SupportedOn E H → g * frobNorm H ^ 2 ≤ frobInner H (normalProj U V H))
+    (Y : Matrix N N ℝ) (hY : SupportedOn E (Y - lowRank U V σ))
+    (hmin : nucNorm Y ≤ nucNorm (lowRank U V σ)) : Y = lowRank U V σ := by
+  sorry
+
 end MCThreshold
 
 end

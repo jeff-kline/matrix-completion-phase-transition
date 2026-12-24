@@ -7,7 +7,7 @@ public import MCThreshold.NucNorm
 
 For `U, V` with orthonormal columns and `σ ≥ 0`:
 `‖X + H‖_* ≥ ‖X‖_* + ⟨S, H⟩ + ‖B H‖_*` with `S = U Vᵀ` and `B` the normal projection
-(the inequality used in the proof of Lemma 6.10, Lemma 5.x of the paper).
+(the inequality half of Lemma 5.1, used in Lemmas 5.3 and 6.10).
 -/
 
 @[expose] public section
