@@ -18,7 +18,7 @@ open Matrix
 
 variable {N K : Type*} [Fintype N] [DecidableEq N] [Fintype K] [DecidableEq K]
 
-omit [Fintype N] in
+omit [Fintype N] [DecidableEq K] in
 theorem gr_proj_transpose (U : Matrix N K ℝ) : (1 - U * Uᵀ)ᵀ = 1 - U * Uᵀ := by
   rw [transpose_sub, transpose_one, transpose_mul, transpose_transpose]
 
@@ -66,6 +66,7 @@ theorem gr_frobInner_add_right (A B C : Matrix N N ℝ) :
   unfold frobInner
   rw [Matrix.mul_add, trace_add]
 
+omit [DecidableEq N] in
 theorem gr_frobInner_polar_lowRank (U V : Matrix N K ℝ) (σ : K → ℝ) (hU : Uᵀ * U = 1)
     (hV : Vᵀ * V = 1) : frobInner (polarFactor U V) (lowRank U V σ) = ∑ k, σ k := by
   unfold frobInner polarFactor lowRank
@@ -74,6 +75,7 @@ theorem gr_frobInner_polar_lowRank (U V : Matrix N K ℝ) (σ : K → ℝ) (hU :
       ← Matrix.mul_assoc Uᵀ, hU, Matrix.one_mul]
   rw [h, trace_mul_comm, Matrix.mul_assoc, hV, Matrix.mul_one, trace_diagonal]
 
+omit [DecidableEq N] in
 theorem gr_norm_sq (v : N → ℝ) : ‖(WithLp.toLp 2 v : EuclideanSpace ℝ N)‖ ^ 2 = v ⬝ᵥ v := by
   rw [EuclideanSpace.real_norm_sq_eq]
   simp [dotProduct, sq]
@@ -137,8 +139,8 @@ theorem opNorm_polarFactor_add_le (U V : Matrix N K ℝ) (hU : Uᵀ * U = 1) (hV
     rw [gr_dot_mulVec, hSS]
   have hWv : (W *ᵥ v) ⬝ᵥ (W *ᵥ v) ≤ v ⬝ᵥ v - v ⬝ᵥ ((V * Vᵀ) *ᵥ v) := by
     have h1 := gr_dot_le W hW ((1 - V * Vᵀ) *ᵥ v)
-    rw [mulVec_mulVec, hWQ, gr_dot_mulVec, gr_proj_transpose, gr_proj_idem V hV, sub_mulVec,
-      one_mulVec, dotProduct_sub] at h1
+    rw [mulVec_mulVec, hWQ, gr_dot_mulVec (1 - V * Vᵀ), gr_proj_transpose, gr_proj_idem V hV,
+      sub_mulVec, one_mulVec, dotProduct_sub] at h1
     exact h1
   rw [add_mulVec, add_dotProduct, dotProduct_add, dotProduct_add, hcross, hcross', hS]
   linarith
