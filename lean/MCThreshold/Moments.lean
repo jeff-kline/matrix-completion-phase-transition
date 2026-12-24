@@ -29,26 +29,25 @@ theorem mom_hasDerivAt (a v : ℝ) (j : ℕ) (hj1 : 1 ≤ j) (hj5 : j ≤ 5) :
   · show HasDerivAt (fun w => mom a w 1) _ v
     simp only [mom]
     refine HasDerivAt.congr_deriv ((hasDerivAt_id v).const_add a) ?_
-    simp [mom, Finset.sum_range_succ]
-    ring
+    simp
   · show HasDerivAt (fun w => mom a w 2) _ v
     simp only [mom]
     refine HasDerivAt.congr_deriv ((((hasDerivAt_id v).const_mul (4 * a)).const_add a).add
         ((hasDerivAt_pow 2 v).const_mul 2)) ?_
-    simp [mom, Finset.sum_range_succ]
+    simp [Finset.sum_range_succ]
     ring
   · show HasDerivAt (fun w => mom a w 3) _ v
     simp only [mom]
     refine HasDerivAt.congr_deriv (((((hasDerivAt_id v).const_mul (6 * a + 3 * a ^ 2)).const_add a).add
         ((hasDerivAt_pow 2 v).const_mul (15 * a))).add ((hasDerivAt_pow 3 v).const_mul 5)) ?_
-    simp [mom, Finset.sum_range_succ]
+    simp [Finset.sum_range_succ]
     ring
   · show HasDerivAt (fun w => mom a w 4) _ v
     simp only [mom]
     refine HasDerivAt.congr_deriv ((((((hasDerivAt_id v).const_mul (8 * a + 8 * a ^ 2)).const_add a).add
         ((hasDerivAt_pow 2 v).const_mul (28 * a + 28 * a ^ 2))).add
         ((hasDerivAt_pow 3 v).const_mul (56 * a))).add ((hasDerivAt_pow 4 v).const_mul 14)) ?_
-    simp [mom, Finset.sum_range_succ]
+    simp [Finset.sum_range_succ]
     ring
   · show HasDerivAt (fun w => mom a w 5) _ v
     simp only [mom]
@@ -56,7 +55,7 @@ theorem mom_hasDerivAt (a v : ℝ) (j : ℕ) (hj1 : 1 ≤ j) (hj5 : j ≤ 5) :
         ((hasDerivAt_pow 2 v).const_mul (45 * a + 90 * a ^ 2 + 15 * a ^ 3))).add
         ((hasDerivAt_pow 3 v).const_mul (120 * a + 180 * a ^ 2))).add
         ((hasDerivAt_pow 4 v).const_mul (210 * a))).add ((hasDerivAt_pow 5 v).const_mul 42)) ?_
-    simp [mom, Finset.sum_range_succ]
+    simp [Finset.sum_range_succ]
     ring
 
 /-- Lemma 6.1, uniqueness: any functions `f_0, …, f_5` with `f_0 = 1`, `f_j(0) = a` and the recurrence
