@@ -18,15 +18,19 @@ variable {m n : Type*} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
 
 open scoped Matrix.Norms.L2Operator
 
+omit [DecidableEq m] in
 private lemma nn_opNorm_eq (A : Matrix m n ℝ) : opNorm A = ‖A‖ := rfl
 
+omit [DecidableEq m] in
 private lemma nn_eig_nonneg (Y : Matrix m n ℝ) (i : n) :
     0 ≤ (Matrix.isHermitian_conjTranspose_mul_self Y).eigenvalues i :=
   (Matrix.posSemidef_conjTranspose_mul_self Y).eigenvalues_nonneg i
 
+omit [DecidableEq m] in
 private lemma nn_nucNorm_nonneg (Y : Matrix m n ℝ) : 0 ≤ nucNorm Y :=
   Finset.sum_nonneg fun _ _ => Real.sqrt_nonneg _
 
+omit [DecidableEq m] in
 /-- Orthogonal diagonalization of `Yᵀ Y`. -/
 private lemma nn_data (Y : Matrix m n ℝ) :
     ∃ Q : Matrix n n ℝ, Qᵀ * Q = 1 ∧ Q * Qᵀ = 1 ∧
@@ -38,7 +42,7 @@ private lemma nn_data (Y : Matrix m n ℝ) :
     rwa [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial] at this
   have h2 : Q * Qᵀ = 1 := by
     have := Unitary.coe_mul_star_self hA.eigenvectorUnitary
-    rwa [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial] at this
+    rwa [Unitary.coe_star, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial] at this
   have h3 : (Yᴴ * Y) * Q = Q * diagonal hA.eigenvalues := by
     ext i j
     have h := congrFun (hA.mulVec_eigenvectorBasis j) i
@@ -48,12 +52,13 @@ private lemma nn_data (Y : Matrix m n ℝ) :
     simp only [hQ, Matrix.IsHermitian.eigenvectorUnitary_apply]
     rw [h, mul_comm]
   refine ⟨Q, h1, h2, ?_⟩
-  rw [Matrix.conjTranspose_eq_transpose_of_trivial] at h3
+  have h4 : (Yᵀ * Y) * Q = Q * diagonal hA.eigenvalues := h3
   calc (Y * Q)ᵀ * (Y * Q) = Qᵀ * ((Yᵀ * Y) * Q) := by
         simp only [Matrix.transpose_mul, Matrix.mul_assoc]
-    _ = Qᵀ * (Q * diagonal hA.eigenvalues) := by rw [h3]
+    _ = Qᵀ * (Q * diagonal hA.eigenvalues) := by rw [h4]
     _ = diagonal hA.eigenvalues := by rw [← Matrix.mul_assoc, h1, Matrix.one_mul]
 
+omit [DecidableEq m] in
 private lemma nn_norm_le_one (M : Matrix m n ℝ) (v : n → ℝ) (h : Mᵀ * M = diagonal v)
     (hv : ∀ i, ‖v i‖ ≤ 1) : ‖M‖ ≤ 1 := by
   have h1 : ‖M‖ * ‖M‖ ≤ 1 := by
@@ -62,6 +67,7 @@ private lemma nn_norm_le_one (M : Matrix m n ℝ) (v : n → ℝ) (h : Mᵀ * M 
     exact (pi_norm_le_iff_of_nonneg zero_le_one).mpr hv
   nlinarith [norm_nonneg M]
 
+omit [DecidableEq m] in
 private lemma nn_col_norm_le (Z : Matrix m n ℝ) (Q : Matrix n n ℝ) (hQ : Qᵀ * Q = 1) (i : n) :
     Real.sqrt (∑ k, (Z * Q) k i ^ 2) ≤ ‖Z‖ := by
   set q : EuclideanSpace ℝ n := WithLp.toLp 2 (fun j => Q j i) with hq
