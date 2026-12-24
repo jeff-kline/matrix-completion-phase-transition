@@ -283,7 +283,7 @@ For any fixed mask with fewer than $\delta_n$ entries, the analytic coordinate r
 
 This argument has no such implication for a single known repeated spectrum, and it gives no minimax lower bound on approximate error.
 
-\subsection{Proofs of Theorem~\ref{thm:dimension} and Corollary~\ref{cor:separation}}
+\subsection{\texorpdfstring{Proofs of Theorem~\ref{thm:dimension} and Corollary~\ref{cor:separation}}{Proofs of Theorem 4 and Corollary 5}}
 
 \begin{proof}[Proof of Theorem~\ref{thm:dimension}]
 Divide the data by the known scale $s$. Fix the constants of Section~\ref{lem:dim-sec-design} in the stated order. By Lemma~\ref{lem:dim-gap} the pilot gap $g$ holds with probability tending to one, since $p_0<(1-a)^2$. With the stated $\eta$, Lemma~\ref{lem:dim-pilot} gives a finite pilot length at which the flat limiting error is below $\eta/4$, and Lemma~\ref{lem:dim-interval} gives $d=d(a,b)>0$ such that $|S-A|_2\le\eta$ with probability tending to one for every spectrum with $\sigma_i/s\in[1-d,1+d]$. Lemma~\ref{lem:dim-delta} then gives $\|\Delta\|\le1/2$, after the nested samples are drawn from the data as described in Section~\ref{lem:dim-sec-cert}, whose overflow event has vanishing probability. Lemma~\ref{lem:dim-growth} gives uniqueness and growth with $\mu=\sqrt g/2$; the growth inequality is unchanged by the scaling, since both of its sides are homogeneous of degree one in $(X,H)$. The matrix $A$ is computed by a fixed number of degree-five matrix polynomial steps, and Lemma~\ref{lem:dim-alg} gives the algorithmic bound. The converse is Lemma~\ref{lem:dim-lower}. No uniformity as $b$ approaches $a(2-a)$ is claimed.

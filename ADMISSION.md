@@ -19,6 +19,8 @@
 - `make paper` on the extracted Zenodo archive reproduces the tagged PDF (SHA-256 9d089eae24fe75bf9e2c460193e142c7058a4715e9f3cf88c2a3e3eb86869df0), and every hash in its `MANIFEST.sha256` verifies.
 - Site entry: [jeff-kline.github.io](https://jeff-kline.github.io/#project-matrix-completion-phase-transition), commit 19aac83, deployed and read back on 23 December 2026, with the repository link and the version 1.1.0 DOI.
 
+Hexagon deposit: [hexagon:2612.07239v1](https://hexagonmath.org/abs/2612.07239), 24 December 2026, CC BY 4.0, subject math.PR with cross-lists math.OC and math.ST. Hexagon compiled it from the uploaded source, `main.tex` and the five files in `paper/sections/` as at commit `22b9f02`, except that two subsection titles containing `\ref` were wrapped in `\texorpdfstring` so that two pdfLaTeX passes give no rerun warning; the same change is in the living source from this commit, and the PDF built by `make paper` is unchanged. Hexagon's source download is byte-identical to the upload, and its text is identical to the living PDF apart from Hexagon's identifier stamp.
+
 ## Version 1.0.0
 
 
