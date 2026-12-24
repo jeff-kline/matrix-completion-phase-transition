@@ -19,12 +19,14 @@ open Matrix
 
 variable {N K : Type*} [Fintype N] [DecidableEq N] [Fintype K] [DecidableEq K]
 
+omit [DecidableEq K] in
 /-- `normalProj` commutes with addition. -/
 theorem cert_normalProj_add (U V : Matrix N K ℝ) (A B : Matrix N N ℝ) :
     normalProj U V (A + B) = normalProj U V A + normalProj U V B := by
   unfold normalProj
   rw [Matrix.mul_add, Matrix.add_mul]
 
+omit [DecidableEq K] in
 /-- `normalProj` commutes with scalar multiplication. -/
 theorem cert_normalProj_smul (U V : Matrix N K ℝ) (c : ℝ) (A : Matrix N N ℝ) :
     normalProj U V (c • A) = c • normalProj U V A := by
@@ -50,12 +52,14 @@ theorem cert_normalProj_idem (U V : Matrix N K ℝ) (hU : Uᵀ * U = 1) (hV : V�
         simp only [Matrix.mul_assoc]
     _ = (1 - U * Uᵀ) * H * (1 - V * Vᵀ) := by rw [hP, hQ]
 
+omit [DecidableEq N] in
 /-- The trace inner product is the entrywise sum. -/
 theorem cert_frobInner_eq (A B : Matrix N N ℝ) : frobInner A B = ∑ i, ∑ j, A i j * B i j := by
   unfold frobInner
   simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.transpose_apply]
   exact Finset.sum_comm
 
+omit [Fintype N] in
 /-- The entries on `I` of the combination of the matrix units of `I` are the coefficients. -/
 theorem cert_emb_apply (I : Finset (N × N)) (c : ↥I → ℝ) (q : ↥I) :
     (∑ p : ↥I, c p • Matrix.single p.1.1 p.1.2 (1 : ℝ)) q.1.1 q.1.2 = c q := by
@@ -68,6 +72,7 @@ theorem cert_emb_apply (I : Finset (N × N)) (c : ↥I → ℝ) (q : ↥I) :
   · intro h
     exact absurd (Finset.mem_univ q) h
 
+omit [Fintype N] in
 /-- The combination of the matrix units of `I` is supported on `I`. -/
 theorem cert_emb_supported (I : Finset (N × N)) (c : ↥I → ℝ) :
     SupportedOn (↑I) (∑ p : ↥I, c p • Matrix.single p.1.1 p.1.2 (1 : ℝ)) := by
@@ -146,6 +151,7 @@ theorem exists_interpolants (U V : Matrix N K ℝ) (hU : Uᵀ * U = 1) (hV : V�
   · have hne : (⟨q, hq⟩ : ↥I) ≠ ⟨p, hp⟩ := fun e => hpq (congrArg Subtype.val e).symm
     simp [hpq, hne]
 
+set_option linter.unusedSectionVars false in
 /-- `B Δ = Δ`. -/
 theorem normalProj_tiltRepair (U V : Matrix N K ℝ) (I : Finset (N × N)) (t : N × N → ℝ) (θ : ℝ)
     (r : Matrix N N ℝ) (F : N × N → Matrix N N ℝ) (hF : ∀ p ∈ I, normalProj U V (F p) = F p) :
@@ -157,6 +163,7 @@ theorem normalProj_tiltRepair (U V : Matrix N K ℝ) (I : Finset (N × N)) (t : 
   rw [Matrix.mul_smul, Matrix.smul_mul]
   exact congrArg _ (hF p hp)
 
+set_option linter.unusedSectionVars false in
 /-- `S - A + Δ` vanishes on the retained cells. -/
 theorem tiltRepair_cancel (U V : Matrix N K ℝ) (A : Matrix N N ℝ) (I : Finset (N × N))
     (t : N × N → ℝ) (θ : ℝ) (hθ : θ < 1) (r : Matrix N N ℝ) (F : N × N → Matrix N N ℝ)
