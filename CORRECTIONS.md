@@ -6,4 +6,4 @@ After publication, report a correction through the repository issue tracker and 
 
 ## Versions
 
-- 1.0.0: draft, not yet a release candidate.
+- 1.0.0: release candidate, not yet tagged.

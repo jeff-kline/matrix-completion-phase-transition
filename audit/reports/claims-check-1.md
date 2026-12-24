@@ -19,7 +19,7 @@ Several items change owner-approved prose (abstract, background, "What is new");
 | M10 | README "Paper" list; paper Organization | "Section 5 proves Theorems 1-3" | WRONG | Theorem 2 is proved in Section 3.5 ("Proof of Theorem 2"). threshold.tex: "This section proves Theorems 1 and 3". | yes |
 | M11 | paper "Role of AI" | "AI assisted ... the computer verification"; "reviews checked the proofs and certificates"; "The release repository records the sources, the reviews and their dispositions" | WRONG / stale | VERIFICATION: "no numerical component"; the paper has no certificates; banner says "Proofs under examination", README "are checking"; audit/ holds no review report. | yes (at latest by freeze) |
 | M12 | README after table; VERIFICATION line 1-3 | "the paper reports none" / "reports no computation" | WRONG | main.tex: "Numerically b_1(1/2)=0.9054... and b_1(1/4)=0.6552..."; abstract "about 90.5%". Say no theorem depends on a computation; the decimals are illustrative. | yes |
-| M13 | VERIFICATION "[Manifest](MANIFEST.sha256)" | "The release manifest gives SHA-256 digests of the tracked files" | GAP (broken link) | MANIFEST.sha256 does not exist. | yes (at freeze) |
+| M13 | VERIFICATION, the "Manifest" link to MANIFEST.sha256 | "The release manifest gives SHA-256 digests of the tracked files" | GAP (broken link) | MANIFEST.sha256 does not exist. | yes (at freeze) |
 
 ## Should-fix (not counted)
 

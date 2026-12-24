@@ -1,6 +1,6 @@
 # Prior-work search log
 
-Searches for *Matrix completion at the Gaussian threshold*, 23 December 2026. A search that failed or was refused is listed as not performed, never as a negative result. The rescan required within 7 days of the tag is still to run.
+Searches for *Matrix completion at the Gaussian threshold*, 23 December 2026. A search that failed or was refused is listed as not performed, never as a negative result. The rescan required within 7 days of the tag ran on 23 December 2026; it is recorded at the end.
 
 ## Scope
 
@@ -68,3 +68,18 @@ On 23 December 2026 a delegated agent ran about 45 arXiv API queries, searched t
 - Full texts of citing works beyond titles and abstracts.
 - Google Scholar, zbMATH, MathSciNet and IEEE Xplore.
 - The published PNAS version of Donoho, Gavish and Montanari, to see whether it keeps the quoted sentence.
+
+## Pre-publication rescan, 23 December 2026
+
+Searches by the coordinating agent:
+
+| Date | Source | Query | Result |
+|---|---|---|---|
+| 2026-12-23 | GitHub repositories (control) | hadamard-cosine-sampling-universality | control hit |
+| 2026-12-23 | GitHub repositories, created since 2026-11-01 | matrix completion phase transition; matrix completion threshold; nuclear norm matrix completion universality; matrix completion proportional rank | only this repository |
+| 2026-12-23 | GitHub repositories, created since 2026-11-01 | MANOVA edges; sampled projections | LabmemJiang/kunisky-projection-edges and LabmemJiang/sampled-frame-edges, already known; adjacent to the spectral-edge input only |
+| 2026-12-23 | GitHub API | repositories of LabmemJiang, newest first | no new repository on projections or matrix completion since 14 December 2026 |
+| 2026-12-23 | GitHub code (control) | "statistical dimension" "Living on the edge" | control hit |
+| 2026-12-23 | GitHub code | matrix completion, Gaussian threshold; matrix completion, statistical dimension, Haar; nuclear norm, proportional rank, completion; Blanchi, MANOVA, completion | no relevant hit (paper lists, feeds, syllabi) |
+
+A delegated agent searched Hexagon (/rss/all and the 2611 and 2612 listings), the arXiv API (about 40 queries), aiXiv (8 queries), Zenodo (5 queries), OpenAlex citers since 1 November 2026 of Amelunxen, Lotz, McCoy and Tropp, of Donoho, Gavish and Montanari and of Vu, Chunikhina and Raich, and the web, with positive controls for Hexagon, OpenAlex and Zenodo and known-identifier lookups on arXiv; it ran none for aiXiv or the web search. It found nothing that proves all or part of Theorems 1–4 or Corollary 5 and no new citation required. Blanchi's preprint is still version 1, Hariri's arXiv preprint version 2 and Yan et al.'s version 1. Its report, with the query log and the searches not performed (the Semantic Scholar keyword search, rate limited; Google Scholar, zbMATH, MathSciNet and IEEE Xplore), is `reports/p1-rescan-2026-12-23.md`.

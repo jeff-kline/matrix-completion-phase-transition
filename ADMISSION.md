@@ -2,19 +2,19 @@
 
 Current verdict: NOT YET ADMITTED
 
-23 December 2026. This is a draft of version 1.0.0 of *Matrix completion at the Gaussian threshold*; it is not yet a release candidate. On 23 December 2026 the author approved, at draft level ([approved text](audit/approved-prose-2026-12-23.md)):
+23 December 2026. This is the release candidate for version 1.0.0 of *Matrix completion at the Gaussian threshold*. On 23 December 2026 the author approved, at draft level ([approved text](audit/approved-prose-2026-12-23.md)):
 - the title;
 - the abstract, which is also the README introduction;
 - the background paragraphs and the "What is new" passage of the introduction;
 - the open-question paragraph;
-- revisions to the abstract, the background and "What is new" after the claims check ("proceed"); and one later word, "uniform" in two of these sentences ("yes, add uniform"); and two sentences in the paper's Scope paragraph and two in the README reporting the audit of Blanchi's Theorem 7.1 ("approved").
+- revisions to the abstract, the background and "What is new" after the claims check ("proceed"); and one later word, "uniform" in two of these sentences ("yes, add uniform"); and two sentences in the paper's Scope paragraph and two in the README reporting the audit of Blanchi's Theorem 7.1 ("approved"), with three later wording changes in them and in the README's "What is new" passage ("all three approved"). After a late outside review, the author approved a revised abstract, which is also the README introduction, stating the model with independent uniformly random singular frames (supplied by the author as the reviewer's final version), and six related corrections in the README, the introduction, the Scope paragraph, Corollary 5 and its proof ("yes, apply other item"), and three follow-up edits that brought the README's "Earlier work", Section 6 and the list of contributions into line with them ("yes").
 
 On 23 December 2026 the author approved the repository name `matrix-completion-phase-transition`, and decided against putting "Hadamard" in it, since the paper concerns matrices with uniformly random singular frames.
 
 | Gate | Result | Evidence |
 | --- | --- | --- |
-| P1 · Prior work and attribution | PARTIAL (searches not performed are listed in the log; the pre-tag rescan is pending) | See below. |
-| A1 · Claims and verification | PENDING (the candidate freeze and its final checks) | See below. |
+| P1 · Prior work and attribution | PARTIAL (searches not performed are listed in the log; the pre-tag rescan of 23 December 2026 found nothing new) | See below. |
+| A1 · Claims and verification | PASS for the candidate (the twelfth claims check, 23 December 2026, was clean) | See below. |
 | R1 · Reproduction and archive | PENDING (tag, archive, DOI) | `make paper` builds the PDF; `MANIFEST.sha256` lists the tracked files. [Verification](VERIFICATION.md) |
 
 **P1.** A logged scan on 23 December 2026 ([log](audit/P1-SEARCH-LOG.md)) covered:
@@ -42,9 +42,11 @@ It found no earlier statement of Theorems 1–3. A cold claims check on 23 Decem
 - A proof audit of Section 6, Lemma 3.4 and the constants taken from Meckes (`audit/reports/section-6-audit.md`): verified, with seven errata, all applied. The justification that $D>0$ and $\rho<1$ in Lemma 6.2 was replaced by an exact polynomial identity.
 - A check of the passages edited after those two audits (`audit/reports/post-audit-math-check.md`): no must-fix item. Two of its optional suggestions were applied afterwards.
 - An audit of the part of Blanchi's Theorem 7.1 used here (two factors, the lower edge and the zero multiplicity, erased fraction below $(1-a)^2$), through Blanchi's Theorem 1.1, Propositions 2.1 and 3.1 and Section 4 (`audit/reports/blanchi-theorem-7-1-audit.md`, with its symbolic checks in `audit/reports/checks/blanchi/`): verified, with no correctness defect and three presentation notes. Three sub-steps were accepted in outline. The auditor knew how the result is used here, so the audit was not blind.
-- Eight claims checks of the README, abstract, introduction and records (`audit/reports/claims-check-1.md` to `claims-check-8.md`), with 13, 4, 4, 2, 1, 0, 3 and 0 must-fix items; the seventh and eighth checked the sentences reporting the Blanchi audit and the records around them. Every item was fixed except item M11 of the first check, on the Role of AI paragraph, which is the author's standard text and was kept. The must-fix items of the second, third, fifth and seventh checks were all in the records.
+- A focused audit of Lemma 2.6 (`audit/reports/lemma-2-6-audit.md`, with its exact checks in `audit/reports/checks/lemma26/`): verified as stated and as used, assuming Lemma 2.2 and Remark 2.3, with four presentation notes; two were applied ("basis string" and the reason the strings coincide).
+- A focused check of every use of rule 2 of Lemma 2.2 (`audit/reports/lemma-2-2-rule-2-check.md`, with its exact check in `audit/reports/checks/rule2/`): the rule's wording was ambiguous for longer segments (for the paper's centered edges, from four edges on), but its proof gives the correct reading and no result depends on the other one. The rule now states the reading, and a sentence in Lemma 2.7 gives the limiting expectations as $c$ and $c^2$.
+- Twelve claims checks of the README, abstract, introduction and records (`audit/reports/claims-check-1.md` to `claims-check-12.md`), with 13, 4, 4, 2, 1, 0, 3, 0, 1, 2, 2 and 0 must-fix items; the seventh and eighth checked the sentences reporting the Blanchi audit and the records around them, the ninth the candidate wording, the tenth the revised abstract and the corrections on the model, the eleventh everything since the eighth, including the wording fixes in Section 2, and the twelfth the fixes made after the eleventh. Every item was fixed except item M11 of the first check, on the Role of AI paragraph, which is the author's standard text and was kept. The must-fix items of the second, third, fifth, seventh and ninth checks were all in the records.
 
-No archived audit re-derived Lemma 2.6's full two-edge expansion, Lemmas 3.5, 3.6, 3.8 and 3.9, or Section 5 beyond Lemmas 5.2 and 5.3. The proof audit of the working notes checked `threshold.md`, the note behind Sections 3 and 5, step by step.
+No archived audit re-derived Lemmas 3.5, 3.6, 3.8 and 3.9, or Section 5 beyond Lemmas 5.2 and 5.3. The proof audit of the working notes checked `threshold.md`, the note behind Sections 3 and 5, step by step.
 
 **Obstacle and reach.**
 - **Obstacle: CITED.** Donoho, Gavish and Montanari (arXiv:1302.2331v1, p. 12): entrywise measurements "yield a phase transition at a different location", citing Tanner and Wei, whose simulations at $n=80$ show entry sampling recovering lower ranks than the Gaussian threshold predicts.
@@ -56,6 +58,6 @@ No archived audit re-derived Lemma 2.6's full two-edge expansion, Lemmas 3.5, 3.
 
 **Scope.** Theorems 1–4 and Corollary 5, with the supporting results of Sections 2–6.
 
-**Repository.** The repository is private to the author. The archive route will be Zenodo's GitHub integration. The author controls visibility, push, tag, release, DOI and the site entry.
+**Repository.** The repository is jeff-kline/matrix-completion-phase-transition on GitHub, private since 23 December 2026. The archive route will be Zenodo's GitHub integration. The author controls visibility, push, tag, release, DOI and the site entry.
 
 Admission is a release decision. It is not peer review and not a certificate of correctness.

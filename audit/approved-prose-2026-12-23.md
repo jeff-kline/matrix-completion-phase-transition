@@ -80,3 +80,20 @@ After the audit of Blanchi's Theorem 7.1 the author approved ("approved") two ad
 
 - Paper, Scope paragraph: "A process-separated AI audit of the part of that theorem used here, two factors with erased fraction below $(1-a)^2$, checked its proof through [Blanchi, Theorem 1.1 and Propositions 2.1 and 3.1] and found no error. Three sub-steps were checked only in outline, and the audit is not an expert review."
 - README: "A process-separated AI audit of the part used here, two factors with erased fraction below $(1-a)^2$, checked its proof through Blanchi's Theorem 1.1 and Propositions 2.1 and 3.1 and found no error ([report](reports/blanchi-theorem-7-1-audit.md)). Three sub-steps were checked only in outline, and no independent human expert has examined it."
+
+The author then approved ("all three approved") three wording changes: "his Corollary 7.3" became "Blanchi's Corollary 7.3" in the README; the README sentence now ends "and the audit is not an expert review"; and both passages now read "the part ... used here, the lower edge for two factors with erased fraction below $(1-a)^2$".
+
+## Revised abstract and model corrections
+
+A late outside review, given to the agent by the author, found that the abstract and the README described independent uniformly random row and column spaces, while the theorems assume independent uniformly random singular frames, and gave a counterexample to the broader wording, which the agent checked. The author supplied the reviewer's final version of the abstract, which is now the abstract and the README introduction, verbatim (the README writes the percentages without TeX). The author then approved six related changes ("yes, apply other item"):
+
+- Theorem 1 bullet in the README and the paper's list of contributions: random singular frames instead of random row and column spaces.
+- Scope paragraph: "The singular frames are random; we do not treat deterministic incoherent matrices. Random row and column spaces alone are not enough: for $a>1/2$, if the first left and right singular vectors lie along the projections of the first coordinate vector onto those spaces, then whenever entry $(1,1)$ is unobserved, lowering it decreases the nuclear norm, with directional derivative tending to $1-2a<0$."
+- Theorem 2: "the normal part of a dual certificate".
+- Theorem 3: "every positive singular value has multiplicity $o(n)$".
+- Corollary 5, its proof, the list of contributions and the README: "distinct positive singular values" instead of "simple spectra".
+- Tanner and Wei: "Their reported tests use products of independent Gaussian matrices, which, conditional on their singular values, have independent uniformly random singular frames. For this model Theorem 1 below gives the Gaussian threshold as the limiting threshold for exact recovery from random entries. It does not bound the gap at a given $n$; their study used a numerical solver and a relative-error tolerance, and we have not run simulations."
+
+The tenth claims check found two places the corrections had not reached, and the agent brought them into line with the approved wording: the README's "Earlier work" sentence on Tanner and Wei now reads "their reported tests use products of independent Gaussian matrices, which, conditional on their singular values, have independent uniformly random singular frames. For this model Theorem 1 gives the Gaussian threshold as the limiting threshold for exact recovery from random entries; it does not bound the gap at a given $n$, and we have not run simulations."; and the two remaining "simple spectrum" phrases in Section 6 now say "distinct positive singular values". The contributions list adds "operator norm" to its Theorem 2 item.
+
+The author approved these three edits as written ("yes").
