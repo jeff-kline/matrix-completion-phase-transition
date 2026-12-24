@@ -3,7 +3,7 @@ module
 public import MCThreshold.Scalar
 
 /-!
-# Lemma 6.5 (scalar part) and finite termination with the design constants of Section 6.5
+# Lemma 6.5 (scalar part) and finite termination with the design constants of Section 6.6
 
 The paper's Lemma 6.5 also transfers the limiting statement to finite `n`; that part stays on paper.
 Here Lean checks the scalar recursion `v_0 = ω² a`, `v_{i+1} = ω² v_i (1/ρ_i - 1)` for a pilot rate
@@ -105,7 +105,7 @@ theorem sqErr_lt (a β : ℝ) (ha : 1 / 2 ≤ a) (ha1 : a < 1) (hβ : a * (2 - a
   have hs := vSeq_step a β ha ha1 hβ hβ1 i hi.1 (le_trans hi.2.1 h0.2.le)
   exact mul_lt_mul_of_pos_left hs.2.2 hi.1
 
-/-- Section 6.5: with `β = (b + a(2 - a))/2` and `a(2 - a) < b ≤ 1`, for every tolerance `ε > 0` some
+/-- Section 6.6: with `β = (b + a(2 - a))/2` and `a(2 - a) < b ≤ 1`, for every tolerance `ε > 0` some
 step `i` has `v_i (c⁻² - 1) < ε`, and then the flat limiting squared error `v_i (1/ρ_i - 1)` is below `ε`. -/
 theorem termination (a b ε : ℝ) (ha : 1 / 2 ≤ a) (ha1 : a < 1) (hb : a * (2 - a) < b) (hb1 : b ≤ 1)
     (hε : 0 < ε) :

@@ -3,7 +3,7 @@ module
 public import MCThreshold.Basic
 
 /-!
-# Definitions for Section 6.4: norms, the normal projection and the tilted certificate
+# Definitions for Section 6.5: norms, the normal projection and the tilted certificate
 
 * `frobInner A B = tr(Aᵀ B)`, the trace inner product, and `frobNorm A = (∑ A_{ij}²)^{1/2}`.
 * `opNorm A`, the ℓ² operator norm (as in Mathlib's `Matrix.l2_opNorm_def`).
@@ -14,7 +14,7 @@ public import MCThreshold.Basic
   `normalProj U V H = (1 - U Uᵀ) H (1 - V Vᵀ)` (the operator `B`).
 * `tiltObj A Y = ‖Y‖_* - ⟨A, Y⟩`, the tilted objective of Lemma 6.10.
 * `SupportedOn E H`: `H` vanishes outside the set of cells `E`.
-* `tiltRepair I t θ r F = -∑_{p ∈ I} (t_p - θ) r_p F_p / (1 - θ)`, the matrix `Δ` of Section 6.4.
+* `tiltRepair I t θ r F = -∑_{p ∈ I} (t_p - θ) r_p F_p / (1 - θ)`, the matrix `Δ` of Section 6.5.
 -/
 
 @[expose] public section
@@ -59,7 +59,7 @@ def tiltObj (A Y : Matrix N N ℝ) : ℝ := nucNorm Y - frobInner A Y
 /-- `H` vanishes outside the set of cells `E`. -/
 def SupportedOn (E : Set (N × N)) (H : Matrix N N ℝ) : Prop := ∀ i j, (i, j) ∉ E → H i j = 0
 
-/-- The repair matrix `Δ = -∑_{p ∈ I} (t_p - θ) r_p F_p / (1 - θ)` of Section 6.4. -/
+/-- The repair matrix `Δ = -∑_{p ∈ I} (t_p - θ) r_p F_p / (1 - θ)` of Section 6.5. -/
 def tiltRepair (I : Finset (N × N)) (t : N × N → ℝ) (θ : ℝ) (r : Matrix N N ℝ)
     (F : N × N → Matrix N N ℝ) : Matrix N N ℝ :=
   -∑ p ∈ I, ((t p - θ) * r p.1 p.2 / (1 - θ)) • F p

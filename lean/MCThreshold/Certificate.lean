@@ -3,7 +3,7 @@ module
 public import MCThreshold.MatDefs
 
 /-!
-# The tilted certificate of Section 6.4 (deterministic part)
+# The tilted certificate of Section 6.5 (deterministic part)
 
 On the gap event of Lemma 6.8 (`⟨H, B H⟩ ≥ g ‖H‖_F²` for every `H` supported on the pilot erasures `I`),
 there are normal matrices `F_p`, `p ∈ I`, with `(F_p)_q = δ_{pq}` for `q ∈ I`; and the repair matrix

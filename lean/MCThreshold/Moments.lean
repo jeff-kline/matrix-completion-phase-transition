@@ -6,7 +6,7 @@ public import MCThreshold.Defs
 # Lemma 6.1: the moment polynomials
 
 The paper derives the recurrence `dM_j/dv = j ∑_{i<j} M_i M_{j-1-i}` with `M_0 = 1` and `M_j(0) = a`
-from the Gaussian calculation of Section 2; that derivation stays on paper. Here Lean checks that the
+by Gaussian integration by parts; that derivation stays on paper. Here Lean checks that the
 displayed polynomials `M_1, …, M_5` satisfy the recurrence and the initial values, and that they are the
 only functions that do.
 -/

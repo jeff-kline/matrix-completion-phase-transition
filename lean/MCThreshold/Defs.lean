@@ -61,7 +61,7 @@ def vSeq (a β : ℝ) : ℕ → ℝ
   | 0 => omegaSq β * a
   | i + 1 => omegaSq β * vSeq a β i * (1 / rho a (vSeq a β i) - 1)
 
-/-- The pilot rate chosen in Section 6.5, `β = (b + a(2 - a))/2`. -/
+/-- The pilot rate chosen in Section 6.6, `β = (b + a(2 - a))/2`. -/
 def betaDesign (a b : ℝ) : ℝ := (b + a * (2 - a)) / 2
 
 end

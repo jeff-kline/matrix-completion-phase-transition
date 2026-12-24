@@ -4,9 +4,9 @@ public import MCThreshold.Growth
 public import MCThreshold.Certificate
 
 /-!
-# Section 6.4 assembled: the tilted certificate gives sharp growth and exact recovery
+# Section 6.5 assembled: the tilted certificate gives sharp growth and exact recovery
 
-Deterministic form of Lemma 6.10 with the certificate of Section 6.4. The probabilistic inputs are
+Deterministic form of Lemma 6.10 with the certificate of Section 6.5. The probabilistic inputs are
 hypotheses: the gap event of Lemma 6.8 (`hgap`), the bound `‖Δ‖ ≤ 1/2` of Lemma 6.9 (`hΔ`), and the coupling
 that puts the actual erasures `E` inside the retained pilot erasures (`hE`).
 -/
