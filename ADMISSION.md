@@ -8,7 +8,7 @@
 
 | Gate | Result | Evidence |
 | --- | --- | --- |
-| P1 · Prior work and attribution | pending: rescan for version 1.1.0 | |
+| P1 · Prior work and attribution | PARTIAL, as for version 1.0.0 (searches not performed are listed in the log). The rescan of 23 December 2026 found nothing bearing on the theorems, and an earlier Lean formalization of the nuclear-norm subdifferential and of Lemma 5.3, now credited | [Rescan report](audit/reports/p1-rescan-v1.1.0-2026-12-23.md) |
 | A1 · Claims and verification | pending: cold check of every sentence that mentions Lean (`audit/lean-prose-check.md`) | Statement-fidelity audits of the Lean statements passed with no must-fix item: [scalar statements](audit/lean-fidelity-A.md), [matrix and certificate statements](audit/lean-fidelity-B.md). |
 | R1 · Reproduction and archive | pending: candidate commit and its CI run | `make lean` and the pinned axiom report `evidence/lean-axioms.txt`; see [Verification](VERIFICATION.md). |
 
