@@ -59,6 +59,6 @@ An examination re-derived Lemmas 3.1 to 3.9, Lemmas 5.1, 5.3 and 5.5 to 5.7 and 
 
 **Scope.** Theorems 1–4 and Corollary 5, with the supporting results of Sections 2–6.
 
-**Repository.** The repository is jeff-kline/matrix-completion-phase-transition on GitHub, private since 23 December 2026. The archive route will be Zenodo's GitHub integration. The author controls visibility, push, tag, release, DOI and the site entry.
+**Repository.** The repository is jeff-kline/matrix-completion-phase-transition on GitHub, private from 23 December 2026 and public since 23 December 2026. The archive route will be Zenodo's GitHub integration. The author controls visibility, push, tag, release, DOI and the site entry.
 
 Admission is a release decision. It is not peer review and not a certificate of correctness.
