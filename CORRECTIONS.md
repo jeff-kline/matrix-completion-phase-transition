@@ -6,5 +6,5 @@ After publication, report a correction through the repository issue tracker and 
 
 ## Versions
 
-- 1.1.0: release candidate, not yet tagged. Adds a Lean 4 formalization (`lean/`), a table in the README and a *Formal verification* section in the paper that say what it covers, a sentence on it at the end of the abstract and the README introduction, and a bullet in the README's *What is new*. No theorem, proof or other mathematical statement changed.
+- 1.1.0: release candidate, not yet tagged. Adds a Lean 4 formalization (`lean/`), a table in the README and a *Formal verification* section in the paper that say what it covers, a sentence on it at the end of the abstract and the README introduction, two bullets in the README's *What is new* (one crediting Google DeepMind's earlier Lean formalization in `formal-papers`), and the same credit in the README and the paper. No theorem, proof or other mathematical statement changed.
 - 1.0.0: admitted 23 December 2026; tag `v1.0.0` (commit 175e6b8), version DOI [10.5281/zenodo.25585290](https://doi.org/10.5281/zenodo.25585290). The tagged copy calls itself a release candidate: its README status says it has no tag, archive or DOI, and its reading copy reads "Draft" on its title page and in its running head. The living copy shows the version and the DOI.
