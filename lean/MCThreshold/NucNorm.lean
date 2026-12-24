@@ -37,12 +37,8 @@ private lemma nn_data (Y : Matrix m n ℝ) :
       (Y * Q)ᵀ * (Y * Q) = diagonal (Matrix.isHermitian_conjTranspose_mul_self Y).eigenvalues := by
   set hA := Matrix.isHermitian_conjTranspose_mul_self Y with hAdef
   set Q : Matrix n n ℝ := (hA.eigenvectorUnitary : Matrix n n ℝ) with hQ
-  have h1 : Qᵀ * Q = 1 := by
-    have := Unitary.coe_star_mul_self hA.eigenvectorUnitary
-    rwa [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial] at this
-  have h2 : Q * Qᵀ = 1 := by
-    have := Unitary.coe_mul_star_self hA.eigenvectorUnitary
-    rwa [Unitary.coe_star, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial] at this
+  have h1 : Qᵀ * Q = 1 := Unitary.coe_star_mul_self hA.eigenvectorUnitary
+  have h2 : Q * Qᵀ = 1 := Unitary.coe_mul_star_self hA.eigenvectorUnitary
   have h3 : (Yᴴ * Y) * Q = Q * diagonal hA.eigenvalues := by
     ext i j
     have h := congrFun (hA.mulVec_eigenvectorBasis j) i
@@ -115,6 +111,8 @@ theorem nucNorm_eq_sum_singularValues (A : Matrix m n ℝ) :
   exact Equiv.sum_comp (Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card n))).symm
     (fun i => Real.sqrt (hA.eigenvalues₀ i))
 
+-- The frozen signature carries `[DecidableEq m]`, which the proof does not need.
+set_option linter.unusedSectionVars false in
 /-- Trace duality: `⟨Z, Y⟩ ≤ ‖Z‖ ‖Y‖_*`. -/
 theorem frobInner_le_opNorm_mul_nucNorm (Z Y : Matrix m n ℝ) :
     frobInner Z Y ≤ opNorm Z * nucNorm Y := by
@@ -141,6 +139,8 @@ theorem frobInner_le_opNorm_mul_nucNorm (Z Y : Matrix m n ℝ) :
   rw [hY]
   exact mul_le_mul_of_nonneg_right (nn_col_norm_le Z Q h1 i) (Real.sqrt_nonneg _)
 
+-- The frozen signature carries `[DecidableEq m]`, which the proof does not need.
+set_option linter.unusedSectionVars false in
 /-- A norming matrix (polar factor) for `Y`: operator norm at most one, pairing with `Y` equal to `‖Y‖_*`,
 killing the kernel of `Y`, and fixed by every left factor that fixes `Y`. -/
 theorem exists_norming (Y : Matrix m n ℝ) :
@@ -201,6 +201,8 @@ theorem exists_norming (Y : Matrix m n ℝ) :
   · intro P hP
     simp only [← Matrix.mul_assoc, hP]
 
+-- The frozen signature carries `[DecidableEq m]`, which the proof does not need.
+set_option linter.unusedSectionVars false in
 /-- `‖Y‖_F ≤ ‖Y‖_*`. -/
 theorem frobNorm_le_nucNorm (Y : Matrix m n ℝ) : frobNorm Y ≤ nucNorm Y := by
   unfold frobNorm
