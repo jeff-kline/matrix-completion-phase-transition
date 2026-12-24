@@ -59,6 +59,8 @@ theorem tilted_recovery_nonvacuous :
       opNorm (tiltRepair I (fun _ => 1) 0 0 F) ≤ 1 / 2 ∧
       (∀ q ∈ (↑I : Set (Fin 2 × Fin 2)), q ∈ I ∧ (fun _ => (1 : ℝ)) q = 1) := by
   intro U I F
+  have hU0 : ∀ k, U 0 k = 1 := fun _ => rfl
+  have hU1 : ∀ k, U 1 k = 0 := fun _ => rfl
   have key : ∀ H : Matrix (Fin 2) (Fin 2) ℝ, SupportedOn (↑I) H → normalProj U U H = H := by
     intro H hH
     have h00 : H 0 0 = 0 := hH 0 0 (by simp [I])
@@ -66,10 +68,13 @@ theorem tilted_recovery_nonvacuous :
     have h10 : H 1 0 = 0 := hH 1 0 (by simp [I])
     have hUH : Uᵀ * H = 0 := by
       ext k j
-      fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, U, h00, h01]
+      rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply, Matrix.transpose_apply,
+        hU0, hU1]
+      fin_cases j <;> simp [h00, h01]
     have hHU : H * U = 0 := by
       ext i k
-      fin_cases i <;> simp [Matrix.mul_apply, Fin.sum_univ_two, U, h00, h10]
+      rw [Matrix.mul_apply, Fin.sum_univ_two, hU0, hU1]
+      fin_cases i <;> simp [h00, h10]
     unfold normalProj
     rw [Matrix.sub_mul, Matrix.one_mul, Matrix.mul_assoc U, hUH, Matrix.mul_zero, sub_zero,
       Matrix.mul_sub, Matrix.mul_one, ← Matrix.mul_assoc, hHU, Matrix.zero_mul, sub_zero]
@@ -77,7 +82,9 @@ theorem tilted_recovery_nonvacuous :
   · ext i j
     fin_cases i
     fin_cases j
-    simp [Matrix.mul_apply, Fin.sum_univ_two, U]
+    change (Uᵀ * U) 0 0 = (1 : Matrix (Fin 1) (Fin 1) ℝ) 0 0
+    rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply, Matrix.transpose_apply, hU0,
+      hU1, Matrix.one_apply_eq, mul_one, mul_zero, add_zero]
   · intro q _
     simp
   · intro H hH
