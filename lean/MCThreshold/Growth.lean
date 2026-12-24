@@ -17,7 +17,7 @@ variable {N K : Type*} [Fintype N] [DecidableEq N] [Fintype K] [DecidableEq K]
 omit [DecidableEq N] in
 theorem gr_frobInner_eq_sum (A B : Matrix N N ℝ) : frobInner A B = ∑ i, ∑ j, A i j * B i j := by
   unfold frobInner
-  simp only [trace, diag, mul_apply, transpose_apply]
+  simp only [trace, diag_apply, mul_apply, transpose_apply]
   rw [Finset.sum_comm]
 
 omit [DecidableEq N] in

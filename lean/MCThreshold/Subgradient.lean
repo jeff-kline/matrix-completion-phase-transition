@@ -47,6 +47,7 @@ theorem gr_normalProj_lowRank (U V : Matrix N K ℝ) (σ : K → ℝ) (hU : Uᵀ
   rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, gr_proj_mul U hU, Matrix.zero_mul, Matrix.zero_mul,
     Matrix.zero_mul]
 
+omit [DecidableEq K] in
 theorem gr_frobInner_proj (U V : Matrix N K ℝ) (A B : Matrix N N ℝ) :
     frobInner (normalProj U V A) B = frobInner A (normalProj U V B) := by
   unfold frobInner normalProj
