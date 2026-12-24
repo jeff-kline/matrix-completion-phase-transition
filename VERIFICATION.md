@@ -8,7 +8,7 @@ The release manifest [`MANIFEST.sha256`](MANIFEST.sha256) gives SHA-256 digests 
 
 ## Lean formalization
 
-Run `make lean` to build the formalization in `lean/` (Lean v4.36.0, Mathlib pinned in `lean/lake-manifest.json`) through the same script as CI, `lean/scripts/build.sh`, which fails on any warning; it then prints the axioms of every audited declaration (`lean/MCThresholdAudit.lean`) and compares the report with [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt), printing a MATCH line. The pinned report lists 37 declarations, each depending only on `propext`, `Classical.choice` and `Quot.sound`. It was taken from GitHub Actions run 51498125121 (commit 9449eaf, branch `lean`), whose build reported 0 `sorry`, 0 other warnings and 0 module advisories.
+Run `make lean` to build the formalization in `lean/` (Lean v4.36.0, Mathlib pinned in `lean/lake-manifest.json`) through the same script as CI, `lean/scripts/build.sh`, which fails on any warning; it then prints the axioms of every audited declaration (`lean/MCThresholdAudit.lean`) and compares the report with [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt), printing a MATCH line. The pinned report lists 37 declarations, each depending only on `propext`, `Classical.choice` and `Quot.sound`. It was taken from GitHub Actions run 51498125121 (commit 9449eaf, branch `lean`); run 51500276322 (commit 5f0a2d7, which changes only a comment in the audit file) reported the same 37 lines. Both builds reported 0 `sorry`, 0 other warnings and 0 module advisories.
 
 ## Candidate record
 

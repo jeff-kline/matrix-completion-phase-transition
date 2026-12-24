@@ -4,7 +4,7 @@
 
 ## Version 1.1.0 (release candidate)
 
-23 December 2026. Version 1.1.0 adds a Lean 4 formalization with Mathlib in `lean/`. No theorem, proof or other mathematical statement of the paper changed. On 23 December 2026 the author approved the README table of formalized results and its bullets, the "Formal verification" bullet of *What is new*, and the paper's *Formal verification* section, as drafted ("approved"), and asked that the abstract say that Lean work supports the paper; the abstract's new last sentence is the one drafted for that purpose. The author also approved merging the formalization into the default branch ("merge it in, start v1.1.0").
+23 December 2026. Version 1.1.0 adds a Lean 4 formalization with Mathlib in `lean/`. No theorem, proof or other mathematical statement of the paper changed. On 23 December 2026 the author approved the README table of formalized results and its bullets, the "Formal verification" bullet of *What is new*, and the paper's *Formal verification* section, as drafted ("approved"), and asked that the abstract say that Lean work supports the paper. After a cold check of every sentence that mentions Lean, the author approved its corrections ("approved"), among them the abstract's final last sentence and a credit to an earlier Lean formalization in Google DeepMind's `formal-papers` repository. The author also approved merging the formalization into the default branch ("merge it in, start v1.1.0").
 
 | Gate | Result | Evidence |
 | --- | --- | --- |
