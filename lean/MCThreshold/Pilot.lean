@@ -33,7 +33,7 @@ theorem vSeq_bounds (a β : ℝ) (ha : 1 / 2 ≤ a) (ha1 : a < 1) (hβ : a * (2 
   sorry
 
 /-- Lemma 6.5: the flat limiting squared error `v_i (1/ρ_i - 1)` is below `v_i (c⁻² - 1)`. -/
-theorem error_lt (a β : ℝ) (ha : 1 / 2 ≤ a) (ha1 : a < 1) (hβ : a * (2 - a) < β) (hβ1 : β < 1)
+theorem sqErr_lt (a β : ℝ) (ha : 1 / 2 ≤ a) (ha1 : a < 1) (hβ : a * (2 - a) < β) (hβ1 : β < 1)
     (i : ℕ) :
     vSeq a β i * (1 / rho a (vSeq a β i) - 1) < vSeq a β i * (1 / (1 - a) ^ 2 - 1) := by
   sorry

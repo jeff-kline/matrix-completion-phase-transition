@@ -15,6 +15,6 @@ import MCThreshold
 #print axioms MCThreshold.vSeq_zero_lt
 #print axioms MCThreshold.multiplier_lt_one
 #print axioms MCThreshold.vSeq_bounds
-#print axioms MCThreshold.error_lt
+#print axioms MCThreshold.sqErr_lt
 #print axioms MCThreshold.termination
 #print axioms MCThreshold.nonvacuous
