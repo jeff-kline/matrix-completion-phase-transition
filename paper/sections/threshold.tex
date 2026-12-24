@@ -71,8 +71,7 @@ Let $r^*=M(S+Z^*)$ for a minimizer $Z^*$ of $f$ on $D_1$. By Lemma~\ref{lem:geom
 \]
 Replace $r^*$ by $r=M(S+Z_j)$ at a sufficiently large fixed $j$. The projection inequality gives $|r-r^*|_2^2\le2(f(Z_j)-\min f)\le1/j$, by Lemma~\ref{lem:geom-rate} with $c=1$. Each term on the left divided by $n$ is $1$-Lipschitz in $|\cdot|_2$, by Cauchy--Schwarz: $|\langle S,h\rangle|/n\le\sqrt{k/n}\,|h|_2$ and $\|Bh\|_*/n\le|Bh|_2\le|h|_2$. Hence with high probability the left side is at least $n(\gamma^2-2/\sqrt j)$, which gives~\eqref{lem:thr-eq1} for large $j$.
 
-Moreover $\|r\|\le C_j$ with probability tending to one. For example, take the polynomial replacement of clips in the proof of Lemma~\ref{lem:geom-poly}, which does not use the hypothesis $b_0>b_{c_0}$, to a sufficiently small fixed normalized error, and use that polynomial residual itself as $r$ throughout~\eqref{lem:thr-eq1}, taking $j$ larger to allow slack; its operator norm is bounded by the uniform polynomial bounds of Section~\ref{sec:repair}.
-In either case the witness depends only on $S$, $B$ and the mask.
+We use instead a witness with bounded operator norm. Fix $j$ as above, and let $r$ be the residual obtained when the clips in the first $j$ iterations are replaced by odd polynomials to a fixed accuracy, as in the second paragraph of the proof of Lemma~\ref{lem:geom-poly}; that replacement step does not use the hypothesis $b_0>b_{c_0}$. Then $|r-M(S+Z_j)|_2$ is at most $j$ times the accuracy, so the argument above applies to $r$ once the accuracy is chosen small enough after $j$. Its operator norm is at most a constant $C_j$ with probability tending to one, by the uniform polynomial bounds of Section~\ref{sec:repair}, which hold for every binary mask and do not use the spectral gap. This witness depends only on $S$, $B$ and the mask.
 \end{proof}
 
 \begin{lemma}\label{lem:thr-pd}

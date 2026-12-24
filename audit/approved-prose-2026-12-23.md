@@ -97,3 +97,12 @@ A late outside review, given to the agent by the author, found that the abstract
 The tenth claims check found two places the corrections had not reached, and the agent brought them into line with the approved wording: the README's "Earlier work" sentence on Tanner and Wei now reads "their reported tests use products of independent Gaussian matrices, which, conditional on their singular values, have independent uniformly random singular frames. For this model Theorem 1 gives the Gaussian threshold as the limiting threshold for exact recovery from random entries; it does not bound the gap at a given $n$, and we have not run simulations."; and the two remaining "simple spectrum" phrases in Section 6 now say "distinct positive singular values". The contributions list adds "operator norm" to its Theorem 2 item.
 
 The author approved these three edits as written ("yes").
+
+
+## Presentation fixes after the Theorem 1 examination
+
+The author approved ("approved") two replacements in the proofs: the last paragraph of the proof of Lemma 5.5 now uses the polynomial witness and cites the mask-uniform bounds of Section 4, and the coupling sentence in the proof of Lemma 3.9 is written out with one uniform label per cell.
+
+After the thirteenth claims check the author approved ("approved, both") a corrected last paragraph of the proof of Lemma 5.5, which says that only the replacement step of the proof of Lemma 3.8 is free of the hypothesis $b_0>b_{c_0}$ and that the polynomial accuracy is chosen after $j$, and a four-sentence passage in `ADMISSION.md` on the ten unarchived Codex reports (their count, scope and outcomes), marked as for orientation only; the author had asked for count and scope, and the passage was shown verbatim before the approval.
+
+After the fifteenth claims check the author approved ("yes.") writing $n^2-m_n$ for the symbol $m$, which that proof did not define, in the coupling sentence of the proof of Lemma 3.9.
