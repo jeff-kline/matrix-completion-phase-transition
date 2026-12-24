@@ -18,3 +18,7 @@ import MCThreshold
 #print axioms MCThreshold.sqErr_lt
 #print axioms MCThreshold.termination
 #print axioms MCThreshold.nonvacuous
+#print axioms MCThreshold.nonvacuous_pilot
+#print axioms MCThreshold.mPar_mul_DCoef
+#print axioms MCThreshold.bracket_pos
+#print axioms MCThreshold.vSeq_step

@@ -150,6 +150,13 @@ theorem nonvacuous :
       (1 / 2 : ℝ) * (2 - 1 / 2) < 1 ∧ (1 : ℝ) ≤ 1 := by
   norm_num [vMax]
 
+/-- Non-vacuity for the pilot statements: at `a = 1/2`, `b = 1` the design rate is `β = 7/8`, which satisfies
+`a(2 - a) < β < 1`; the tolerance `ε = 1` is positive and `m = 1/2 + 1/8` is nonzero. -/
+theorem nonvacuous_pilot :
+    betaDesign (1 / 2) 1 = 7 / 8 ∧ (1 / 2 : ℝ) * (2 - 1 / 2) < betaDesign (1 / 2) 1 ∧
+      betaDesign (1 / 2) 1 < 1 ∧ (0 : ℝ) < 1 ∧ (1 / 2 : ℝ) + 1 / 8 ≠ 0 := by
+  norm_num [betaDesign]
+
 end MCThreshold
 
 end
